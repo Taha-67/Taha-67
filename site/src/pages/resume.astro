@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import { PROFILE, PROJECTS, withBase } from '../data/site';
+---
+<Base title={`Résumé — ${PROFILE.name}`} description={`Printable résumé for ${PROFILE.name}, ${PROFILE.title}.`}>
+  <main id="main" class="resume-page">
+    <div class="resume-toolbar no-print">
+      <a class="button" href={withBase('')}>← Back to portfolio</a>
+      <button class="button primary" type="button" data-print-resume>Print / Save PDF</button>
+    </div>
+
+    <article class="resume-sheet">
+      <header class="resume-head">
+        <img src={withBase('art/mt.webp')} alt={PROFILE.name} width="72" height="72" />
+        <div>
+          <h1>{PROFILE.name}</h1>
+          <p>{PROFILE.title}</p>
+          <p>
+            <a href={PROFILE.githubUrl}>github.com/{PROFILE.handle}</a>
+            {PROFILE.publicEmail && <> · <a href={`mailto:${PROFILE.publicEmail}`}>{PROFILE.publicEmail}</a></>}
+          </p>
+        </div>
+      </header>
+
+      <section class="resume-section">
+        <h2>Education</h2>
+        <div class="resume-item">
+          <h3>{PROFILE.education.degree}</h3>
+          <p class="meta">{PROFILE.education.institution} · {PROFILE.education.year}</p>
+        </div>
+      </section>
+
+      <section class="resume-section">
+        <h2>Projects</h2>
+        <div class="resume-item">
+          <h3>GymStack — Offline-first Gym Management System</h3>
+          <p class="meta">Java · JavaFX · SQLite · Release v2.0.0 · <a href={PROJECTS.gymstack.repo}>github.com/Taha-67/GymStack</a></p>
+          <p>Native desktop application for gym memberships, renewals, fees and local workspaces. Supports encryption, key recovery and migration. Release notes document five target CI builds (Windows x64, macOS Intel/Apple Silicon, Linux x64/ARM64) and native Windows 11 x64 verification.</p>
+        </div>
+        <div class="resume-item">
+          <h3>ThreadHub — Community Discussion Platform</h3>
+          <p class="meta">PHP 8.3 · PDO · MariaDB · JavaScript · Release v2.0.0 · <a href={PROJECTS.threadhub.repo}>github.com/Taha-67/ThreadHub</a></p>
+          <p>Full-stack forum with nested Chikari replies, command search and reputation workflows across 16 normalized InnoDB tables. Uses Argon2id password hashing, CSRF protection and automated unit, integration and HTTP checks.</p>
+        </div>
+      </section>
+
+      <section class="resume-section">
+        <h2>Open-Source Contribution</h2>
+        <div class="resume-item">
+          <h3>InlitX/GymMane — Optional Detailed Muscle Tracking</h3>
+          <p class="meta">Flutter · Dart · <a href={PROJECTS.gymmane.issue}>Issue #442</a> · <a href={PROJECTS.gymmane.pr}>Merged PR #590</a> (14 Dec 2026)</p>
+          <p>Implemented optional detailed muscle tracking (154 selectable targets, 419 reviewed catalogue defaults, multiple tags/custom labels) while preserving existing totals, categories and workout history. PR verification results: 1,502 regression tests passed (6 skipped, 0 failed), 110 focused integration tests and 16 standalone sync tests passed, static analysis clean.</p>
+        </div>
+      </section>
+
+      <section class="resume-section">
+        <h2>Skills &amp; Technologies</h2>
+        <ul class="resume-skills">
+          <li><strong>Languages:</strong> Java, PHP, Dart, SQL, JavaScript (coursework: C, C++, Python)</li>
+          <li><strong>Web:</strong> HTML, CSS, JavaScript, Astro</li>
+          <li><strong>Software:</strong> JavaFX, Flutter, offline-first architecture</li>
+          <li><strong>Databases:</strong> SQLite, MariaDB, PDO, relational schemas</li>
+          <li><strong>Design &amp; Media:</strong> Lightroom, DaVinci Resolve</li>
+          <li><strong>Tools:</strong> Git, GitHub, GitHub Actions, Playwright</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    document.querySelector('[data-print-resume]')?.addEventListener('click', () => window.print());
+  </script>
+</Base>

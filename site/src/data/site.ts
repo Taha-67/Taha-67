@@ -1,0 +1,106 @@
+import rawSnapshot from '../../data/contributions.json';
+
+export const BASE = import.meta.env.BASE_URL;
+export const withBase = (path: string): string =>
+  `${BASE}${path.replace(/^\/+/, '')}`;
+
+export const PROFILE = {
+  name: 'Mohammed Taha',
+  title: 'Software Developer & Creative Technologist',
+  handle: 'Taha-67',
+  githubUrl: 'https://github.com/Taha-67',
+  siteUrl: 'https://taha-67.github.io/Taha-67/',
+  repoUrl: 'https://github.com/Taha-67/Taha-67',
+  education: {
+    degree: 'Bachelor of Computer Applications (BCA)',
+    institution: 'Bhawanipur Global Campus',
+    year: 'Third Year',
+  },
+  // Set via PUBLIC_CONTACT_EMAIL only after owner approval of a public address.
+  publicEmail: import.meta.env.PUBLIC_CONTACT_EMAIL || '',
+  copyrightYear: 2026,
+} as const;
+
+export const PROJECTS = {
+  gymstack: {
+    repo: 'https://github.com/Taha-67/GymStack',
+    site: 'https://taha-67.github.io/GymStack/',
+    demo: 'https://taha-67.github.io/GymStack/demo/',
+    release: 'https://github.com/Taha-67/GymStack/releases/tag/v2.0.0',
+    releaseNotes: 'https://github.com/Taha-67/GymStack/blob/main/docs/releases/v2.0.0.md',
+  },
+  threadhub: {
+    repo: 'https://github.com/Taha-67/ThreadHub',
+    live: 'https://threadhub.alwaysdata.net/',
+    preview: 'https://taha-67.github.io/ThreadHub/',
+    release: 'https://github.com/Taha-67/ThreadHub/releases/tag/v2.0.0',
+  },
+  gymmane: {
+    upstream: 'https://github.com/InlitX/GymMane',
+    fork: 'https://github.com/Taha-67/GymMane',
+    issue: 'https://github.com/InlitX/GymMane/issues/442',
+    pr: 'https://github.com/InlitX/GymMane/pull/590',
+    acknowledgement: 'https://github.com/InlitX/GymMane/pull/590#issuecomment-7712916131',
+  },
+} as const;
+
+export interface ContributionDay {
+  date: string;
+  count: number;
+  weekday: number;
+}
+
+export interface RangeMetrics {
+  daysCount: number;
+  startDate: string | null;
+  endDate: string | null;
+  contributions: number;
+  activeDays: number;
+  longestStreak: number;
+  busiestDay: { date: string; count: number } | null;
+}
+
+export interface ContributionSnapshot {
+  schemaVersion: number;
+  login: string;
+  source: string;
+  fetchedAt: string;
+  stale: boolean;
+  staleReason?: string;
+  tieRule: string;
+  ranges: Record<'1Y' | '6M' | '90D', RangeMetrics>;
+  days: ContributionDay[];
+}
+
+export const snapshot = rawSnapshot as ContributionSnapshot;
+
+export function levelForCount(count: number): 0 | 1 | 2 | 3 | 4 {
+  if (count <= 0) return 0;
+  if (count <= 2) return 1;
+  if (count <= 5) return 2;
+  if (count <= 9) return 3;
+  return 4;
+}
+
+export function formatShortDate(iso: string | null): string {
+  if (!iso) return '—';
+  const [y, m, d] = iso.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+export function formatFullDate(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.toLocaleDateString('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}

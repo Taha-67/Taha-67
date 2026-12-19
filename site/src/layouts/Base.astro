@@ -1,0 +1,35 @@
+---
+import { PROFILE, withBase } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${PROFILE.name} — ${PROFILE.title}`,
+  description = `${PROFILE.name}, ${PROFILE.title}. Software projects (GymStack, ThreadHub), open-source work (GymMane), skills, education, and printable résumé.`,
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/webp" href={withBase('art/mt.webp')} />
+    <link rel="preload" href={withBase('fonts/geist-latin-wght-normal.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={withBase('fonts/instrument-serif-latin-400-italic.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href={withBase('styles/system.css')} />
+    <link rel="stylesheet" href={withBase('styles/editorial.css')} />
+    <link rel="stylesheet" href={withBase('styles/products.css')} />
+    <link rel="stylesheet" href={withBase('styles/closing.css')} />
+    <link rel="stylesheet" href={withBase('styles/phase06.css')} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>
