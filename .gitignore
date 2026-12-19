@@ -22,3 +22,18 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Private workspace, planning, and research artifacts
+MT_Portfolio_Handoff.md
+STATUS.md
+activity-reference.png
+*.pdf
+planning/
+research/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_*
+
