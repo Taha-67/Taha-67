@@ -1,0 +1,99 @@
+---
+import { formatFullDate, formatShortDate, levelForCount, snapshot } from '../data/site';
+
+const days = snapshot.days;
+// Align first column to Sunday (weekday 0) for standard 7-row GitHub geometry.
+const firstWeekday = days[0]?.weekday ?? 0;
+const paddedCells: Array<{ pad: true } | { pad: false; date: string; count: number; weekday: number; col: number; row: number }> = [];
+
+for (let i = 0; i < firstWeekday; i++) {
+  paddedCells.push({ pad: true });
+}
+days.forEach((d, idx) => {
+  const pos = firstWeekday + idx;
+  paddedCells.push({
+    pad: false,
+    date: d.date,
+    count: d.count,
+    weekday: d.weekday,
+    col: Math.floor(pos / 7),
+    row: pos % 7,
+  });
+});
+
+const totalCols = Math.ceil(paddedCells.length / 7);
+const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const monthLabels = new Array<string>(totalCols).fill('');
+let lastMonth = -1;
+for (let c = 0; c < totalCols; c++) {
+  const firstInCol = paddedCells.slice(c * 7, c * 7 + 7).find((cell) => !cell.pad);
+  if (firstInCol && !firstInCol.pad) {
+    const m = Number(firstInCol.date.split('-')[1]) - 1;
+    if (m !== lastMonth) {
+      monthLabels[c] = monthNames[m];
+      lastMonth = m;
+    }
+  }
+}
+
+const fetchedDate = snapshot.fetchedAt ? formatShortDate(snapshot.fetchedAt.slice(0, 10)) : 'unknown';
+const peak = snapshot.ranges['1Y'].busiestDay;
+---
+<div class="calendar-shell" data-snake-host data-motion-phase="07a">
+  <div class="weeks" role="region" aria-label="GitHub contribution calendar" tabindex="0">
+    <div class="calendar-months" style={`--week-cols: ${totalCols}`} aria-hidden="true">
+      {monthLabels.map((label) => <span>{label}</span>)}
+    </div>
+    <div class="calendar-body">
+      <div class="calendar-weekdays" aria-hidden="true">
+        <span></span>
+        <span>Mon</span>
+        <span></span>
+        <span>Wed</span>
+        <span></span>
+        <span>Fri</span>
+        <span></span>
+      </div>
+      <div class="days" data-calendar-grid style={`grid-template-columns: repeat(${totalCols}, 14px)`}>
+        {paddedCells.map((cell) =>
+          cell.pad ? (
+            <span class="day-pad" aria-hidden="true"></span>
+          ) : (
+            <button
+              type="button"
+              class="day-cell"
+              data-date={cell.date}
+              data-count={cell.count}
+              data-level={levelForCount(cell.count)}
+              data-col={cell.col}
+              data-row={cell.row}
+              aria-label={`${cell.count} ${cell.count === 1 ? 'contribution' : 'contributions'} on ${formatFullDate(cell.date)}`}
+            ></button>
+          ),
+        )}
+      </div>
+    </div>
+  </div>
+  <!-- Reserved overlay layer for Phase 07A nine-segment looping snake -->
+  <div class="snake-layer" aria-hidden="true" data-snake-layer></div>
+</div>
+
+<div class="calendar-footer">
+  <span class="calendar-detail" aria-live="polite" data-calendar-detail>
+    {peak ? `Select a day · Peak: ${peak.count} on ${formatShortDate(peak.date)}` : 'Select a day to inspect activity'}
+  </span>
+  <span class="calendar-legend" aria-label="Contribution intensity legend">
+    <span>Less</span>
+    <i data-level="0"></i>
+    <i data-level="1"></i>
+    <i data-level="2"></i>
+    <i data-level="3"></i>
+    <i data-level="4"></i>
+    <span>More</span>
+  </span>
+  <span>
+    Snapshot: {fetchedDate} (UTC)
+    {snapshot.stale && <span class="stale-badge">Stale cache</span>}
+  </span>
+</div>
+<script type="application/json" id="contribution-snapshot" set:html={JSON.stringify(snapshot)}></script>

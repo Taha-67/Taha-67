@@ -1,0 +1,181 @@
+---
+import Base from '../layouts/Base.astro';
+import Identity from '../components/Identity.astro';
+import About from '../components/About.astro';
+import Activity from '../components/Activity.astro';
+import ContributionCalendar from '../components/ContributionCalendar.astro';
+import Projects from '../components/Projects.astro';
+import Skills from '../components/Skills.astro';
+import Education from '../components/Education.astro';
+import Contact from '../components/Contact.astro';
+import { formatShortDate, snapshot } from '../data/site';
+
+const initial = snapshot.ranges['1Y'];
+---
+<Base>
+  <main id="main">
+    <Identity />
+    <About />
+    <Activity>
+      <span slot="total">{initial.contributions}</span>
+      <span slot="active">{initial.activeDays}</span>
+      <span slot="streak">{initial.longestStreak}</span>
+      <Fragment slot="peak">
+        <span>{initial.busiestDay ? initial.busiestDay.count : 0}</span>
+        <span class="metric-sub" data-metric-sub="peak">{initial.busiestDay ? formatShortDate(initial.busiestDay.date) : '—'}</span>
+      </Fragment>
+      <div slot="ranges" class="ranges" role="group" aria-label="Contribution range">
+        <button type="button" data-range="1Y" aria-pressed="true">1Y</button>
+        <button type="button" data-range="6M" aria-pressed="false">6M</button>
+        <button type="button" data-range="90D" aria-pressed="false">90D</button>
+      </div>
+      <ContributionCalendar slot="calendar" />
+    </Activity>
+    <Projects />
+    <Skills />
+    <Education />
+    <Contact />
+  </main>
+
+  <script>
+    // Mobile menu drawer with Escape & focus return
+    const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+    const closeBtn = document.querySelector<HTMLButtonElement>('[data-menu-close]');
+    const drawer = document.querySelector<HTMLElement>('[data-mobile-drawer]');
+
+    const setDrawer = (open: boolean) => {
+      if (!drawer || !openBtn) return;
+      drawer.hidden = !open;
+      openBtn.setAttribute('aria-expanded', String(open));
+      if (open) {
+        closeBtn?.focus();
+      } else {
+        openBtn.focus();
+      }
+    };
+
+    openBtn?.addEventListener('click', () => setDrawer(true));
+    closeBtn?.addEventListener('click', () => setDrawer(false));
+    drawer?.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        if (!drawer) return;
+        drawer.hidden = true;
+        openBtn?.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer && !drawer.hidden) setDrawer(false);
+    });
+
+    // Active navigation link tracking
+    const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav-link], [data-drawer-link]')];
+    const sections = ['about', 'activity', 'projects', 'skills', 'education', 'contact']
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if ('IntersectionObserver' in window && sections.length) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.find((entry) => entry.isIntersecting);
+          if (!visible) return;
+          const id = visible.target.id;
+          navLinks.forEach((link) => {
+            const match = link.dataset.navLink === id || link.dataset.drawerLink === id;
+            if (match) link.setAttribute('aria-current', 'true');
+            else link.removeAttribute('aria-current');
+          });
+        },
+        { rootMargin: '-35% 0px -55% 0px' },
+      );
+      sections.forEach((sec) => obs.observe(sec));
+    }
+
+    // Contribution range switching & day selection (single validated snapshot)
+    const snapEl = document.getElementById('contribution-snapshot');
+    const detailEl = document.querySelector<HTMLElement>('[data-calendar-detail]');
+    const rangeButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-range]')];
+    const dayCells = [...document.querySelectorAll<HTMLButtonElement>('.day-cell')];
+
+    const shortDate = (iso: string | null) => {
+      if (!iso) return '—';
+      const [y, m, d] = iso.split('-').map(Number);
+      return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        timeZone: 'UTC',
+      });
+    };
+
+    if (snapEl) {
+      const data = JSON.parse(snapEl.textContent || '{}');
+      const setMetric = (name: string, value: string | number) => {
+        const el = document.querySelector(`[data-metric="${name}"] span`) || document.querySelector(`[data-metric="${name}"]`);
+        if (el) el.textContent = String(value);
+      };
+
+      const applyRange = (key: '1Y' | '6M' | '90D') => {
+        const m = data.ranges?.[key];
+        if (!m) return;
+        rangeButtons.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.range === key)));
+        setMetric('total', m.contributions);
+        setMetric('active', m.activeDays);
+        setMetric('streak', m.longestStreak);
+        setMetric('peak', m.busiestDay ? m.busiestDay.count : 0);
+        const peakSub = document.querySelector('[data-metric-sub="peak"]');
+        if (peakSub) peakSub.textContent = m.busiestDay ? shortDate(m.busiestDay.date) : '—';
+
+        dayCells.forEach((cell) => {
+          const d = cell.dataset.date || '';
+          const inRange = !m.startDate || d >= m.startDate;
+          cell.dataset.inactive = String(!inRange);
+          cell.tabIndex = inRange ? 0 : -1;
+        });
+
+        if (detailEl) {
+          detailEl.textContent = m.busiestDay
+            ? `${key} · ${m.contributions} contributions · Peak: ${m.busiestDay.count} on ${shortDate(m.busiestDay.date)}`
+            : `${key} · 0 contributions`;
+        }
+      };
+
+      rangeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.range as '1Y' | '6M' | '90D';
+          applyRange(k);
+        });
+      });
+
+      const showCell = (cell: HTMLButtonElement) => {
+        dayCells.forEach((c) => c.removeAttribute('data-selected'));
+        cell.setAttribute('data-selected', 'true');
+        if (detailEl) detailEl.textContent = cell.getAttribute('aria-label') || '';
+      };
+
+      dayCells.forEach((cell) => {
+        cell.addEventListener('click', () => showCell(cell));
+        cell.addEventListener('mouseenter', () => showCell(cell));
+        cell.addEventListener('focus', () => showCell(cell));
+      });
+
+      // Scroll calendar container to most recent weeks on narrower viewports
+      const weeksEl = document.querySelector<HTMLElement>('.weeks');
+      if (weeksEl && weeksEl.scrollWidth > weeksEl.clientWidth) {
+        weeksEl.scrollLeft = weeksEl.scrollWidth;
+      }
+    }
+
+    // Email copy button (active only when PUBLIC_CONTACT_EMAIL is approved & configured)
+    const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+    const feedback = document.querySelector<HTMLElement>('[data-copy-feedback]');
+    copyBtn?.addEventListener('click', async () => {
+      const email = copyBtn.dataset.copyEmail || '';
+      if (!email) return;
+      try {
+        await navigator.clipboard.writeText(email);
+        if (feedback) feedback.textContent = `Copied ${email} to clipboard.`;
+      } catch {
+        if (feedback) feedback.textContent = `Email: ${email}`;
+      }
+    });
+  </script>
+</Base>

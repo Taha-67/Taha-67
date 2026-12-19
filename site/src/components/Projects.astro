@@ -1,53 +1,96 @@
-<section class="wrap chapter projects" id="projects">
+---
+import { PROJECTS, withBase } from '../data/site';
+---
+<section class="wrap chapter projects" id="projects" data-motion-phase="07a">
   <p class="index"><span>03</span> Projects</p>
   <article class="product gym">
     <figure>
-      <img src="./art/gymstack-dashboard.webp" width="1280" height="701" alt="GymStack desktop dashboard with membership and revenue summaries" />
+      <img src={withBase('art/gymstack-dashboard.webp')} width="1280" height="701" alt="GymStack desktop dashboard with membership and revenue summaries" loading="lazy" />
     </figure>
     <div>
-      <h3><img src="./art/gymstack-mark.svg" alt="" width="44" height="44" />GymStack</h3>
-      <p class="tools">Java · JavaFX · SQLite</p>
-      <p>An offline desktop app for managing gym memberships, renewals and fees.</p>
+      <h3><img src={withBase('art/gymstack-mark.svg')} alt="" width="44" height="44" />GymStack</h3>
+      <p class="tools">Java · JavaFX · SQLite · v2.0.0</p>
+      <p>An offline-first desktop app for managing gym memberships, renewals, fees and local workspaces.</p>
       <details>
-        <summary>Inside the workspace</summary>
-        <p>Member records stay on the device. The native workspace supports encryption, key recovery and migration.</p>
-        <img src="./art/workspace.svg" alt="GymStack writes to an encrypted local workspace with a separate recovery path." />
+        <summary>Case study · Inside the workspace</summary>
+        <dl class="case-grid">
+          <div>
+            <dt>Problem &amp; scope</dt>
+            <dd>Small gyms need dependable membership and fee tracking without relying on constant internet access or external SaaS subscriptions. Built end-to-end as a standalone JavaFX desktop application.</dd>
+          </div>
+          <div>
+            <dt>Architecture &amp; security</dt>
+            <dd>SQLite records stay local on the device. The native workspace supports encryption, key recovery and migration flows.</dd>
+          </div>
+          <div>
+            <dt>Verification &amp; limits</dt>
+            <dd>Release v2.0.0 reports five target CI builds (Windows x64, macOS Intel/Apple Silicon, Linux x64/ARM64) and native Windows 11 x64 verification. Application signing and notarization remain deferred; the browser demo uses fictional local data.</dd>
+          </div>
+        </dl>
+        <img src={withBase('art/workspace.svg')} alt="GymStack writes to an encrypted local workspace with a separate recovery path." loading="lazy" />
       </details>
       <div class="links">
-        <a href="https://github.com/Taha-67/GymStack">Source</a>
-        <a href="https://taha-67.github.io/GymStack/demo/">Browser demo</a>
-        <a href="https://github.com/Taha-67/GymStack/releases/tag/v2.0.0">v2.0.0</a>
+        <a href={PROJECTS.gymstack.repo}>Source</a>
+        <a href={PROJECTS.gymstack.demo}>Browser demo</a>
+        <a href={PROJECTS.gymstack.release}>v2.0.0</a>
+        <a href={PROJECTS.gymstack.site}>Product site</a>
       </div>
     </div>
   </article>
   <article class="product forum">
     <figure>
-      <img src="./art/threadhub.webp" width="1280" height="800" alt="ThreadHub community feed with discussions grouped by category" />
+      <img src={withBase('art/threadhub.webp')} width="1280" height="800" alt="ThreadHub community feed with discussions grouped by category" loading="lazy" />
     </figure>
     <div>
-      <h3><img src="./art/threadhub-mark.svg" alt="" width="44" height="44" />ThreadHub</h3>
-      <p class="tools">PHP · JavaScript · MariaDB</p>
-      <p>A community forum for starting discussions and following nested replies.</p>
+      <h3><img src={withBase('art/threadhub-mark.svg')} alt="" width="44" height="44" />ThreadHub</h3>
+      <p class="tools">PHP 8.3 · PDO · MariaDB · JavaScript · v2.0.0</p>
+      <p>A community forum for starting discussions, following nested Chikari replies, command search and reputation workflows.</p>
       <details>
-        <summary>Inside a discussion</summary>
-        <p>Each reply keeps a link to its parent. When a parent is removed, the replies beneath it keep their place in the conversation.</p>
-        <img src="./art/replies.svg" alt="Two branches under a discussion, with a reply preserved below a removed parent." />
+        <summary>Case study · Inside a discussion</summary>
+        <dl class="case-grid">
+          <div>
+            <dt>Problem &amp; scope</dt>
+            <dd>Threaded discussions break down when deleting a parent hides the replies underneath. Designed and built to preserve conversation structure across branching threads.</dd>
+          </div>
+          <div>
+            <dt>Architecture &amp; security</dt>
+            <dd>16 normalized InnoDB tables accessed via PDO, vanilla JavaScript UI, Argon2id password hashing and CSRF protection.</dd>
+          </div>
+          <div>
+            <dt>Verification &amp; limits</dt>
+            <dd>Backed by automated unit, integration and HTTP checks. The GitHub Pages preview simulates local state separately from the live PHP/MariaDB deployment.</dd>
+          </div>
+        </dl>
+        <img src={withBase('art/replies.svg')} alt="Two branches under a discussion, with a reply preserved below a removed parent." loading="lazy" />
       </details>
       <div class="links">
-        <a href="https://github.com/Taha-67/ThreadHub-Community-Forum">Source</a>
-        <a href="https://threadhub.alwaysdata.net/">Live forum</a>
-        <a href="https://github.com/Taha-67/ThreadHub-Community-Forum/releases/tag/v2.0.0">v2.0.0</a>
+        <a href={PROJECTS.threadhub.repo}>Source</a>
+        <a href={PROJECTS.threadhub.live}>Live forum</a>
+        <a href={PROJECTS.threadhub.preview}>Preview</a>
+        <a href={PROJECTS.threadhub.release}>v2.0.0</a>
       </div>
     </div>
   </article>
   <article class="upstream">
-    <h3><slot name="icon"></slot>GymMane</h3>
+    <h3>
+      <slot name="icon">
+        <span class="upstream-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7M6 9v12"/></svg>
+        </span>
+      </slot>
+      GymMane
+    </h3>
     <div>
-      <p class="tools">Open-source contribution · InlitX</p>
-      <p>I added optional detailed muscle tracking while preserving existing totals and workout history.</p>
+      <p class="tools">Upstream open-source contribution · InlitX/GymMane (GPL-3.0)</p>
+      <p>Added optional detailed muscle tracking (154 selectable targets, 419 reviewed catalogue defaults, multiple tags and custom labels) while preserving existing muscle totals, categories and workout history.</p>
+      <p class="upstream-evidence">
+        Issue #442 was accepted and assigned; PR #590 merged 14 December 2026. PR verification results (not cumulative product metrics): 1,502 regression tests passed (6 skipped, 0 failed), 110 focused integration tests and 16 standalone sync tests passed, static analysis clean. Two-device sync, live Wear transfer and spoken TalkBack were unverified.
+      </p>
       <div class="links">
-        <a href="https://github.com/InlitX/GymMane/issues/442">Issue #442</a>
-        <a href="https://github.com/InlitX/GymMane/pull/590">Merged PR #590</a>
+        <a href={PROJECTS.gymmane.issue}>Issue #442</a>
+        <a href={PROJECTS.gymmane.pr}>Merged PR #590</a>
+        <a href={PROJECTS.gymmane.acknowledgement}>Maintainer note</a>
+        <a href={PROJECTS.gymmane.upstream}>Upstream repo</a>
       </div>
     </div>
   </article>

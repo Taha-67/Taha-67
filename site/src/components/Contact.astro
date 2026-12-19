@@ -1,24 +1,43 @@
-<section class="wrap chapter contact" id="contact">
+---
+import { PROFILE, withBase } from '../data/site';
+const hasEmail = Boolean(PROFILE.publicEmail);
+---
+<section class="wrap chapter contact" id="contact" data-motion-phase="07a">
   <p class="index"><span>06</span> Contact</p>
   <div class="channels">
-    <slot name="email">
-      <div class="channel">
+    {hasEmail ? (
+      <button
+        type="button"
+        class="channel channel-action"
+        data-copy-email={PROFILE.publicEmail}
+        aria-label={`Copy email address ${PROFILE.publicEmail}`}
+      >
         <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5h20v14H2zM2 5l10 8L22 5" /></svg>
         Email
-      </div>
-    </slot>
-    <a class="channel" href="https://github.com/Taha-67">
+        <span class="channel-meta">{PROFILE.publicEmail}</span>
+      </button>
+    ) : (
+      <a class="channel" href={PROFILE.githubUrl}>
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5h20v14H2zM2 5l10 8L22 5" /></svg>
+        Email
+        <span class="channel-meta">Reach out via GitHub</span>
+      </a>
+    )}
+    <a class="channel" href={PROFILE.githubUrl}>
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 7a2 2 0 1 0 0-4 2 2 0 1 0 0 4M7 21a2 2 0 1 0 0-4 2 2 0 1 0 0 4M17 9a2 2 0 1 0 0-4 2 2 0 1 0 0 4M7 7v10m10-8c0 7-10 2-10 8" /></svg>
       GitHub
+      <span class="channel-meta">github.com/{PROFILE.handle}</span>
     </a>
-    <a class="channel resume" href="./resume/">
+    <a class="channel resume" href={withBase('resume/')}>
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg>
       Résumé
+      <span class="channel-meta">View &amp; print / Save PDF</span>
     </a>
   </div>
+  <p class="contact-feedback" role="status" aria-live="polite" data-copy-feedback></p>
 </section>
 <footer class="wrap signature">
-  <img src="./art/mt.webp" width="48" height="48" alt="" />
-  <span>Mohammed Taha <slot name="year"></slot></span>
+  <img src={withBase('art/mt.webp')} width="48" height="48" alt="" />
+  <span>{PROFILE.name} {PROFILE.copyrightYear}</span>
   <a href="#top">Back to top</a>
 </footer>

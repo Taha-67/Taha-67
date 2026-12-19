@@ -1,17 +1,20 @@
-<section class="wrap chapter activity" id="activity">
+---
+import { PROFILE } from '../data/site';
+---
+<section class="wrap chapter activity" id="activity" data-motion-phase="07a">
   <p class="index"><span>02</span> GitHub Activity</p>
   <h2>Development <em>activity.</em></h2>
-  <dl class="metrics">
-    <div><dt>Contributions</dt><dd><slot name="total">—</slot></dd></div>
-    <div><dt>Active days</dt><dd><slot name="active">—</slot></dd></div>
-    <div><dt>Longest streak</dt><dd><slot name="streak">—</slot></dd></div>
-    <div><dt>Busiest day</dt><dd><slot name="peak">—</slot></dd></div>
+  <dl class="metrics" aria-live="polite">
+    <div><dt>Contributions</dt><dd data-metric="total"><slot name="total">—</slot></dd></div>
+    <div><dt>Active days</dt><dd data-metric="active"><slot name="active">—</slot></dd></div>
+    <div><dt>Longest streak</dt><dd data-metric="streak"><slot name="streak">—</slot></dd></div>
+    <div><dt>Busiest day</dt><dd data-metric="peak"><slot name="peak">—</slot></dd></div>
   </dl>
-  <div class="calendar">
+  <div class="calendar" data-calendar-root>
     <header>
       <h3>Contribution calendar</h3>
       <slot name="ranges"></slot>
     </header>
-    <slot name="calendar"><a href="https://github.com/Taha-67">View activity on GitHub</a></slot>
+    <slot name="calendar"><a href={PROFILE.githubUrl}>View activity on GitHub</a></slot>
   </div>
 </section>

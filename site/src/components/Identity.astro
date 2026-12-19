@@ -1,24 +1,49 @@
-<header class="wrap mast" id="top">
-  <a class="brand" href="#top" aria-label="Mohammed Taha"><b>&#123;</b> MT <b>&#125;</b></a>
+---
+import { PROFILE, withBase } from '../data/site';
+const navItems = [
+  { href: '#about', label: 'About' },
+  { href: '#activity', label: 'Activity' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#education', label: 'Education' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+<header class="wrap mast" id="top" data-motion-phase="07a">
+  <a class="brand" href="#top" aria-label={PROFILE.name}><b>&#123;</b> MT <b>&#125;</b></a>
   <nav aria-label="Primary">
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-    <a href="#about">About</a>
-    <a href="#activity">Activity</a>
-    <a href="#skills">Skills</a>
-    <a href="#education">Education</a>
+    {navItems.map((item) => (
+      <a href={item.href} data-nav-link={item.href.slice(1)}>{item.label}</a>
+    ))}
   </nav>
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="mobile-nav"
+    aria-label="Open menu"
+    data-menu-open
+  >
+    Menu
+  </button>
 </header>
-<section class="wrap identity" aria-labelledby="name">
+<div class="mobile-drawer" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Site navigation" hidden data-mobile-drawer>
+  <button class="drawer-close" type="button" aria-label="Close menu" data-menu-close>Close</button>
+  {navItems.map((item) => (
+    <a href={item.href} data-drawer-link={item.href.slice(1)}>{item.label}</a>
+  ))}
+  <a href={withBase('resume/')}>Résumé</a>
+</div>
+<section class="wrap identity" aria-labelledby="name" data-motion-phase="07a">
   <div>
     <h1 id="name">Mohammed <em>Taha</em></h1>
-    <p>Software Developer &amp; Creative Technologist</p>
+    <p>{PROFILE.title}</p>
     <div class="actions">
       <a class="button primary" href="#projects">Projects</a>
-      <a class="button" href="./resume/">Résumé</a>
+      <a class="button" href={withBase('resume/')}>Résumé</a>
     </div>
   </div>
   <div class="portrait">
-    <img src="./art/mt.webp" alt="MT" width="768" height="768" fetchpriority="high" />
+    <img src={withBase('art/mt.webp')} alt="MT" width="768" height="768" fetchpriority="high" />
   </div>
 </section>
