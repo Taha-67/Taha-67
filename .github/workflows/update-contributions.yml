@@ -1,0 +1,33 @@
+name: Validate contribution snapshot
+
+on:
+  workflow_dispatch:
+  # Daily refresh schedule will be enabled after Phase 10 publication approval:
+  # schedule:
+  #   - cron: '17 3 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check script syntax
+        run: node --check scripts/fetch-contributions.mjs
+
+      - name: Validate snapshot if present
+        run: |
+          if [ -f site/data/contributions.json ]; then
+            node scripts/fetch-contributions.mjs --validate site/data/contributions.json
+          else
+            echo "No snapshot file committed yet; skipping live fetch until publication."
+          fi
