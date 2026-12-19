@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 124" fill="none">
+  <g stroke="#b6c88a" stroke-width="1.6">
+    <rect x="5" y="34" width="76" height="54" rx="6"/>
+    <path d="M5 47H81M81 62H126M214 62H249M30 97H57M43 88V97"/>
+    <rect x="126" y="34" width="88" height="54" rx="12"/>
+    <rect x="159" y="56" width="22" height="18" rx="3"/>
+    <path d="M163 56V51a7 7 0 0 1 14 0V56M249 62H258" />
+    <circle cx="271" cy="62" r="13"/>
+    <path d="M284 62H330V72H320V62M310 62V70"/>
+  </g>
+  <g fill="#f6f3ed" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">
+    <text x="43" y="118">Desktop</text><text x="170" y="118">Local vault</text><text x="292" y="118">Recovery</text>
+  </g>
+</svg>

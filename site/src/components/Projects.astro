@@ -1,0 +1,54 @@
+<section class="wrap chapter projects" id="projects">
+  <p class="index"><span>03</span> Projects</p>
+  <article class="product gym">
+    <figure>
+      <img src="./art/gymstack-dashboard.webp" width="1280" height="701" alt="GymStack desktop dashboard with membership and revenue summaries" />
+    </figure>
+    <div>
+      <h3><img src="./art/gymstack-mark.svg" alt="" width="44" height="44" />GymStack</h3>
+      <p class="tools">Java · JavaFX · SQLite</p>
+      <p>An offline desktop app for managing gym memberships, renewals and fees.</p>
+      <details>
+        <summary>Inside the workspace</summary>
+        <p>Member records stay on the device. The native workspace supports encryption, key recovery and migration.</p>
+        <img src="./art/workspace.svg" alt="GymStack writes to an encrypted local workspace with a separate recovery path." />
+      </details>
+      <div class="links">
+        <a href="https://github.com/Taha-67/GymStack">Source</a>
+        <a href="https://taha-67.github.io/GymStack/demo/">Browser demo</a>
+        <a href="https://github.com/Taha-67/GymStack/releases/tag/v2.0.0">v2.0.0</a>
+      </div>
+    </div>
+  </article>
+  <article class="product forum">
+    <figure>
+      <img src="./art/threadhub.webp" width="1280" height="800" alt="ThreadHub community feed with discussions grouped by category" />
+    </figure>
+    <div>
+      <h3><img src="./art/threadhub-mark.svg" alt="" width="44" height="44" />ThreadHub</h3>
+      <p class="tools">PHP · JavaScript · MariaDB</p>
+      <p>A community forum for starting discussions and following nested replies.</p>
+      <details>
+        <summary>Inside a discussion</summary>
+        <p>Each reply keeps a link to its parent. When a parent is removed, the replies beneath it keep their place in the conversation.</p>
+        <img src="./art/replies.svg" alt="Two branches under a discussion, with a reply preserved below a removed parent." />
+      </details>
+      <div class="links">
+        <a href="https://github.com/Taha-67/ThreadHub-Community-Forum">Source</a>
+        <a href="https://threadhub.alwaysdata.net/">Live forum</a>
+        <a href="https://github.com/Taha-67/ThreadHub-Community-Forum/releases/tag/v2.0.0">v2.0.0</a>
+      </div>
+    </div>
+  </article>
+  <article class="upstream">
+    <h3><slot name="icon"></slot>GymMane</h3>
+    <div>
+      <p class="tools">Open-source contribution · InlitX</p>
+      <p>I added optional detailed muscle tracking while preserving existing totals and workout history.</p>
+      <div class="links">
+        <a href="https://github.com/InlitX/GymMane/issues/442">Issue #442</a>
+        <a href="https://github.com/InlitX/GymMane/pull/590">Merged PR #590</a>
+      </div>
+    </div>
+  </article>
+</section>
