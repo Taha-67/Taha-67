@@ -1,0 +1,24 @@
+<section class="wrap chapter contact" id="contact">
+  <p class="index"><span>06</span> Contact</p>
+  <div class="channels">
+    <slot name="email">
+      <div class="channel">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5h20v14H2zM2 5l10 8L22 5" /></svg>
+        Email
+      </div>
+    </slot>
+    <a class="channel" href="https://github.com/Taha-67">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 7a2 2 0 1 0 0-4 2 2 0 1 0 0 4M7 21a2 2 0 1 0 0-4 2 2 0 1 0 0 4M17 9a2 2 0 1 0 0-4 2 2 0 1 0 0 4M7 7v10m10-8c0 7-10 2-10 8" /></svg>
+      GitHub
+    </a>
+    <a class="channel resume" href="./resume/">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg>
+      Résumé
+    </a>
+  </div>
+</section>
+<footer class="wrap signature">
+  <img src="./art/mt.webp" width="48" height="48" alt="" />
+  <span>Mohammed Taha <slot name="year"></slot></span>
+  <a href="#top">Back to top</a>
+</footer>
