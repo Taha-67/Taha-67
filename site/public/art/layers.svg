@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 320" fill="none">
+  <defs>
+    <linearGradient id="edge" x2="1" y2=".4">
+      <stop stop-color="#580817"/><stop offset=".48" stop-color="#fc4850"/><stop offset="1" stop-color="#841126"/>
+    </linearGradient>
+    <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r=".8" fill="#76303a"/>
+    </pattern>
+  </defs>
+  <rect width="450" height="320" fill="url(#dots)"/>
+  <g transform="matrix(1 .32 -.62 .76 161 128)" stroke-width="1.6">
+    <rect x="0" y="0" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
+    <rect x="-6" y="-10" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
+    <rect x="-12" y="-20" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
+    <rect x="-18" y="-30" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
+    <rect x="-24" y="-40" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
+    <rect x="-30" y="-50" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
+    <rect x="-36" y="-60" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
+    <rect x="-42" y="-70" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
+    <rect x="-48" y="-80" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
+    <rect x="-54" y="-90" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
+    <rect x="-60" y="-100" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
+    <rect x="-66" y="-110" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
+    <g transform="translate(-66 -110)">
+      <path d="M0 24H210M55 24V132" stroke="#a52031"/>
+      <path d="M11 12h5m6 0h5m6 0h5M12 44H43M12 57H32M12 70H38" stroke="#ef4851" stroke-width="3"/>
+      <path d="M111 58L87 77l24 19m44-38 24 19-24 19m-15-48-14 58" stroke="#ffede4" stroke-width="4"/>
+    </g>
+  </g>
+</svg>

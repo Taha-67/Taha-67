@@ -1,0 +1,62 @@
+.about {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 6%;
+  align-items: center;
+}
+.about img { width: 100%; height: auto; }
+.about div > p:not(.index) {
+  margin-top: 1.4em;
+  max-width: 53ch;
+  font-size: clamp(1rem, 1.4vw, 1.28rem);
+  color: var(--quiet);
+}
+.about h2 { font-size: clamp(2.2rem, 5vw, 4.55rem); }
+.activity { position: relative; }
+.activity::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: var(--section);
+  width: min(14vw, 180px);
+  aspect-ratio: 1.5;
+  background: url('../art/signal.svg') center/contain no-repeat;
+}
+.activity h2 { font-size: min(5.9vw, 5.25rem); white-space: nowrap; }
+.activity em, .about em { color: var(--crimson); }
+.metrics {
+  border-top: 1px solid #6c2330;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-block: 40px;
+  padding-top: 32px;
+}
+.metrics div { display: flex; flex-direction: column-reverse; }
+.metrics dt, .calendar small { color: var(--quiet); }
+.metrics dd { font-size: clamp(2.2rem, 4.4vw, 4.2rem); letter-spacing: -.06em; line-height: 1.2; }
+.calendar {
+  padding: clamp(14px, 2.6vw, 38px);
+  border-radius: 18px;
+  border: 1px solid #49212a;
+  background: #0e080a;
+}
+.calendar header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+.calendar h3 { font: 500 .94rem/1.4 Geist, sans-serif; letter-spacing: 0; }
+.calendar button { border: 0; border-radius: 8px; min-width: 46px; min-height: 44px; background: transparent; }
+.calendar button[aria-pressed="true"] { background: var(--wine); color: white; }
+.weeks { overflow-x: auto; padding: 6px 0 12px; }
+.days { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, auto); gap: 4px; min-width: 740px; }
+.days > * { aspect-ratio: 1; background: #2a1c20; border-radius: 24%; }
+.days [data-level="1"] { background: #711326; }
+.days [data-level="2"] { background: #ae1731; }
+.days [data-level="3"] { background: #e8313b; }
+.days [data-level="4"] { background: #ff8274; }
+@media (max-width: 760px) {
+  .about { grid-template-columns: 1fr; gap: 26px; }
+  .about img { max-width: 360px; justify-self: center; }
+  .activity::before { width: 64px; transform: translateY(-12px); }
+  .activity h2 { font-size: 8.2vw; }
+  .metrics { grid-template-columns: 1fr 1fr; margin-block: 24px; padding-top: 20px; }
+  .metrics dt { font-size: .9rem; }
+}

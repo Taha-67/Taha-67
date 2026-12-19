@@ -1,0 +1,17 @@
+<section class="wrap chapter activity" id="activity">
+  <p class="index"><span>02</span> GitHub Activity</p>
+  <h2>Development <em>activity.</em></h2>
+  <dl class="metrics">
+    <div><dt>Contributions</dt><dd><slot name="total">—</slot></dd></div>
+    <div><dt>Active days</dt><dd><slot name="active">—</slot></dd></div>
+    <div><dt>Longest streak</dt><dd><slot name="streak">—</slot></dd></div>
+    <div><dt>Busiest day</dt><dd><slot name="peak">—</slot></dd></div>
+  </dl>
+  <div class="calendar">
+    <header>
+      <h3>Contribution calendar</h3>
+      <slot name="ranges"></slot>
+    </header>
+    <slot name="calendar"><a href="https://github.com/Taha-67">View activity on GitHub</a></slot>
+  </div>
+</section>
