@@ -40,8 +40,8 @@ const fetchedDate = snapshot.fetchedAt ? formatShortDate(snapshot.fetchedAt.slic
 const peak = snapshot.ranges['1Y'].busiestDay;
 ---
 <div class="calendar-shell" data-snake-host data-motion-phase="07a">
-  <div class="weeks" role="region" aria-label="GitHub contribution calendar" tabindex="-1">
-    <div class="calendar-months" style={`--week-cols: ${totalCols}`} aria-hidden="true">
+  <div class="weeks" style={`--week-cols: ${totalCols}`} role="region" aria-label="GitHub contribution calendar">
+    <div class="calendar-months" aria-hidden="true">
       {monthLabels.map((label) => <span>{label}</span>)}
     </div>
     <div class="calendar-body">
@@ -54,7 +54,7 @@ const peak = snapshot.ranges['1Y'].busiestDay;
         <span>Fri</span>
         <span></span>
       </div>
-      <div class="days" data-calendar-grid style={`grid-template-columns: repeat(${totalCols}, 14px)`}>
+      <div class="days" data-calendar-grid>
         {paddedCells.map((cell) =>
           cell.pad ? (
             <span class="day-pad" aria-hidden="true"></span>
@@ -76,13 +76,12 @@ const peak = snapshot.ranges['1Y'].busiestDay;
       </div>
     </div>
   </div>
-  <button type="button" class="motion-control" data-motion-toggle hidden>Pause snake</button>
-</div>
-
-<div class="calendar-footer">
   <span class="calendar-detail" aria-live="polite" data-calendar-detail>
     {peak ? `Select a day · Peak: ${peak.count} on ${formatShortDate(peak.date)}` : 'Select a day to inspect activity'}
   </span>
+</div>
+
+<div class="calendar-footer">
   <span class="calendar-legend" aria-label="Contribution intensity legend">
     <span>Less</span>
     <i data-level="0"></i>

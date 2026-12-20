@@ -142,6 +142,20 @@ const initial = snapshot.ranges['1Y'];
       let cursor = dayCells.at(-1);
       let selected: HTMLButtonElement | undefined;
 
+      let summary = '';
+      function fitMonths() {
+        let right = -Infinity;
+        const edge = months.getBoundingClientRect().right;
+        for (const label of labels) {
+          if (label.hidden || !label.textContent) continue;
+          const left = label.getBoundingClientRect().left;
+          const fits = left >= right && left + 22 <= edge;
+          label.style.visibility = fits ? 'visible' : 'hidden';
+          if (fits) right = left + 28;
+        }
+      }
+      new ResizeObserver(fitMonths).observe(months);
+      grid.addEventListener('animationend', () => grid.removeAttribute('data-changing'));
       const applyRange = (key: '1Y' | '6M' | '90D') => {
         const m = data.ranges?.[key];
         if (!m) return;
@@ -167,8 +181,8 @@ const initial = snapshot.ranges['1Y'];
         const offset = Number(first.dataset.row);
         const columns = Math.ceil((offset + active.length) / 7);
         first.style.gridRowStart = String(offset + 1);
-        grid.style.gridTemplateColumns = `repeat(${columns}, 14px)`;
-        months.style.setProperty('--week-cols', String(columns));
+        grid.removeAttribute('data-changing');
+        weeks.style.setProperty('--week-cols', String(columns));
         let previous = '';
         for (const [col, label] of labels.entries()) {
           label.hidden = col >= columns;
@@ -179,10 +193,13 @@ const initial = snapshot.ranges['1Y'];
           label.textContent = month === previous ? '' : month;
           previous = month;
         }
-        motion(active);
-
-        if (detailEl) {
-          detailEl.textContent = `${shortDate(m.startDate)} – ${shortDate(cursor!.dataset.date!)} · Select a day`;
+        fitMonths();
+        motion.setRange(active);
+        summary = `${shortDate(m.startDate)} – ${shortDate(cursor!.dataset.date!)} · Select a day`;
+        if (detailEl) detailEl.textContent = summary;
+        if (key !== grid.dataset.range) {
+          if (grid.dataset.range) grid.setAttribute('data-changing', '');
+          grid.dataset.range = key;
         }
       };
 
@@ -195,6 +212,7 @@ const initial = snapshot.ranges['1Y'];
 
       const showCell = (cell: HTMLButtonElement) => {
         selected?.removeAttribute('data-selected');
+        motion.inspect(true);
         selected = cell;
         cell.setAttribute('data-selected', 'true');
         if (detailEl) detailEl.textContent = cell.getAttribute('aria-label') || '';
@@ -208,9 +226,26 @@ const initial = snapshot.ranges['1Y'];
       }
       for (const cell of dayCells) {
         cell.addEventListener('click', () => move(cell));
-        cell.addEventListener('mouseenter', () => showCell(cell));
+        cell.addEventListener('pointerenter', event => {
+          if (event.pointerType === 'mouse' && !cell.disabled) showCell(cell);
+        });
         cell.addEventListener('focus', () => move(cell));
       }
+      const endInspection = () => {
+        selected?.removeAttribute('data-selected');
+        selected = undefined;
+        if (detailEl) detailEl.textContent = summary;
+        motion.inspect(false);
+      };
+      grid.addEventListener('pointerleave', event => {
+        if (event.pointerType === 'mouse' && !grid.matches(':focus-within')) endInspection();
+      });
+      grid.addEventListener('focusout', event => {
+        if (!grid.contains(event.relatedTarget as Node | null)) endInspection();
+      });
+      document.addEventListener('pointerdown', event => {
+        if (selected && !grid.contains(event.target as Node)) endInspection();
+      });
       grid.addEventListener('keydown', event => {
         if (!cursor) return;
         const index = active.indexOf(cursor);
