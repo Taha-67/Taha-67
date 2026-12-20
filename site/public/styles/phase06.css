@@ -195,13 +195,31 @@ html {
   pointer-events: none;
 }
 
-/* Reserved overlay host for Phase 07A 9-segment looping snake */
-.snake-layer {
+.days > .snake-layer {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  aspect-ratio: auto;
+  border-radius: 0;
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
+.calendar .day-cell[data-eaten] { background: #2a1c20; }
+.calendar .motion-control {
+  color: var(--paper);
+  font-size: .875rem;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+.calendar-weekdays { position: sticky; left: 0; z-index: 3; background: #0e080a; }
+.calendar .day-cell:focus-visible { outline-offset: -2px; }
+.weeks { scroll-padding-inline: 42px 4px; }
+@media (forced-colors: active) {
+  .calendar .day-cell { border: 1px solid ButtonText; }
+  .calendar .day-cell:not([data-level="0"]) { background: Highlight; forced-color-adjust: none; }
+}
 .calendar-footer {
   display: flex;
   justify-content: space-between;
