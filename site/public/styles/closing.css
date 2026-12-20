@@ -53,7 +53,9 @@
   line-height: 1.1;
   letter-spacing: -.05em;
 }
-.channel.resume { grid-column: 1 / -1; flex-direction: row-reverse; justify-content: space-between; align-items: center; }
+.channel-meta, .contact-feedback { overflow-wrap: anywhere; }
+.channel.resume { grid-column: 1 / -1; position: relative; padding-right: 64px; }
+.channel.resume svg { position: absolute; right: 24px; top: calc(50% - 12px); }
 a.channel:hover, button.channel:hover { border-color: var(--crimson); background: #1b0b0f; }
 .signature { display: flex; align-items: center; gap: 14px; border-top: 1px solid var(--rule); padding-block: 32px; }
 .signature img { border-radius: 50%; }

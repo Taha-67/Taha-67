@@ -315,9 +315,6 @@ html {
   text-align: left;
   width: 100%;
 }
-.channel.resume .channel-meta {
-  margin-top: 0;
-}
 .contact-feedback {
   margin-top: 14px;
   font: 400 0.88rem/1.4 var(--mono);
@@ -331,9 +328,6 @@ html {
   .channel-meta {
     margin-top: -12px;
     font-size: 0.76rem;
-  }
-  .channel.resume {
-    flex-direction: row-reverse;
   }
 }
 @media (max-width: 520px) {
