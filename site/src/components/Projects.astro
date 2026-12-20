@@ -74,9 +74,7 @@ import { PROJECTS, withBase } from '../data/site';
   <article class="upstream">
     <h3>
       <slot name="icon">
-        <span class="upstream-badge" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7M6 9v12"/></svg>
-        </span>
+        <img src={withBase(PROJECTS.gymmane.icon)} alt="" width="44" height="44" loading="lazy" />
       </slot>
       GymMane
     </h3>
