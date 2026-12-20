@@ -84,30 +84,6 @@ const initial = snapshot.ranges['1Y'];
       if (event.matches && drawer && !drawer.hidden) setDrawer(false);
     });
 
-    // Active navigation link tracking
-    const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav-link], [data-drawer-link]')];
-    const sections = ['about', 'activity', 'projects', 'skills', 'education', 'contact']
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
-
-    let currentSection = '';
-    const updateNavigation = () => {
-      const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-      const id = atEnd ? 'contact' : sections.filter(section =>
-        section.getBoundingClientRect().top <= innerHeight * .36
-      ).at(-1)?.id ?? '';
-      if (id === currentSection) return;
-      currentSection = id;
-      for (const link of navLinks) {
-        if (id && (link.dataset.navLink === id || link.dataset.drawerLink === id)) {
-          link.setAttribute('aria-current', 'true');
-        } else link.removeAttribute('aria-current');
-      }
-    };
-    window.addEventListener('scroll', updateNavigation, { passive: true });
-    window.addEventListener('resize', updateNavigation);
-    updateNavigation();
-
     import { createSnake } from '../components/snake';
     // Contribution range switching & day selection (single validated snapshot)
     const snapEl = document.getElementById('contribution-snapshot');
