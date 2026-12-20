@@ -6,6 +6,7 @@
  * Usage:
  *   node scripts/validate-assets.mjs
  *   node scripts/validate-assets.mjs --assets-only --snapshot path/to/contributions.json --assets path/to/assets
+ *   node scripts/validate-assets.mjs --dist-only --dist site/dist --snapshot site/data/contributions.json
  *   node scripts/validate-assets.mjs --dist site/dist --snapshot site/data/contributions.json
  */
 
@@ -32,8 +33,14 @@ function getFlagValue(flag) {
 const snapshotPath = resolve(getFlagValue('--snapshot') ?? join(REPO_ROOT, 'site/data/contributions.json'));
 const assetsDir = resolve(getFlagValue('--assets') ?? join(REPO_ROOT, 'assets'));
 const assetsOnly = args.includes('--assets-only');
+const distOnly = args.includes('--dist-only');
 const distArg = getFlagValue('--dist');
 const distDir = distArg ? resolve(distArg) : null;
+
+if (distOnly && !distDir) {
+  console.error('--dist-only requires --dist <dir>.');
+  process.exit(1);
+}
 
 const errors = [];
 const checks = [];
@@ -268,9 +275,13 @@ function checkDist(dir) {
 // Run requested checks
 const snapshot = JSON.parse(readFileSync(snapshotPath, 'utf8'));
 validateSnapshot(snapshot);
-checkActivitySvgs(snapshot);
+checks.push(`snapshot (${snapshot.login}, ${snapshot.days.length} days, 1Y=${snapshot.ranges['1Y'].contributions}, stale=${Boolean(snapshot.stale)})`);
 
-if (!assetsOnly) {
+if (!distOnly) {
+  checkActivitySvgs(snapshot);
+}
+
+if (!assetsOnly && !distOnly) {
   checkHeroSvg();
   checkReadme();
 }

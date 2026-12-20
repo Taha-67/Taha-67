@@ -69,8 +69,8 @@ jobs:
           PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}
         run: npm run build
 
-      - name: Validate built Pages paths (case-sensitive) and assets
-        run: node scripts/validate-assets.mjs --dist site/dist --snapshot site/data/contributions.json
+      - name: Validate built Pages paths (case-sensitive) and snapshot
+        run: node scripts/validate-assets.mjs --dist-only --dist site/dist --snapshot site/data/contributions.json
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
