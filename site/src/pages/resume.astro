@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { PROFILE, PROJECTS, withBase } from '../data/site';
 ---
-<Base title={`Résumé — ${PROFILE.name}`} description={`Printable résumé for ${PROFILE.name}, ${PROFILE.title}.`}>
+<Base title={`Résumé — ${PROFILE.name}`} description={`Printable résumé for ${PROFILE.name}, ${PROFILE.title}.`} path="resume/">
   <main id="main" class="resume-page">
     <div class="resume-toolbar no-print">
       <a class="button" href={withBase('')}>← Back to portfolio</a>
