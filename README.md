@@ -97,7 +97,7 @@
       <details>
         <summary><strong>Inside a discussion</strong></summary>
         <p>Each reply keeps a link to its parent; when a parent is removed, replies beneath it keep their place in the conversation. Built on 16 normalized InnoDB tables with Argon2id password hashing, CSRF protection, and automated unit, integration, and HTTP checks.</p>
-        <p><sub>The GitHub Pages preview is a simulated local-state demo, separate from the live PHP/MariaDB deployment.</sub></p>
+        <p><sub>The GitHub Pages preview is a simulated local-state demo and stays available if the external PHP host is offline.</sub></p>
         <p align="center">
           <img src="./site/public/art/replies.svg" width="100%" alt="Two branches under a discussion, with a reply preserved below a removed parent" />
         </p>
@@ -112,6 +112,7 @@ Contributed optional detailed muscle tracking to <a href="https://github.com/Inl
 
 - **Issue [#442](https://github.com/InlitX/GymMane/issues/442)** — closed; design accepted and assigned to `Taha-67`.
 - **Merged PR [#590](https://github.com/InlitX/GymMane/pull/590)** — merged 14 December 2026 (`154` selectable targets, `419` reviewed catalogue defaults, multiple tags/custom labels). [Maintainer acknowledgement](https://github.com/InlitX/GymMane/pull/590#issuecomment-7712916131).
+- **Release [v2.9.0](https://github.com/InlitX/GymMane/releases/tag/v2.9.0)** — published 15 December 2026; credits `@Taha-67`, `#442`, and `#590` in the official release notes.
 - **PR verification results** <em>(not cumulative product metrics)</em>: `1,502` regression tests passed (`6` skipped, `0` failed), `110` focused integration tests passed, `16` standalone sync tests passed, static analysis clean. Two-device sync, live Wear transfer, and spoken TalkBack were unverified.
 
 ---
@@ -178,7 +179,7 @@ Contributed optional detailed muscle tracking to <a href="https://github.com/Inl
       <p><strong>Independent software development</strong></p>
       <p><sub><a href="#03--projects">GymStack and ThreadHub</a></sub></p>
       <p><strong>Open-source contribution</strong></p>
-      <p><sub><a href="https://github.com/InlitX/GymMane/pull/590">InlitX/GymMane · Issue #442 &amp; PR #590</a></sub></p>
+      <p><sub><a href="https://github.com/InlitX/GymMane/releases/tag/v2.9.0">InlitX/GymMane · Issue #442, PR #590 &amp; v2.9.0</a></sub></p>
     </td>
   </tr>
 </table>

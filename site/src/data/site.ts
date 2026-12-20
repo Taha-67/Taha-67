@@ -41,6 +41,7 @@ export const PROJECTS = {
     issue: 'https://github.com/InlitX/GymMane/issues/442',
     pr: 'https://github.com/InlitX/GymMane/pull/590',
     acknowledgement: 'https://github.com/InlitX/GymMane/pull/590#issuecomment-7712916131',
+    release: 'https://github.com/InlitX/GymMane/releases/tag/v2.9.0',
   },
 } as const;
 

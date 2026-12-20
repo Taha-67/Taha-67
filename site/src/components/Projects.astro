@@ -58,7 +58,7 @@ import { PROJECTS, withBase } from '../data/site';
           </div>
           <div>
             <dt>Verification &amp; limits</dt>
-            <dd>Backed by automated unit, integration and HTTP checks. The GitHub Pages preview simulates local state separately from the live PHP/MariaDB deployment.</dd>
+            <dd>Backed by automated unit, integration and HTTP checks. The GitHub Pages preview simulates local state and remains available if the external PHP host is offline.</dd>
           </div>
         </dl>
         <img src={withBase('art/replies.svg')} alt="Two branches under a discussion, with a reply preserved below a removed parent." loading="lazy" />
@@ -84,11 +84,12 @@ import { PROJECTS, withBase } from '../data/site';
       <p class="tools">Upstream open-source contribution · InlitX/GymMane (GPL-3.0)</p>
       <p>Added optional detailed muscle tracking (154 selectable targets, 419 reviewed catalogue defaults, multiple tags and custom labels) while preserving existing muscle totals, categories and workout history.</p>
       <p class="upstream-evidence">
-        Issue #442 was accepted and assigned; PR #590 merged 14 December 2026. PR verification results (not cumulative product metrics): 1,502 regression tests passed (6 skipped, 0 failed), 110 focused integration tests and 16 standalone sync tests passed, static analysis clean. Two-device sync, live Wear transfer and spoken TalkBack were unverified.
+        Issue #442 was accepted and assigned; PR #590 merged 14 December 2026 and is credited in release v2.9.0 (15 December 2026) with maintainer acknowledgement. PR verification results (not cumulative product metrics): 1,502 regression tests passed (6 skipped, 0 failed), 110 focused integration tests and 16 standalone sync tests passed, static analysis clean. Two-device sync, live Wear transfer and spoken TalkBack were unverified.
       </p>
       <div class="links">
         <a href={PROJECTS.gymmane.issue}>Issue #442</a>
         <a href={PROJECTS.gymmane.pr}>Merged PR #590</a>
+        <a href={PROJECTS.gymmane.release}>Release v2.9.0</a>
         <a href={PROJECTS.gymmane.acknowledgement}>Maintainer note</a>
         <a href={PROJECTS.gymmane.upstream}>Upstream repo</a>
       </div>
