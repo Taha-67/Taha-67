@@ -9,6 +9,8 @@ export const PROFILE = {
   title: 'Software Developer & Creative Technologist',
   handle: 'Taha-67',
   githubUrl: 'https://github.com/Taha-67',
+  instagramUrl: 'https://www.instagram.com/__taha88__/',
+  instagramHandle: '__taha88__',
   siteUrl: 'https://taha-67.github.io/Taha-67/',
   repoUrl: 'https://github.com/Taha-67/Taha-67',
   education: {
@@ -16,8 +18,8 @@ export const PROFILE = {
     institution: 'Bhawanipur Global Campus',
     year: 'Third Year',
   },
-  // Set via PUBLIC_CONTACT_EMAIL only after owner approval of a public address.
-  publicEmail: import.meta.env.PUBLIC_CONTACT_EMAIL || '',
+  // Approved public contact email (owner-approved 2026-12-20; overridable via PUBLIC_CONTACT_EMAIL).
+  publicEmail: import.meta.env.PUBLIC_CONTACT_EMAIL || '07md.taha07@gmail.com',
   copyrightYear: 2026,
 } as const;
 

@@ -302,13 +302,54 @@ html {
 }
 .upstream p a { color: var(--paper); text-decoration-color: var(--crimson); }
 
-/* Contact card helper */
+/* Contact card helper — balanced 3-card F3 + full-width Résumé */
+.channels.channels-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .channel-meta {
   display: block;
   font: 400 0.85rem/1.35 var(--mono);
   color: var(--quiet);
   letter-spacing: 0;
-  margin-top: -24px;
+  margin-top: -22px;
+}
+.channel-email-link {
+  margin-top: -12px;
+  color: var(--paper);
+  text-decoration: underline;
+  text-decoration-color: var(--crimson);
+}
+.channel-email-link[hidden] {
+  display: none;
+}
+.channel-email-link:hover {
+  color: var(--focus);
+}
+.channel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: -14px;
+}
+.channel-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #544647;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--paper);
+  font: 500 0.82rem/1 var(--mono);
+  letter-spacing: 0;
+  cursor: pointer;
+}
+.channel-pill:hover,
+.channel-pill[aria-expanded='true'] {
+  border-color: var(--crimson);
+  background: #1b0b0f;
 }
 .channel-action {
   appearance: none;
@@ -321,18 +362,24 @@ html {
   color: var(--focus);
   min-height: 1.4em;
 }
+@media (max-width: 960px) {
+  .channels.channels-three {
+    grid-template-columns: 1fr;
+  }
+}
 @media (max-width: 760px) {
   .channel {
     gap: 20px;
   }
   .channel-meta {
-    margin-top: -12px;
-    font-size: 0.76rem;
+    margin-top: -10px;
+    font-size: 0.78rem;
   }
-}
-@media (max-width: 520px) {
-  .channels {
-    grid-template-columns: 1fr;
+  .channel-controls {
+    margin-top: -4px;
+  }
+  .channel-email-link {
+    margin-top: -2px;
   }
 }
 
