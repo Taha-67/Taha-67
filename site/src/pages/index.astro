@@ -236,38 +236,5 @@ const initial = snapshot.ranges['1Y'];
       });
       applyRange('1Y');
     }
-
-    // Email reveal & copy controls (approved public address)
-    const revealBtn = document.querySelector<HTMLButtonElement>('[data-reveal-email]');
-    const emailLink = document.querySelector<HTMLAnchorElement>('[data-email-value]');
-    const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-email]');
-    const feedback = document.querySelector<HTMLElement>('[data-copy-feedback]');
-
-    revealBtn?.addEventListener('click', () => {
-      if (!emailLink) return;
-      const show = emailLink.hidden;
-      emailLink.hidden = !show;
-      revealBtn.setAttribute('aria-expanded', String(show));
-      revealBtn.textContent = show ? 'Hide email' : 'Reveal email';
-      if (feedback) {
-        feedback.textContent = show ? `Email revealed: ${emailLink.textContent}` : 'Email hidden.';
-      }
-    });
-
-    copyBtn?.addEventListener('click', async () => {
-      const email = copyBtn.dataset.copyEmail || '';
-      if (!email) return;
-      try {
-        await navigator.clipboard.writeText(email);
-        if (feedback) feedback.textContent = `Copied ${email} to clipboard.`;
-      } catch {
-        if (emailLink) {
-          emailLink.hidden = false;
-          revealBtn?.setAttribute('aria-expanded', 'true');
-          if (revealBtn) revealBtn.textContent = 'Hide email';
-        }
-        if (feedback) feedback.textContent = `Clipboard unavailable — email: ${email}`;
-      }
-    });
   </script>
 </Base>

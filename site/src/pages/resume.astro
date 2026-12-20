@@ -15,9 +15,9 @@ import { PROFILE, PROJECTS, withBase } from '../data/site';
         <div>
           <h1>{PROFILE.name}</h1>
           <p>{PROFILE.title}</p>
-          <p>
+          <p class="resume-contact">
             <a href={PROFILE.githubUrl}>github.com/{PROFILE.handle}</a>
-            {PROFILE.publicEmail && <> · <a href={`mailto:${PROFILE.publicEmail}`}>{PROFILE.publicEmail}</a></>}
+            <a href={`mailto:${PROFILE.publicEmail}`}>{PROFILE.publicEmail}</a>
           </p>
         </div>
       </header>
@@ -35,12 +35,12 @@ import { PROFILE, PROJECTS, withBase } from '../data/site';
         <div class="resume-item">
           <h3>GymStack — Offline-first Gym Management System</h3>
           <p class="meta">Java · JavaFX · SQLite · Release v2.0.0 · <a href={PROJECTS.gymstack.repo}>github.com/Taha-67/GymStack</a></p>
-          <p>Native desktop application for gym memberships, renewals, fees and local workspaces. Supports encryption, key recovery and migration. Release notes document five target CI builds (Windows x64, macOS Intel/Apple Silicon, Linux x64/ARM64) and native Windows 11 x64 verification.</p>
+          <p>Built an offline-first desktop app for memberships, renewals and fees. Local workspaces support encryption, key recovery and migration. CI built five targets across Windows, macOS and Linux. I verified the native app on Windows 11 x64.</p>
         </div>
         <div class="resume-item">
           <h3>ThreadHub — Community Discussion Platform</h3>
           <p class="meta">PHP 8.3 · PDO · MariaDB · JavaScript · Release v2.0.0 · <a href={PROJECTS.threadhub.repo}>github.com/Taha-67/ThreadHub</a></p>
-          <p>Full-stack forum with nested Chikari replies, command search and reputation workflows across 16 normalized InnoDB tables. Uses Argon2id password hashing, CSRF protection and automated unit, integration and HTTP checks.</p>
+          <p>Built a threaded forum where replies keep their place after a parent post is removed. Used 16 normalized MariaDB tables, Argon2id and CSRF protection. Verified behavior with unit, integration and HTTP tests.</p>
         </div>
       </section>
 
@@ -49,7 +49,7 @@ import { PROFILE, PROJECTS, withBase } from '../data/site';
         <div class="resume-item">
           <h3>InlitX/GymMane — Optional Detailed Muscle Tracking</h3>
           <p class="meta">Flutter · Dart · <a href={PROJECTS.gymmane.issue}>Issue #442</a> · <a href={PROJECTS.gymmane.pr}>Merged PR #590</a> (14 Dec 2026) · <a href={PROJECTS.gymmane.release}>Release v2.9.0</a> (15 Dec 2026)</p>
-          <p>Implemented optional detailed muscle tracking (154 selectable targets, 419 reviewed catalogue defaults, multiple tags/custom labels) while preserving existing totals, categories and workout history. Credited in release v2.9.0 with <a href={PROJECTS.gymmane.acknowledgement}>maintainer acknowledgement</a>. PR verification results: 1,502 regression tests passed (6 skipped, 0 failed), 110 focused integration tests and 16 standalone sync tests passed, static analysis clean.</p>
+          <p>Added optional muscle tags and custom labels while preserving workout history and existing totals. The change covers 154 targets and 419 reviewed defaults. Credited in v2.9.0 with <a href={PROJECTS.gymmane.acknowledgement}>maintainer acknowledgement</a>. PR #590 closed issue #442. Regression results were 1,502 passed, 6 skipped and 0 failed.</p>
         </div>
       </section>
 
@@ -71,3 +71,27 @@ import { PROFILE, PROJECTS, withBase } from '../data/site';
     document.querySelector('[data-print-resume]')?.addEventListener('click', () => window.print());
   </script>
 </Base>
+
+<style>
+  .resume-contact { display: flex; gap: 4px 18px; flex-wrap: wrap; }
+  .resume-contact a, .resume-item a { overflow-wrap: anywhere; }
+  .resume-section h3 { line-height: 1.18; }
+  .resume-section a { text-decoration-color: var(--crimson); }
+  @media screen {
+    .resume-page { max-width: 940px; padding-inline: clamp(20px, 4vw, 54px); }
+    .resume-head h1 { letter-spacing: -.06em; }
+    .resume-section h2 { color: var(--ink-mono); }
+  }
+  @media print {
+    .resume-sheet { color: #111; background: white; gap: 14px; }
+    .resume-head h1 { font-size: 24pt; }
+    .resume-head p { margin-top: 3px; }
+    .resume-contact { font-size: 10pt; }
+    .resume-section { break-inside: avoid; padding-top: 10px; }
+    .resume-section h2 { margin-bottom: 8px; }
+    .resume-item h3 { font-size: 13pt; }
+    .resume-item .meta { font-size: 9pt; margin: 3px 0 4px; }
+    .resume-section a { text-decoration-color: #333; }
+    .resume-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

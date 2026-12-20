@@ -3,15 +3,15 @@ import { PROFILE, withBase } from '../data/site';
 const email = PROFILE.publicEmail;
 ---
 <section class="wrap chapter contact" id="contact" data-motion-phase="07a">
-  <p class="index"><span>06</span> Contact</p>
+  <h2 class="index"><span>06</span> Contact</h2>
   <div class="channels channels-three">
     <div class="channel channel-email" data-email-card>
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5h20v14H2zM2 5l10 8L22 5" /></svg>
       <span>Email</span>
-      <div class="channel-controls">
+      <div class="channel-controls" hidden>
         <button
           type="button"
-          class="channel-pill"
+          class="channel-control"
           aria-expanded="false"
           aria-controls="revealed-email"
           data-reveal-email
@@ -20,9 +20,9 @@ const email = PROFILE.publicEmail;
         </button>
         <button
           type="button"
-          class="channel-pill"
+          class="channel-control"
           data-copy-email={email}
-          aria-label={`Copy email address ${email}`}
+          aria-label="Copy email address"
         >
           Copy
         </button>
@@ -56,3 +56,46 @@ const email = PROFILE.publicEmail;
   <span>{PROFILE.name} {PROFILE.copyrightYear}</span>
   <a href="#top">Back to top</a>
 </footer>
+
+<script>
+  const card = document.querySelector<HTMLElement>('[data-email-card]')!;
+  const reveal = card.querySelector<HTMLButtonElement>('[data-reveal-email]')!;
+  const address = card.querySelector<HTMLAnchorElement>('[data-email-value]')!;
+  const copy = card.querySelector<HTMLButtonElement>('[data-copy-email]')!;
+  const status = document.querySelector<HTMLElement>('[data-copy-feedback]')!;
+  let timer = 0;
+
+  function setVisible(show: boolean) {
+    address.hidden = !show;
+    reveal.setAttribute('aria-expanded', String(show));
+    reveal.textContent = show ? 'Hide email' : 'Reveal email';
+  }
+
+  function clearFeedback() {
+    clearTimeout(timer);
+    copy.removeAttribute('data-copied');
+    copy.textContent = 'Copy';
+    status.textContent = '';
+  }
+
+  reveal.addEventListener('click', () => {
+    clearFeedback();
+    setVisible(address.hidden);
+  });
+  copy.addEventListener('click', async () => {
+    clearFeedback();
+    try {
+      await navigator.clipboard.writeText(copy.dataset.copyEmail!);
+      copy.dataset.copied = '';
+      copy.textContent = 'Copied';
+      status.textContent = 'Email address copied.';
+      timer = window.setTimeout(clearFeedback, 2400);
+    } catch {
+      setVisible(true);
+      const selection = window.getSelection();
+      selection?.selectAllChildren(address);
+      status.textContent = 'Clipboard unavailable. Copy the address manually or open it in your email app.';
+    }
+  });
+  card.querySelector<HTMLElement>('.channel-controls')!.hidden = false;
+</script>
