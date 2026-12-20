@@ -115,8 +115,19 @@
   --pitch: calc((100cqi - var(--axis)) / var(--week-cols));
   --gap: clamp(1px, calc(var(--pitch) * .16), 6px);
   --height: clamp(136px, 19cqi, 204px);
+  --cell-h: calc((var(--height) - 6 * var(--gap)) / 7);
+  --cell-ratio: 1.45;
   width: 100%;
   padding-block: 12px;
+}
+.calendar:has([data-range="6M"][aria-pressed="true"]) .weeks {
+  --gap: clamp(3px, calc(var(--pitch) * .18), 8px);
+  --height: clamp(160px, 21cqi, 232px);
+}
+.calendar:has([data-range="90D"][aria-pressed="true"]) .weeks {
+  --gap: clamp(4px, calc(var(--pitch) * .20), 12px);
+  --height: clamp(184px, 24cqi, 268px);
+  --cell-ratio: 1.35;
 }
 .calendar-months, .days {
   display: grid;
@@ -128,7 +139,7 @@
   color: var(--quiet);
 }
 .calendar-months { margin: 0 0 10px var(--axis); height: 1.2em; overflow: hidden; }
-.calendar-months span { white-space: nowrap; }
+.calendar-months span { white-space: nowrap; text-align: center; }
 .calendar-body { display: grid; grid-template-columns: var(--axis) minmax(0, 1fr); }
 .calendar-weekdays, .days {
   display: grid;
@@ -140,12 +151,13 @@
 .days { position: relative; grid-auto-flow: column; }
 .calendar .day-cell {
   padding: 0;
-  width: 100%;
+  width: min(100%, calc(var(--cell-h) * var(--cell-ratio)));
   height: 100%;
+  justify-self: center;
   min-width: 0;
   min-height: 0;
   background: var(--surface-3);
-  border-radius: clamp(1px, calc(var(--gap) * 1.15), 7px);
+  border-radius: clamp(2px, calc(var(--cell-h) * .22), 7px);
   touch-action: manipulation;
   transition: background-color .16s, border-radius .32s;
 }

@@ -26,22 +26,22 @@ export function createSnake(grid: HTMLElement, weeks: HTMLElement, toggle: HTMLB
   // coordinates so 53 columns on a narrow viewport stay registered.
   function measure() {
     if (!cells.length) return;
-    const box = grid.getBoundingClientRect();
     const scale = Math.min(devicePixelRatio, 2);
-    canvas.width = Math.round(box.width * scale);
-    canvas.height = Math.round(box.height * scale);
+    canvas.width = Math.round(grid.clientWidth * scale);
+    canvas.height = Math.round(grid.clientHeight * scale);
     ctx?.setTransform(scale, 0, 0, scale, 0, 0);
     const days = cells.map(cell => ({ weekday: Number(cell.dataset.row) }));
+    // Use offset geometry so CSS range-transition transforms (scaleX) never skew snake centers.
     route = traversal(days, days[0].weekday).map(({ index }) => {
       const cell = cells[index];
-      const rect = cell.getBoundingClientRect();
       return {
         cell, duration: stepMs,
-        x: rect.left - box.left + rect.width / 2,
-        y: rect.top - box.top + rect.height / 2,
+        x: cell.offsetLeft + cell.offsetWidth / 2,
+        y: cell.offsetTop + cell.offsetHeight / 2,
       };
     });
-    const { width, height } = cells[0].getBoundingClientRect();
+    const width = cells[0].offsetWidth;
+    const height = cells[0].offsetHeight;
     radius = Math.max(2, Math.min(height, width) * .42);
     // Slow the longer horizontal crossings between macro cells.
     for (let i = 0; i < route.length - 1; i++) {
