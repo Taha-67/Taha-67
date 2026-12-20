@@ -37,19 +37,36 @@
   flex: 0 0 19px;
   width: 19px;
   height: 19px;
-  color: #d8d0c4;
+  color: #cfc7c0;
+  opacity: 0.78;
   background: currentColor;
   -webkit-mask: var(--mark-url) center / contain no-repeat;
   mask: var(--mark-url) center / contain no-repeat;
+}
+.skill-glyph {
+  display: block;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  color: #cfc7c0;
+  opacity: 0.78;
 }
 .skills :is(details[open], summary:focus-visible) .technologies > span {
   color: var(--paper);
   background: #2a0c11;
 }
-.skills :is(details[open], summary:focus-visible) .skill-mark { color: var(--paper); }
+.skills :is(details[open], summary:focus-visible) .skill-mark {
+  color: var(--brand, var(--paper));
+  opacity: 1;
+}
+.skills :is(details[open], summary:focus-visible) .skill-glyph {
+  color: var(--paper);
+  opacity: 1;
+}
 @media (hover:hover) {
   .skills summary:hover .technologies > span { color: var(--paper); background: var(--surface-3); }
-  .skills summary:hover .skill-mark { color: var(--paper); }
+  .skills summary:hover .skill-mark { color: var(--brand, var(--paper)); opacity: 1; }
+  .skills summary:hover .skill-glyph { color: var(--paper); opacity: 1; }
   .skills summary .technologies > span:hover { background: var(--crimson-1); }
 }
 @media (forced-colors:active) {
@@ -87,7 +104,6 @@
 .channel:not(.resume) > .channel-meta:not(.channel-email-link), .channel-controls { margin-top: auto; }
 .channel-email-link { order: 1; }
 .channel-controls { order: 2; }
-a.channel:not(.resume) .channel-meta::after { content: '↗'; margin-left: 10px; color: var(--paper); font-size: 1.1rem; }
 .channel:not(.resume) > span:first-of-type { margin-bottom: 8px; }
 .channel-meta, .contact-feedback {
   font: 400 .82rem/1.5 var(--mono);
@@ -128,8 +144,8 @@ a.channel:not(.resume) .channel-meta { display: flex; align-items: center; min-h
 .channel.resume .channel-meta { grid-area: 1 / 2; }
 a.channel:hover, .channel-email:focus-within { border-color: var(--border-strong); background: var(--surface-3); }
 @media (prefers-reduced-motion: no-preference) {
-  .technologies > span, .skill-mark, .channel-control, .skills details {
-    transition: background-color .2s, color .2s, border-color .2s;
+  .technologies > span, .skill-mark, .skill-glyph, .channel-control, .skills details {
+    transition: background-color .22s ease, color .22s ease, opacity .22s ease, border-color .2s ease;
   }
   @keyframes confirm { 45% { transform: scale(.965); } }
   .channel-control[data-copied] { animation: confirm .27s ease-out; }
