@@ -1,8 +1,22 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { traversal, segments, stepMs, recoverySteps } from '../site/src/data/route.mjs';
+import { validateSnapshot } from './fetch-contributions.mjs';
 
-const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
-const snapshot = JSON.parse(read('../site/data/contributions.json'));
+const args = process.argv.slice(2);
+function getFlagValue(flag) {
+  const idx = args.indexOf(flag);
+  return idx === -1 ? undefined : args[idx + 1];
+}
+
+const defaultIn = fileURLToPath(new URL('../site/data/contributions.json', import.meta.url));
+const defaultOut = fileURLToPath(new URL('../assets', import.meta.url));
+const inputPath = resolve(getFlagValue('--in') ?? defaultIn);
+const outputDir = resolve(getFlagValue('--out') ?? defaultOut);
+
+const snapshot = JSON.parse(readFileSync(inputPath, 'utf8'));
+validateSnapshot(snapshot);
 const { days } = snapshot;
 const year = snapshot.ranges['1Y'];
 if (!days.length || days.length !== year.daysCount ||
@@ -62,9 +76,10 @@ ${animated ? snake.join('\n') : ''}
 </svg>\n`;
 }
 
+mkdirSync(outputDir, { recursive: true });
 for (const theme of Object.keys(colors)) {
   for (const animated of [true, false]) {
     const name = `activity-${theme}${animated ? '' : '-static'}.svg`;
-    writeFileSync(new URL('../assets/' + name, import.meta.url), render(theme, animated));
+    writeFileSync(join(outputDir, name), render(theme, animated));
   }
 }
