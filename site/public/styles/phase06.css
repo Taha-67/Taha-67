@@ -300,11 +300,7 @@ html {
   color: var(--crimson);
   flex-shrink: 0;
 }
-.upstream-evidence {
-  margin-top: 12px;
-  font-size: 0.94rem;
-  color: var(--quiet);
-}
+.upstream p a { color: var(--paper); text-decoration-color: var(--crimson); }
 
 /* Contact card helper */
 .channel-meta {
