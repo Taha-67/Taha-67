@@ -51,60 +51,53 @@
 
 ## 03 / Projects
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <p>
-        <img src="./site/public/art/gymstack-dashboard.webp" width="100%" alt="GymStack desktop dashboard showing membership and revenue summaries" />
-      </p>
-      <h3>
-        <img src="./site/public/art/gymstack-mark.svg" width="24" height="24" align="absmiddle" alt="" />&nbsp;
-        GymStack
-      </h3>
-      <p><sub>Java · JavaFX · SQLite</sub></p>
-      <p>An offline-first desktop application for managing gym memberships, renewals, fees, and local workspaces.</p>
-      <p>
-        <a href="https://github.com/Taha-67/GymStack"><strong>Source</strong></a> ·
-        <a href="https://taha-67.github.io/GymStack/demo/">Browser demo</a> ·
-        <a href="https://github.com/Taha-67/GymStack/releases/tag/v2.0.0">v2.0.0</a> ·
-        <a href="https://taha-67.github.io/GymStack/">Site</a>
-      </p>
-      <details>
-        <summary><strong>Inside the workspace</strong></summary>
-        <p>Member records stay on the device. The native workspace supports encryption, key recovery, and migration. Release notes for <code>v2.0.0</code> report five target CI builds (Windows x64, macOS Intel/Apple Silicon, Linux x64/ARM64) and native Windows 11 x64 verification; application signing and notarization remain deferred.</p>
-        <p><sub>The browser demo uses fictional local data and does not represent the encrypted native workspace.</sub></p>
-        <p align="center">
-          <img src="./site/public/art/workspace.svg" width="100%" alt="GymStack writes to an encrypted local workspace with a separate recovery path" />
-        </p>
-      </details>
-    </td>
-    <td width="50%" valign="top">
-      <p>
-        <img src="./site/public/art/threadhub.webp" width="100%" alt="ThreadHub community feed showing discussions grouped by category" />
-      </p>
-      <h3>
-        <img src="./site/public/art/threadhub-mark.svg" width="24" height="24" align="absmiddle" alt="" />&nbsp;
-        ThreadHub
-      </h3>
-      <p><sub>PHP 8.3 · PDO · MariaDB · JavaScript</sub></p>
-      <p>A community discussion platform with nested Chikari threads, command search, and reputation workflows.</p>
-      <p>
-        <a href="https://github.com/Taha-67/ThreadHub"><strong>Source</strong></a> ·
-        <a href="https://threadhub.alwaysdata.net/">Live forum</a> ·
-        <a href="https://github.com/Taha-67/ThreadHub/releases/tag/v2.0.0">v2.0.0</a> ·
-        <a href="https://taha-67.github.io/ThreadHub/">Preview</a>
-      </p>
-      <details>
-        <summary><strong>Inside a discussion</strong></summary>
-        <p>Each reply keeps a link to its parent; when a parent is removed, replies beneath it keep their place in the conversation. Built on 16 normalized InnoDB tables with Argon2id password hashing, CSRF protection, and automated unit, integration, and HTTP checks.</p>
-        <p><sub>The GitHub Pages preview is a simulated local-state demo and stays available if the external PHP host is offline.</sub></p>
-        <p align="center">
-          <img src="./site/public/art/replies.svg" width="100%" alt="Two branches under a discussion, with a reply preserved below a removed parent" />
-        </p>
-      </details>
-    </td>
-  </tr>
-</table>
+<h3>
+  <img src="./site/public/art/gymstack-mark.svg" width="24" height="24" align="absmiddle" alt="" />&nbsp;
+  GymStack
+</h3>
+<p><sub>Java · JavaFX · SQLite</sub></p>
+<p align="center">
+  <img src="./site/public/art/gymstack-dashboard.webp" width="640" alt="GymStack desktop dashboard showing membership and revenue summaries" />
+</p>
+<p>An offline-first desktop application for managing gym memberships, renewals, fees, and local workspaces.</p>
+<p>
+  <a href="https://github.com/Taha-67/GymStack"><strong>Source</strong></a> ·
+  <a href="https://taha-67.github.io/GymStack/demo/">Browser demo</a> ·
+  <a href="https://github.com/Taha-67/GymStack/releases/tag/v2.0.0">v2.0.0</a> ·
+  <a href="https://taha-67.github.io/GymStack/">Site</a>
+</p>
+<details>
+  <summary><strong>Inside the workspace</strong></summary>
+  <p>Member records stay on the device. The native workspace supports encryption, key recovery, and migration. Release notes for <code>v2.0.0</code> report five target CI builds (Windows x64, macOS Intel/Apple Silicon, Linux x64/ARM64) and native Windows 11 x64 verification; application signing and notarization remain deferred.</p>
+  <p><sub>The browser demo uses fictional local data and does not represent the encrypted native workspace.</sub></p>
+  <p align="center">
+    <img src="./site/public/art/workspace.svg" width="420" alt="GymStack writes to an encrypted local workspace with a separate recovery path" />
+  </p>
+</details>
+
+<h3>
+  <img src="./site/public/art/threadhub-mark.svg" width="24" height="24" align="absmiddle" alt="" />&nbsp;
+  ThreadHub
+</h3>
+<p><sub>PHP 8.3 · PDO · MariaDB · JavaScript</sub></p>
+<p align="center">
+  <img src="./site/public/art/threadhub.webp" width="640" alt="ThreadHub community feed showing discussions grouped by category" />
+</p>
+<p>A community discussion platform with nested Chikari threads, command search, and reputation workflows.</p>
+<p>
+  <a href="https://github.com/Taha-67/ThreadHub"><strong>Source</strong></a> ·
+  <a href="https://threadhub.alwaysdata.net/">Live forum</a> ·
+  <a href="https://github.com/Taha-67/ThreadHub/releases/tag/v2.0.0">v2.0.0</a> ·
+  <a href="https://taha-67.github.io/ThreadHub/">Preview</a>
+</p>
+<details>
+  <summary><strong>Inside a discussion</strong></summary>
+  <p>Each reply keeps a link to its parent; when a parent is removed, replies beneath it keep their place in the conversation. Built on 16 normalized InnoDB tables with Argon2id password hashing, CSRF protection, and automated unit, integration, and HTTP checks.</p>
+  <p><sub>The GitHub Pages preview is a simulated local-state demo and stays available if the external PHP host is offline.</sub></p>
+  <p align="center">
+    <img src="./site/public/art/replies.svg" width="420" alt="Two branches under a discussion, with a reply preserved below a removed parent" />
+  </p>
+</details>
 
 ### Upstream open-source contribution · GymMane
 
