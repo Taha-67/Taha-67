@@ -185,13 +185,22 @@ Contributed optional detailed muscle tracking to <a href="https://github.com/Inl
 
 <table>
   <tr>
-    <td width="50%" align="center">
+    <td width="33%" align="center">
+      <strong>Email</strong><br />
+      <a href="mailto:07md.taha07@gmail.com">07md.taha07@gmail.com</a>
+    </td>
+    <td width="33%" align="center">
       <strong>GitHub</strong><br />
       <a href="https://github.com/Taha-67">github.com/Taha-67</a>
     </td>
-    <td width="50%" align="center">
-      <strong>Portfolio &amp; Résumé</strong><br />
-      <a href="https://taha-67.github.io/Taha-67/">taha-67.github.io/Taha-67</a>
+    <td width="33%" align="center">
+      <strong>Instagram</strong><br />
+      <a href="https://www.instagram.com/__taha88__/">@__taha88__</a>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="3" align="center">
+      <strong>Portfolio &amp; Résumé</strong> · <a href="https://taha-67.github.io/Taha-67/">taha-67.github.io/Taha-67</a>
     </td>
   </tr>
 </table>
