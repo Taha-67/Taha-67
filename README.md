@@ -76,7 +76,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/section-04-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/section-04-light.svg">
-  <img src="./assets/section-04-dark.svg" width="100%" alt="04 / Toolkit">
+  <img src="./assets/section-04-dark.svg" width="100%" alt="04 / Skills &amp; Technologies">
 </picture>
 </p>
 
