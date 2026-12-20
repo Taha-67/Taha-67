@@ -76,12 +76,12 @@ const peak = snapshot.ranges['1Y'].busiestDay;
       </div>
     </div>
   </div>
-  <span class="calendar-detail" aria-live="polite" data-calendar-detail>
-    {peak ? `Select a day · Peak: ${peak.count} on ${formatShortDate(peak.date)}` : 'Select a day to inspect activity'}
-  </span>
 </div>
 
 <div class="calendar-footer">
+  <span class="calendar-detail" aria-live="polite" data-calendar-detail>
+    {peak ? `Select a day · Peak: ${peak.count} on ${formatShortDate(peak.date)}` : 'Select a day to inspect activity'}
+  </span>
   <span class="calendar-legend" aria-label="Contribution intensity legend">
     <span>Less</span>
     <i data-level="0"></i>
@@ -91,7 +91,7 @@ const peak = snapshot.ranges['1Y'].busiestDay;
     <i data-level="4"></i>
     <span>More</span>
   </span>
-  <span>
+  <span class="freshness">
     Snapshot: {fetchedDate} (UTC)
     {snapshot.stale && <span class="stale-badge">Stale cache</span>}
   </span>

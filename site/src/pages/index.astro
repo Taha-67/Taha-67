@@ -111,27 +111,37 @@ const initial = snapshot.ranges['1Y'];
       const weeks = document.querySelector<HTMLElement>('.weeks')!;
       const grid = document.querySelector<HTMLElement>('[data-calendar-grid]')!;
       const months = weeks.querySelector<HTMLElement>('.calendar-months')!;
-      const labels = [...months.querySelectorAll('span')];
-      const monthName = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' });
+      const labels = [...months.querySelectorAll<HTMLElement>('span:not(:empty)')];
       const motion = createSnake(grid, weeks, document.querySelector<HTMLButtonElement>('[data-motion-toggle]')!);
       let active = dayCells;
       let cursor = dayCells.at(-1);
       let selected: HTMLButtonElement | undefined;
 
       let summary = '';
+      // Cache label positions so following the snake never remeasures the text.
+      let positions: { left: number; width: number }[] = [];
       function fitMonths() {
-        let right = -Infinity;
-        const edge = months.getBoundingClientRect().right;
-        for (const label of labels) {
-          if (label.hidden || !label.textContent) continue;
-          const left = label.getBoundingClientRect().left;
-          const fits = left >= right && left + 22 <= edge;
-          label.style.visibility = fits ? 'visible' : 'hidden';
-          if (fits) right = left + 28;
-        }
+        const start = weeks.scrollLeft;
+        const end = start + weeks.clientWidth - (weeks.scrollWidth - months.offsetWidth);
+        let right = start - 1;
+        positions.forEach(({ left, width }, index) => {
+          const fits = left >= right && left + width <= end + 1;
+          labels[index].style.visibility = fits ? 'visible' : 'hidden';
+          if (fits) right = left + width + 7;
+        });
       }
-      new ResizeObserver(fitMonths).observe(months);
-      grid.addEventListener('animationend', () => grid.removeAttribute('data-changing'));
+      new ResizeObserver(() => {
+        const box = months.getBoundingClientRect();
+        positions = labels.map(label => {
+          label.style.translate = '';
+          const rect = label.getBoundingClientRect();
+          const shift = Math.min(0, box.right - rect.right);
+          if (shift) label.style.translate = shift + 'px';
+          return { left: rect.left - box.left + shift, width: rect.width };
+        });
+        fitMonths();
+      }).observe(months);
+      weeks.addEventListener('scroll', fitMonths, { passive: true });
       const applyRange = (key: '1Y' | '6M' | '90D') => {
         const m = data.ranges?.[key];
         if (!m) return;
@@ -144,39 +154,17 @@ const initial = snapshot.ranges['1Y'];
         if (peakSub) peakSub.textContent = m.busiestDay ? shortDate(m.busiestDay.date) : '—';
 
         selected?.removeAttribute('data-selected');
-        active[0]?.style.removeProperty('grid-row-start');
+        selected = undefined;
         active = dayCells.filter(cell => (cell.dataset.date || '') >= m.startDate);
         cursor = active.at(-1);
         for (const cell of dayCells) {
           cell.disabled = (cell.dataset.date || '') < m.startDate;
-          cell.dataset.inactive = String(cell.disabled);
           cell.tabIndex = cell === cursor ? 0 : -1;
         }
-        // Keep the original weekday alignment without scrolling through inactive months.
-        const first = active[0];
-        const offset = Number(first.dataset.row);
-        const columns = Math.ceil((offset + active.length) / 7);
-        first.style.gridRowStart = String(offset + 1);
-        grid.removeAttribute('data-changing');
-        weeks.style.setProperty('--week-cols', String(columns));
-        let previous = '';
-        for (const [col, label] of labels.entries()) {
-          label.hidden = col >= columns;
-          if (label.hidden) continue;
-          const day = active[Math.max(0, col * 7 - offset)];
-          const month = monthName.format(new Date(day.dataset.date!));
-          if (col === 1 && month !== previous) labels[0].textContent = '';
-          label.textContent = month === previous ? '' : month;
-          previous = month;
-        }
-        fitMonths();
+        // The server-rendered year and its labels stay fixed. Only eligibility changes.
         motion.setRange(active);
         summary = `${shortDate(m.startDate)} – ${shortDate(cursor!.dataset.date!)} · Select a day`;
         if (detailEl) detailEl.textContent = summary;
-        if (key !== grid.dataset.range) {
-          if (grid.dataset.range) grid.setAttribute('data-changing', '');
-          grid.dataset.range = key;
-        }
       };
 
       rangeButtons.forEach((btn) => {
@@ -202,8 +190,8 @@ const initial = snapshot.ranges['1Y'];
       }
       for (const cell of dayCells) {
         cell.addEventListener('click', () => move(cell));
-        cell.addEventListener('pointerenter', event => {
-          if (event.pointerType === 'mouse' && !cell.disabled) showCell(cell);
+        cell.addEventListener('pointermove', event => {
+          if (event.pointerType === 'mouse' && !cell.disabled && selected !== cell) showCell(cell);
         });
         cell.addEventListener('focus', () => move(cell));
       }

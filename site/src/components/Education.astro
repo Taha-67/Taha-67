@@ -9,14 +9,14 @@ import { PROFILE, PROJECTS } from '../data/site';
       <h3>Study</h3>
       <p>{PROFILE.education.degree}</p>
       <small>{PROFILE.education.institution} · {PROFILE.education.year}</small>
-      <p class="note">I use my projects to work through questions from computer science, from how to model a discussion tree to where a desktop application should keep its data.</p>
+      <p class="note">I use my projects to explore how a tree keeps replies in order and how a database keeps membership records intact.</p>
     </div>
     <div>
       <h3>Practice</h3>
-      <p>Independent software development</p>
-      <small><a href="#projects">GymStack · Desktop &amp; ThreadHub · Web</a></small>
-      <p>Open-source contribution</p>
-      <small><a href={PROJECTS.gymmane.release}>GymMane v2.9.0 · Detailed muscle tracking, PR #590</a></small>
+      <p><a href="#projects">Independent development</a></p>
+      <small>GymStack desktop · ThreadHub web</small>
+      <p><a href={PROJECTS.gymmane.release}>Open-source contribution</a></p>
+      <small>GymMane v2.9.0 · PR #590</small>
     </div>
   </div>
 </section>

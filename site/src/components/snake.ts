@@ -1,18 +1,24 @@
 import { traversal, stepMs, segments, recoverySteps } from '../data/route.mjs';
 
-type Point = { x: number; y: number; cell: HTMLButtonElement; duration: number };
+type Point = { x: number; y: number; cell: HTMLButtonElement };
 
 export function createSnake(grid: HTMLElement, weeks: HTMLElement, toggle: HTMLButtonElement) {
   const canvas = grid.querySelector('canvas')!;
   const ctx = canvas.getContext('2d');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const consumed = new Set<HTMLButtonElement>();
-  let paused = reduce.matches;
+  let reducedMotion = reduce.matches;
+  let paused = reducedMotion;
   let inspecting = false;
   let visible = false;
   let frame = 0;
   let previous = 0;
   let phase = 0;
+  let follow = true;
+  let viewport = 0;
+  let limit = 0;
+  let pitch = 0;
+  const cadence = stepMs * 1.18;
   let radius = 0;
   let route: Point[] = [];
   let cells: HTMLButtonElement[] = [];
@@ -22,33 +28,40 @@ export function createSnake(grid: HTMLElement, weeks: HTMLElement, toggle: HTMLB
     consumed.clear();
   }
 
-  // Measure once per layout, never during frame interpolation. Use fractional
-  // coordinates so 53 columns on a narrow viewport stay registered.
+  // Coordinates are local to the full year, even when only recent dates are active.
   function measure() {
     if (!cells.length) return;
+    const box = grid.getBoundingClientRect();
     const scale = Math.min(devicePixelRatio, 2);
-    canvas.width = Math.round(grid.clientWidth * scale);
-    canvas.height = Math.round(grid.clientHeight * scale);
-    ctx?.setTransform(scale, 0, 0, scale, 0, 0);
+    canvas.width = Math.round(box.width * scale);
+    canvas.height = Math.round(box.height * scale);
+    ctx?.setTransform(canvas.width / box.width, 0, 0, canvas.height / box.height, 0, 0);
     const days = cells.map(cell => ({ weekday: Number(cell.dataset.row) }));
-    // Use offset geometry so CSS range-transition transforms (scaleX) never skew snake centers.
     route = traversal(days, days[0].weekday).map(({ index }) => {
       const cell = cells[index];
-      return {
-        cell, duration: stepMs,
-        x: cell.offsetLeft + cell.offsetWidth / 2,
-        y: cell.offsetTop + cell.offsetHeight / 2,
-      };
+      const rect = cell.getBoundingClientRect();
+      return { cell, x: rect.left - box.left + rect.width / 2, y: rect.top - box.top + rect.height / 2 };
     });
-    const width = cells[0].offsetWidth;
-    const height = cells[0].offsetHeight;
-    radius = Math.max(2, Math.min(height, width) * .42);
-    // Slow the longer horizontal crossings between macro cells.
-    for (let i = 0; i < route.length - 1; i++) {
-      const a = route[i], b = route[i + 1];
-      a.duration *= Math.min(2.8, Math.max(1, Math.hypot(a.x - b.x, a.y - b.y) / (height + 3)));
-    }
-    if (phase && consumed.size) paint();
+    const side = cells[0].getBoundingClientRect().width;
+    radius = side * .42;
+    pitch = side + parseFloat(getComputedStyle(grid).columnGap);
+    limit = weeks.scrollWidth - weeks.clientWidth;
+    viewport = box.width - limit;
+    if (phase && !(reducedMotion && paused)) paint();
+  }
+
+  // Round each turn with a quadratic blend of adjacent steps. The tail uses
+  // the same path a whole cell behind, regardless of display refresh rate.
+  function pointAt(index: number, t: number) {
+    const a = route[index], b = route[index + 1] ?? a;
+    const c = route[index - 1] ?? a;
+    const u = Math.max(0, .5 - t);
+    const v = Math.max(0, t - .5);
+    const d = route[index + 2] ?? b;
+    const mix = (k: 'x' | 'y') => a[k] + (b[k] - a[k]) * t
+      + (c[k] - 2 * a[k] + b[k]) * u * u / 2
+      + (a[k] - 2 * b[k] + d[k]) * v * v / 2;
+    return { x: mix('x'), y: mix('y') };
   }
 
   function paint() {
@@ -59,12 +72,10 @@ export function createSnake(grid: HTMLElement, weeks: HTMLElement, toggle: HTMLB
       const index = Math.floor(position);
       const from = route[index];
       if (!from) continue;
-      const to = route[index + 1] ?? from;
       const t = position - index;
-      const x = from.x + (to.x - from.x) * t;
-      const y = from.y + (to.y - from.y) * t;
-      ctx.globalAlpha = (1 - part * .07) * (to === from ? 1 - t : 1);
-      ctx.fillStyle = part ? '#D92648' : '#7A122B';
+      const { x, y } = pointAt(index, t);
+      ctx.globalAlpha = (1 - part * .075) * (index === route.length - 1 ? 1 - t : 1);
+      ctx.fillStyle = part ? '#d81929' : '#850a17';
       ctx.beginPath();
       ctx.arc(x, y, radius * (1 - part * .075), 0, Math.PI * 2);
       ctx.fill();
@@ -86,7 +97,12 @@ export function createSnake(grid: HTMLElement, weeks: HTMLElement, toggle: HTMLB
     if (index >= route.length + segments && consumed.size) restore();
     const delta = previous ? Math.min(time - previous, stepMs) : 0;
     previous = time;
-    phase = (phase + delta / (point?.duration ?? stepMs)) % (route.length + recoverySteps);
+    phase = (phase + delta / cadence) % (route.length + recoverySteps);
+    if (follow && limit > 0 && !reducedMotion) {
+      // Pan at a steady week rate instead of jerking sideways at each turn.
+      const x = route[0].x - Math.max(0, phase - Number(route[0].cell.dataset.row)) * pitch / 7;
+      weeks.scrollLeft = Math.max(0, Math.min(limit, x - viewport * .48));
+    }
     paint();
     frame = requestAnimationFrame(draw);
   }
@@ -95,6 +111,7 @@ export function createSnake(grid: HTMLElement, weeks: HTMLElement, toggle: HTMLB
     cancelAnimationFrame(frame);
     previous = 0;
     toggle.hidden = !ctx || !route.length;
+    toggle.toggleAttribute('data-paused', paused);
     toggle.textContent = paused ? 'Play snake' : 'Pause snake';
     if (visible && !paused && !inspecting && !document.hidden && ctx && route.length) {
       frame = requestAnimationFrame(draw);
@@ -104,6 +121,8 @@ export function createSnake(grid: HTMLElement, weeks: HTMLElement, toggle: HTMLB
   function reset() {
     restore();
     phase = 0;
+    follow = true;
+    weeks.scrollLeft = limit;
     ctx?.clearRect(0, 0, canvas.width, canvas.height);
     // For stale activity, enter near the latest contribution on first play.
     // Every subsequent pass starts at the newest date, even in an empty year.
@@ -116,16 +135,25 @@ export function createSnake(grid: HTMLElement, weeks: HTMLElement, toggle: HTMLB
     paused = !paused;
     sync();
   });
-  reduce.addEventListener('change', () => {
-    paused = reduce.matches;
+  reduce.addEventListener('change', event => {
+    reducedMotion = event.matches;
+    paused = reducedMotion;
     reset();
   });
+  for (const event of ['pointerdown', 'wheel', 'focusin']) {
+    weeks.addEventListener(event, () => { follow = false; }, { passive: true });
+  }
   document.addEventListener('visibilitychange', sync);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     sync();
   }).observe(weeks);
-  new ResizeObserver(measure).observe(grid);
+  const resize = new ResizeObserver(() => {
+    measure();
+    if (follow && !phase) weeks.scrollLeft = limit;
+  });
+  resize.observe(weeks);
+  resize.observe(grid);
 
   return {
     setRange(next: HTMLButtonElement[]) {

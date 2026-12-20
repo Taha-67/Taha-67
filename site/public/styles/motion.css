@@ -20,13 +20,11 @@
   transform-origin: left;
 }
 .mast nav a:is(:hover, :focus-visible, [aria-current])::after { transform: scaleX(1); }
-.mobile-drawer { overflow-y: auto; justify-content: safe center; padding-block: 76px 32px; }
 body:has(.mobile-drawer:not([hidden])) { overflow: hidden; }
 .channel, .button, .product summary { touch-action: manipulation; }
 .product summary:focus-visible { outline-offset: -2px; }
-.portfolio .index span { color: var(--ink-mono); }
-.metrics dd { font-variant-numeric: tabular-nums; }
-.metrics div { justify-content: flex-end; }
+.portfolio .index span { color: var(--ink-primary); }
+.metrics dd { font-variant-numeric: tabular-nums; font-weight: 440; }
 .calendar .motion-control { padding-inline: 0; color: var(--quiet); }
 .calendar .motion-control:hover { color: var(--paper); }
 
