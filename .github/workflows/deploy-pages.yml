@@ -2,14 +2,12 @@ name: Build and deploy portfolio (Pages)
 
 on:
   workflow_dispatch:
-  # Enable automatic deployment ONLY after Phase 10 publication approval
-  # and after switching Repository Settings -> Pages -> Source to "GitHub Actions":
-  # push:
-  #   branches: [main]
-  # workflow_run:
-  #   workflows: ["Refresh public contribution assets"]
-  #   types: [completed]
-  #   branches: [main]
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Refresh public contribution assets"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -20,6 +18,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository

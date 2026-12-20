@@ -8,9 +8,8 @@ on:
         type: boolean
         required: false
         default: true
-  # Daily refresh schedule will be uncommented after Phase 10 publication approval:
-  # schedule:
-  #   - cron: '17 3 * * *'
+  schedule:
+    - cron: '17 3 * * *'
 
 # Least privilege by default; write scope is granted only to the refresh job
 # to push verified outputs strictly to the isolated `generated-assets` branch.
