@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 284" role="img" aria-labelledby="t">
+<title id="t">GymStack v2.0.0</title>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#F5EEF0}
+.mono{font-family:"Courier New",monospace}
+.sub{fill:#D0C4C2}
+.accent{fill:#D92648}
+.pulse{stroke:#D92648;stroke-dasharray:12 88}
+@media (prefers-reduced-motion:no-preference){
+@keyframes signal{to{stroke-dashoffset:-100}}
+.pulse{animation:signal 5s linear infinite}
+}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+</style>
+<rect width="960" height="284" rx="16" fill="#080406"/>
+<rect x="1" y="1" width="958" height="282" rx="15" stroke="rgba(218,74,102,0.22)" stroke-width="2" fill="none"/>
+<text x="34" y="83" font-size="71" font-weight="700" letter-spacing="-3">GymStack</text>
+<text x="430" y="79" font-size="33" class="mono sub">v2.0.0</text>
+<text x="36" y="139" font-size="39" font-weight="600">Java · JavaFX · SQLite</text>
+<text x="36" y="202" font-size="37" class="sub" letter-spacing="-.8">Offline-first desktop software for</text>
+<text x="36" y="247" font-size="37" class="sub" letter-spacing="-.8">gym memberships and renewals.</text>
+<rect x="611" y="19" width="330" height="246" rx="11" fill="#10070B"/>
+<path d="M884 75l30-30m-29 0h29v29" fill="none" stroke="#D92648" stroke-width="5"/>
+<path d="M665 140H887" fill="none" stroke="#AC193B" stroke-width="5" opacity=".6"/>
+<path d="M665 140H887" fill="none" class="pulse" pathLength="100" stroke-width="6" stroke-linecap="round"/>
+<g stroke="#F5EEF0" stroke-width="4" fill="#10070B"><rect x="644" y="109" width="64" height="54" rx="6"/><path d="M645 123h62m-31 40v12m-20 0h40"/>
+<path d="M756 134v-13a17 17 0 0 1 34 0v13"/><rect x="746" y="130" width="54" height="41" rx="5"/>
+<path d="M846 116v48a32 11 0 0 0 64 0v-48"/><ellipse cx="878" cy="116" rx="32" ry="11"/><path d="M846 140a32 11 0 0 0 64 0" fill="none"/></g>
+<circle cx="773" cy="150" r="6" fill="#D92648"/>
+</svg>

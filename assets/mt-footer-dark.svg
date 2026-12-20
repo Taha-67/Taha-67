@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 116" role="img" aria-labelledby="t">
+<title id="t">Mohammed Taha · Taha-67</title>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#F5EEF0}
+.mono{font-family:"Courier New",monospace}
+.sub{fill:#D0C4C2}
+.accent{fill:#D92648}
+.pulse{stroke:#D92648;stroke-dasharray:12 88}
+@media (prefers-reduced-motion:no-preference){
+@keyframes signal{to{stroke-dashoffset:-100}}
+.pulse{animation:signal 5s linear infinite}
+}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+</style>
+<rect width="960" height="116" rx="12" fill="#10070B"/>
+<text x="28" y="75" font-size="45" class="mono" font-weight="700">{ MT }</text>
+<path d="M213 59H302l14-22 19 44 17-22H423" fill="none" stroke="#AC193B" stroke-width="3" opacity=".6"/>
+<path d="M213 59H302l14-22 19 44 17-22H423" fill="none" class="pulse" pathLength="100" stroke-width="4" stroke-linecap="round"/>
+<text x="927" y="74" font-size="41" text-anchor="end" letter-spacing="-1.8">Mohammed Taha · Taha-67</text>
+</svg>
