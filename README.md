@@ -36,14 +36,14 @@
 ## 02 / Development activity.
 
 <picture>
-  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/activity-dark-static.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/activity-light-static.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/activity-light.svg">
-  <img src="./assets/activity-dark-static.svg" width="100%" alt="Public GitHub contributions, active days, longest streak and busiest day over the past year.">
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/activity-dark-static.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/activity-light-static.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/activity-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/activity-light.svg">
+  <img src="https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/activity-dark-static.svg" width="100%" alt="Public GitHub contributions, active days, longest streak and busiest day over the past year.">
 </picture>
 
-[Explore the calendar](https://taha-67.github.io/Taha-67/#activity) · [Public snapshot](./site/data/contributions.json) · [Static view](./assets/activity-dark-static.svg)
+[Explore the calendar](https://taha-67.github.io/Taha-67/#activity) · [Public snapshot](https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/data/contributions.json) · [Static view](https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/activity-dark-static.svg)
 
 ---
 
