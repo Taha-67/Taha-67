@@ -67,7 +67,7 @@
 .case-grid dd { margin-top: 2px; font-size: 0.96rem; line-height: 1.5; color: var(--quiet); }
 .links { display: flex; gap: 0 18px; flex-wrap: wrap; margin-top: 12px; }
 .links a { padding-block: 12px; text-decoration-color: var(--crimson); font-size: .94rem; }
-.links a::after { content: ' ↗'; font-size: .82em; color: var(--quiet); }
+.links a:hover { text-decoration-thickness: 2px; color: var(--paper); }
 .links a:hover { text-decoration-thickness: 2px; }
 .upstream {
   grid-template-columns: minmax(0,1fr) minmax(0,1.28fr);
