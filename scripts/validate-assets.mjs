@@ -18,10 +18,10 @@ import { validateSnapshot } from './fetch-contributions.mjs';
 const REPO_ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const PAGES_BASE = '/Taha-67/';
 const ACTIVITY_FILES = [
-  { name: 'activity-dark.svg', theme: 'dark', animated: true, bg: '#090607' },
-  { name: 'activity-dark-static.svg', theme: 'dark', animated: false, bg: '#090607' },
-  { name: 'activity-light.svg', theme: 'light', animated: true, bg: '#fffafa' },
-  { name: 'activity-light-static.svg', theme: 'light', animated: false, bg: '#fffafa' },
+  { name: 'activity-dark.svg', theme: 'dark', animated: true, bg: '#080406' },
+  { name: 'activity-dark-static.svg', theme: 'dark', animated: false, bg: '#080406' },
+  { name: 'activity-light.svg', theme: 'light', animated: true, bg: '#FAF7F8' },
+  { name: 'activity-light-static.svg', theme: 'light', animated: false, bg: '#FAF7F8' },
 ];
 
 const args = process.argv.slice(2);
@@ -83,6 +83,9 @@ function validateSvgBasic(label, svg) {
   if (!/<title[^>]*>[^<]+<\/title>/.test(trimmed)) {
     fail(`${label}: missing non-empty <title>.`);
   }
+  if (/<script\b|@import\b|<link\b|<foreignObject\b/i.test(trimmed)) {
+    fail(`${label}: README images must be standalone SVGs.`);
+  }
   if (/\b(NaN|undefined|Infinity)\b/.test(trimmed)) {
     fail(`${label}: contains invalid token (NaN, undefined, or Infinity).`);
   }
@@ -117,25 +120,25 @@ function checkActivitySvgs(snapshot) {
     if (!svg.includes(expectedFooter)) {
       fail(`${spec.name}: footer date range does not match snapshot (${expectedFooter}).`);
     }
-    for (const val of expectedStats) {
-      if (!svg.includes(`font-size="32">${val}</text>`)) {
-        fail(`${spec.name}: missing stat value ${val} in rendered SVG.`);
-      }
+    // Compare values in order, including repeated counts. Display size is fluid.
+    const stats = [...svg.matchAll(/<text\b[^>]*>(\d+)<\/text>/g)].map(match => Number(match[1]));
+    if (stats.length !== expectedStats.length || expectedStats.some((n, i) => stats[i] !== n)) {
+      fail(`${spec.name}: expected stats ${expectedStats.join(', ')}, found ${stats.join(', ')}.`);
     }
 
     if (spec.animated) {
       if (!svg.includes('@media (prefers-reduced-motion:no-preference)')) {
         fail(`${spec.name}: missing prefers-reduced-motion media query.`);
       }
-      if (!svg.includes('@keyframes travel') || !svg.includes('class="segment"')) {
-        fail(`${spec.name}: missing snake travel keyframes or segment elements.`);
+      if (!svg.includes('@keyframes travel') || (svg.match(/class="segment"/g) ?? []).length !== 9) {
+        fail(`${spec.name}: expected travel keyframes and nine segments.`);
       }
     } else {
       if (/<style[\s>]|@keyframes|class="segment"/.test(svg)) {
         fail(`${spec.name}: static variant must not contain animation markup.`);
       }
     }
-    checks.push(`${spec.name} (${svg.length} bytes, ${spec.theme}/${spec.animated ? 'animated' : 'static'})`);
+    checks.push(`${spec.name} (${Buffer.byteLength(svg)} bytes, ${spec.theme}/${spec.animated ? 'animated' : 'static'})`);
   }
 }
 
@@ -149,7 +152,45 @@ function checkHeroSvg() {
   if (!svg.includes('prefers-reduced-motion')) {
     fail('mt-hero.svg: missing prefers-reduced-motion handling.');
   }
-  checks.push(`mt-hero.svg (${svg.length} bytes)`);
+  checks.push(`mt-hero.svg (${Buffer.byteLength(svg)} bytes)`);
+}
+
+function checkProfilePictures(readme) {
+  const pictures = readme.match(/<picture>[\s\S]*?<\/picture>/g) ?? [];
+  const names = [
+    'mt-hero', 'profile', 'gymstack', 'threadhub', 'gymmane', 'toolkit', 'mt-footer',
+    'section-01', 'section-02', 'section-03', 'section-04', 'section-05',
+    'action-portfolio', 'action-resume', 'action-instagram', 'action-email',
+  ];
+  for (const name of names) {
+    const picture = pictures.find(block => block.includes(`./assets/${name}-dark.svg`));
+    if (!picture || !/<img\b[^>]*alt="[^"]+"/.test(picture)) {
+      fail(`${name}: missing picture or descriptive fallback.`);
+      continue;
+    }
+    for (const theme of ['dark', 'light']) {
+      const file = `${name}-${theme}.svg`;
+      if (!picture.includes(`media="(prefers-color-scheme: ${theme})" srcset="./assets/${file}"`)) {
+        fail(`${file}: missing matching theme source.`);
+      }
+      if (!existsCaseSensitive(assetsDir, file)) {
+        fail(`Missing profile SVG: ${file}`);
+        continue;
+      }
+      const svg = readFileSync(join(assetsDir, file), 'utf8');
+      validateSvgBasic(file, svg);
+      if (svg.includes('@keyframes') && !svg.includes('prefers-reduced-motion')) {
+        fail(`${file}: missing reduced-motion handling.`);
+      }
+      if (file === 'mt-hero-dark.svg' && existsSync(join(assetsDir, 'mt-hero.svg'))) {
+        const fallback = readFileSync(join(assetsDir, 'mt-hero.svg'), 'utf8');
+        if (svg.replaceAll('\r\n', '\n') !== fallback.replaceAll('\r\n', '\n')) {
+          fail('mt-hero.svg must match mt-hero-dark.svg.');
+        }
+      }
+    }
+  }
+  checks.push(`${names.length} paired profile pictures with theme sources and alt text`);
 }
 
 function checkReadme() {
@@ -162,7 +203,7 @@ function checkReadme() {
 
   const forbidden = [
     { pattern: /ThreadHub-Community-Forum/i, label: 'outdated ThreadHub-Community-Forum link' },
-    { pattern: /\bToolkit\b/i, label: 'deprecated Toolkit wording' },
+    { pattern: /<table\b/i, label: 'table layout instead of responsive pictures' },
     { pattern: /07mdtaha07/i, label: 'obsolete account username' },
   ];
   for (const rule of forbidden) {
@@ -170,6 +211,8 @@ function checkReadme() {
       fail(`README.md contains ${rule.label}.`);
     }
   }
+
+  checkProfilePictures(readme);
 
   // Verify all 4 theme/motion activity variants are wired inside <picture>
   for (const spec of ACTIVITY_FILES) {
