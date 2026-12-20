@@ -1,19 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 142" fill="none">
-  <path class="trace" pathLength="1" stroke="#e33545" stroke-width="2" d="M20 24V93Q20 103 30 103H58M20 43Q20 53 30 53H58M77 66V81Q77 91 87 91H176"/>
-  <g fill="#290910" stroke="#b53242">
-    <rect x="2" y="1" width="110" height="29" rx="8"/>
-    <rect x="58" y="39" width="117" height="28" rx="8" stroke-dasharray="4 4"/>
-    <rect x="58" y="97" width="78" height="28" rx="8"/>
-    <rect x="176" y="77" width="141" height="28" rx="8"/>
-  </g>
-  <g font-family="Arial,sans-serif" font-size="14" fill="#f6f3ed">
-    <text x="18" y="21">Discussion</text><text x="71" y="58">Removed post</text>
-    <text x="78" y="116">Reply</text><text x="192" y="96">Preserved reply</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" fill="none" role="img">
+  <title>ThreadHub reply ancestry and role check</title>
   <style>
+    text { fill:#f6f1e8; font:14px "Courier New",monospace }
+    .note { font-size:12px; fill:#c7bcb1; letter-spacing:.5px }
+    .node { stroke:#843045; fill:#1d0e15 }
+    .icon { stroke:#f6f1e8; stroke-width:1.5; stroke-linejoin:round; stroke-linecap:round }
+    .wire { stroke:#842337; stroke-width:1.6; stroke-linejoin:round }
+    .packet { stroke:#d92648; stroke-width:3; stroke-dasharray:9 91; stroke-linecap:round }
     @media (prefers-reduced-motion: no-preference) {
-      @keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-      .trace { stroke-dasharray: 1; animation: trace 1.35s ease-out; }
+      @keyframes send { from { stroke-dashoffset:10 } to { stroke-dashoffset:-90 } }
+      @keyframes pulse { 0%,100% { fill:#7a122b } 45% { fill:#d92648 } }
+      .packet { animation:send 2.8s linear infinite }
+      .gate { animation:pulse 2.8s ease-in-out infinite }
+      .late { animation-delay:-1.4s }
     }
   </style>
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r=".7" fill="#48212a"/>
+    </pattern>
+  </defs>
+  <rect width="440" height="210" rx="8" fill="#0c0609"/>
+  <rect x="1" y="1" width="438" height="208" rx="8" fill="url(#grid)" stroke="#391622"/>
+  <path stroke="#ac193b" d="M14 14h9m-9 0v9m412 -9h-9m9 0v9M14 196h9m-9 0v-9m412 9h-9m9 0v-9"/>
+  <text class="note" x="30" y="32">02 / THREAD STRUCTURE</text>
+  <path class="wire" d="M46 74V172H80M46 92H80M100 106V131H136M214 92H276L302 66H330"/>
+  <path class="packet" pathLength="100" d="M46 66V92H100V131H136"/>
+  <path class="packet late" pathLength="100" d="M214 92H276L302 66H330"/>
+  <rect class="node" x="28" y="46" width="116" height="28" rx="4"/>
+  <circle class="gate" cx="46" cy="60" r="4" fill="#ac193b"/>
+  <text x="60" y="65">Discussion</text>
+  <rect class="node" stroke-dasharray="4 3" x="80" y="78" width="134" height="28" rx="4"/>
+  <text x="92" y="97">Removed post</text>
+  <rect class="node" x="136" y="117" width="158" height="28" rx="4"/>
+  <circle class="gate late" cx="151" cy="131" r="4" fill="#ac193b"/>
+  <text x="162" y="136">Reply retained</text>
+  <rect class="node" x="80" y="158" width="80" height="28" rx="4"/>
+  <text x="98" y="177">Reply</text>
+  <path class="node" d="M333 42L358 51V68Q358 82 333 94Q308 82 308 68V51Z"/>
+  <path class="icon" d="M323 65l7 7 13-16"/>
+  <text x="367" y="63" class="note">ROLE</text>
+  <text x="367" y="79" class="note">GATE</text>
+  <path class="wire" d="M333 94V150h62"/>
+  <text x="302" y="175" class="note">MODERATION</text>
 </svg>

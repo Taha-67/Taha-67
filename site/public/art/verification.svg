@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 218" fill="none" role="img">
+  <title>GymMane pull request 590 closed issue 442</title>
+  <style>
+    text { fill:#f6f1e8; font:14px "Courier New",monospace }
+    .note { font-size:12px; fill:#c7bcb1; letter-spacing:.5px }
+    .node { stroke:#843045; fill:#1d0e15 }
+    .icon { stroke:#f6f1e8; stroke-width:1.5; stroke-linejoin:round; stroke-linecap:round }
+    .wire { stroke:#842337; stroke-width:1.6; stroke-linejoin:round }
+    .packet { stroke:#d92648; stroke-width:3; stroke-dasharray:9 91; stroke-linecap:round }
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes send { from { stroke-dashoffset:10 } to { stroke-dashoffset:-90 } }
+      @keyframes pulse { 0%,100% { fill:#7a122b } 45% { fill:#d92648 } }
+      .packet { animation:send 2.8s linear infinite }
+      .gate { animation:pulse 2.8s ease-in-out infinite }
+      .late { animation-delay:-1.4s }
+    }
+  </style>
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r=".7" fill="#48212a"/>
+    </pattern>
+  </defs>
+  <rect width="440" height="218" rx="8" fill="#0c0609"/>
+  <rect x="1" y="1" width="438" height="216" rx="8" fill="url(#grid)" stroke="#391622"/>
+  <path stroke="#ac193b" d="M14 14h9m-9 0v9m412 -9h-9m9 0v9M14 204h9m-9 0v-9m412 9h-9m9 0v-9"/>
+  <text class="note" x="30" y="32">03 / UPSTREAM</text>
+  <text class="note" x="410" y="32" text-anchor="end">v2.9.0</text>
+  <path class="wire" d="M45 72H394M45 109V72M69 109Q99 109 99 72"/>
+  <path class="packet" pathLength="100" d="M69 109Q99 109 99 72H394"/>
+  <g stroke="#f6f1e8" stroke-width="1.5">
+    <circle cx="45" cy="72" r="5" fill="#140a0f"/>
+    <circle cx="69" cy="109" r="5" fill="#140a0f"/>
+    <circle class="gate" cx="99" cy="72" r="7" fill="#7a122b"/>
+    <circle class="gate late" cx="394" cy="72" r="12" fill="#7a122b"/>
+    <path d="M388 72l4 4 8-9"/>
+  </g>
+  <text x="113" y="60">PR #590</text>
+  <text x="370" y="60" text-anchor="end">Issue #442</text>
+  <text class="note" x="113" y="100">MERGED</text>
+  <text class="note" x="370" y="100" text-anchor="end">CLOSED</text>
+  <path stroke="#542331" d="M30 130H410M148 143V194M273 143V194"/>
+  <g text-anchor="middle">
+    <g style="font-size:24px">
+      <text x="87" y="163" style="font-size:inherit">154</text>
+      <text x="210" y="163" style="font-size:inherit">419</text>
+      <text x="345" y="163" style="font-size:inherit">1,502</text>
+    </g>
+    <text class="note" x="87" y="187">TARGETS</text>
+    <text class="note" x="210" y="187">DEFAULTS</text>
+    <text class="note" x="345" y="187">TESTS PASSED</text>
+  </g>
+</svg>

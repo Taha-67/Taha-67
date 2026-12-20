@@ -1,30 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 320" fill="none">
+  <title>Interface, logic and storage planes</title>
+  <style>
+    .label { font:13px monospace; letter-spacing:1px; fill:#d8cabe }
+    .sheet { fill:url(#ink); stroke:#913044 }
+    .trace { stroke:#d92648; stroke-width:2; stroke-dasharray:16 84 }
+    @media (prefers-reduced-motion:no-preference) {
+      @keyframes transmit { to { stroke-dashoffset:-100 } }
+      @keyframes read { 50% { transform: translateY(-6px) } }
+      .trace { animation:transmit 4s linear infinite }
+      .ui { animation:read 5s ease-in-out infinite }
+    }
+  </style>
   <defs>
-    <linearGradient id="edge" x2="1" y2=".4">
-      <stop stop-color="#580817"/><stop offset=".48" stop-color="#fc4850"/><stop offset="1" stop-color="#841126"/>
+    <linearGradient id="ink" x1="0" y1="1" x2="1" y2=".3">
+      <stop stop-color="#4a0b1b"/><stop offset=".6" stop-color="#200b11"/><stop offset="1" stop-color="#100609"/>
     </linearGradient>
+    <path id="plane" d="M30 93L167 23L330 97L191 168Z"/>
     <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse">
-      <circle cx="3" cy="3" r=".8" fill="#76303a"/>
+      <circle cx="2" cy="2" r=".75" fill="#65404a"/>
     </pattern>
   </defs>
-  <rect width="450" height="320" fill="url(#dots)"/>
-  <g transform="matrix(1 .32 -.62 .76 161 128)" stroke-width="1.6">
-    <rect x="0" y="0" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
-    <rect x="-6" y="-10" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
-    <rect x="-12" y="-20" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
-    <rect x="-18" y="-30" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
-    <rect x="-24" y="-40" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
-    <rect x="-30" y="-50" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
-    <rect x="-36" y="-60" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
-    <rect x="-42" y="-70" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
-    <rect x="-48" y="-80" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
-    <rect x="-54" y="-90" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
-    <rect x="-60" y="-100" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
-    <rect x="-66" y="-110" width="210" height="132" rx="12" stroke="url(#edge)" fill="#090204" fill-opacity=".54"/>
-    <g transform="translate(-66 -110)">
-      <path d="M0 24H210M55 24V132" stroke="#a52031"/>
-      <path d="M11 12h5m6 0h5m6 0h5M12 44H43M12 57H32M12 70H38" stroke="#ef4851" stroke-width="3"/>
-      <path d="M111 58L87 77l24 19m44-38 24 19-24 19m-15-48-14 58" stroke="#ffede4" stroke-width="4"/>
-    </g>
+  <rect x="12" y="6" width="415" height="302" fill="url(#dots)" opacity=".72"/>
+  <g stroke="#692134">
+    <path d="M30 93V221M167 23V151M330 97V225M191 168V296" stroke-dasharray="3 4"/>
+    <path d="M330 97h17l15-15h70M330 161h102M330 225h17l15 15h70"/>
   </g>
+  <g class="label">
+    <text x="365" y="72">UI</text><text x="365" y="151">LOGIC</text><text x="365" y="230">STORAGE</text>
+  </g>
+  <g stroke="#691728">
+    <use href="#plane" y="128" class="sheet"/>
+    <path d="M70 241l121 55 139-71M114 260l77 35 139-70" transform="translate(0 6)"/>
+    <use href="#plane" y="64" class="sheet"/>
+    <path d="M30 157l161 75 139-71" transform="translate(0 6)"/>
+  </g>
+  <path class="trace" d="M29 93v128l162 75 139-71v-128" pathLength="100"/>
+  <g class="ui">
+    <use href="#plane" class="sheet"/>
+    <path stroke="#ac193b" d="M30 93l161 75 139-71" transform="translate(0 6)"/>
+    <path stroke="#993044" d="M67 76l159 74M94 62l56 26M109 55l56 26M124 48l28 13"/>
+    <path stroke="#f6f1e8" stroke-width="2" d="M193 72l-30 3 7 15m64 13 31-3-8-15M235 72l-46 35"/>
+    <circle cx="80" cy="97" r="4" fill="#d92648"/>
+  </g>
+  <path stroke="#d92648" d="M15 13h12m-6-6v12M418 302h12m-6-6v12"/>
 </svg>

@@ -2,7 +2,7 @@
 import { PROJECTS, withBase } from '../data/site';
 ---
 <section class="wrap chapter projects" id="projects" data-motion-phase="07a">
-  <p class="index"><span>03</span> Projects</p>
+  <h2 class="index"><span>03</span> Projects</h2>
   <article class="product gym">
     <figure>
       <img src={withBase('art/gymstack-dashboard.webp')} width="1280" height="701" alt="GymStack desktop dashboard with membership and revenue summaries" loading="lazy" />
@@ -10,24 +10,24 @@ import { PROJECTS, withBase } from '../data/site';
     <div>
       <h3><img src={withBase('art/gymstack-mark.svg')} alt="" width="44" height="44" />GymStack</h3>
       <p class="tools">Java · JavaFX · SQLite · v2.0.0</p>
-      <p>An offline-first desktop app for managing gym memberships, renewals, fees and local workspaces.</p>
+      <p>I built GymStack so a gym can record fees and renew memberships even when its internet connection drops.</p>
       <details>
-        <summary>Case study · Inside the workspace</summary>
+        <summary>How the offline workspace works</summary>
         <dl class="case-grid">
           <div>
-            <dt>Problem &amp; scope</dt>
-            <dd>Small gyms need dependable membership and fee tracking without relying on constant internet access or external SaaS subscriptions. Built end-to-end as a standalone JavaFX desktop application.</dd>
+            <dt>At the desk</dt>
+            <dd>A renewal changes a member’s record. The JavaFX app writes that change to a local SQLite workspace on the same computer.</dd>
           </div>
           <div>
-            <dt>Architecture &amp; security</dt>
-            <dd>SQLite records stay local on the device. The native workspace supports encryption, key recovery and migration flows.</dd>
+            <dt>Data ownership</dt>
+            <dd>Keeping records local makes recovery part of the product. The native app supports workspace encryption, key recovery and migration.</dd>
           </div>
           <div>
-            <dt>Verification &amp; limits</dt>
-            <dd>Release v2.0.0 reports five target CI builds (Windows x64, macOS Intel/Apple Silicon, Linux x64/ARM64) and native Windows 11 x64 verification. Application signing and notarization remain deferred; the browser demo uses fictional local data.</dd>
+            <dt>Release checks</dt>
+            <dd>CI built five targets across Windows, macOS and Linux. I verified the native app on Windows 11 x64. Signing and notarization remain deferred. The browser demo uses fictional data.</dd>
           </div>
         </dl>
-        <img src={withBase('art/workspace.svg')} alt="GymStack writes to an encrypted local workspace with a separate recovery path." loading="lazy" />
+        <img src={withBase('art/workspace.svg')} alt="Desktop interface through local authentication and encryption to SQLite storage with a write-ahead log." width="440" height="196" loading="lazy" />
       </details>
       <div class="links">
         <a href={PROJECTS.gymstack.repo}>Source</a>
@@ -44,24 +44,24 @@ import { PROJECTS, withBase } from '../data/site';
     <div>
       <h3><img src={withBase('art/threadhub-mark.svg')} alt="" width="44" height="44" />ThreadHub</h3>
       <p class="tools">PHP 8.3 · PDO · MariaDB · JavaScript · v2.0.0</p>
-      <p>A community forum for starting discussions, following nested Chikari replies, command search and reputation workflows.</p>
+      <p>I built ThreadHub around a small but important detail. Even when a moderator removes a post, readers can still follow the replies.</p>
       <details>
-        <summary>Case study · Inside a discussion</summary>
+        <summary>How a reply keeps its place</summary>
         <dl class="case-grid">
           <div>
-            <dt>Problem &amp; scope</dt>
-            <dd>Threaded discussions break down when deleting a parent hides the replies underneath. Designed and built to preserve conversation structure across branching threads.</dd>
+            <dt>Thread structure</dt>
+            <dd>Each Chikari reply references its parent. A removed post keeps its place in the tree, so the next reader can tell which branch a reply belongs to.</dd>
           </div>
           <div>
-            <dt>Architecture &amp; security</dt>
-            <dd>16 normalized InnoDB tables accessed via PDO, vanilla JavaScript UI, Argon2id password hashing and CSRF protection.</dd>
+            <dt>Access and storage</dt>
+            <dd>PHP checks permissions for moderation. PDO connects the forum to 16 normalized MariaDB tables. Argon2id protects passwords and CSRF checks guard form submissions.</dd>
           </div>
           <div>
-            <dt>Verification &amp; limits</dt>
-            <dd>Backed by automated unit, integration and HTTP checks. The GitHub Pages preview simulates local state and remains available if the external PHP host is offline.</dd>
+            <dt>Verification</dt>
+            <dd>I used unit, integration and HTTP tests to check the forum. The live site runs PHP. The Pages preview simulates the discussion locally.</dd>
           </div>
         </dl>
-        <img src={withBase('art/replies.svg')} alt="Two branches under a discussion, with a reply preserved below a removed parent." loading="lazy" />
+        <img src={withBase('art/replies.svg')} alt="Two branches under a discussion, with a reply preserved below a removed parent and a role check for moderation." width="440" height="210" loading="lazy" />
       </details>
       <div class="links">
         <a href={PROJECTS.threadhub.repo}>Source</a>
@@ -72,22 +72,23 @@ import { PROJECTS, withBase } from '../data/site';
     </div>
   </article>
   <article class="upstream">
-    <h3>
-      <slot name="icon">
+    <div class="contribution">
+      <h3>
         <img src={withBase(PROJECTS.gymmane.icon)} alt="" width="44" height="44" loading="lazy" />
-      </slot>
-      GymMane
-    </h3>
+        GymMane
+      </h3>
+      <img class="verification" src={withBase('art/verification.svg')} width="440" height="218" alt="PR #590 closed issue #442 with 154 targets, 419 defaults and 1,502 passing regression tests." loading="lazy" />
+    </div>
     <div>
       <p class="tools">Open source · InlitX/GymMane (GPL-3.0)</p>
-      <p>Added optional detailed muscle tracking (154 selectable targets, 419 reviewed catalogue defaults, multiple tags and custom labels) while preserving existing muscle totals, categories and workout history.</p>
-      <p>GymMane credited my contribution in <a href={PROJECTS.gymmane.release}>v2.9.0</a> on 15 December 2026, a day after the maintainer merged PR #590.</p>
+      <p>I added optional muscle tags to workouts without changing existing totals or workout history. People can choose from 154 targets or use their own labels. I reviewed 419 catalogue defaults.</p>
+      <p>The maintainers credited my work in <a href={PROJECTS.gymmane.release}>v2.9.0</a> after PR #590 closed issue #442.</p>
       <details>
         <summary>Pull request verification</summary>
         <dl class="case-grid">
           <div>
             <dt>Review</dt>
-            <dd>Issue #442 was accepted and assigned. The maintainer acknowledged the work and merged PR #590 on 14 December 2026.</dd>
+            <dd>PR #590 merged on 14 December 2026. The separate proposal for <a href="https://github.com/InlitX/GymMane/issues/551">issue #551</a> has only been acknowledged.</dd>
           </div>
           <div>
             <dt>Checks for this change</dt>
