@@ -67,28 +67,46 @@ const initial = snapshot.ranges['1Y'];
       if (e.key === 'Escape' && drawer && !drawer.hidden) setDrawer(false);
     });
 
+    drawer?.addEventListener('keydown', event => {
+      if (event.key !== 'Tab') return;
+      const items = drawer.querySelectorAll<HTMLElement>('button, a');
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+    matchMedia('(min-width: 761px)').addEventListener('change', event => {
+      if (event.matches && drawer && !drawer.hidden) setDrawer(false);
+    });
+
     // Active navigation link tracking
     const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav-link], [data-drawer-link]')];
     const sections = ['about', 'activity', 'projects', 'skills', 'education', 'contact']
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
 
-    if ('IntersectionObserver' in window && sections.length) {
-      const obs = new IntersectionObserver(
-        (entries) => {
-          const visible = entries.find((entry) => entry.isIntersecting);
-          if (!visible) return;
-          const id = visible.target.id;
-          navLinks.forEach((link) => {
-            const match = link.dataset.navLink === id || link.dataset.drawerLink === id;
-            if (match) link.setAttribute('aria-current', 'true');
-            else link.removeAttribute('aria-current');
-          });
-        },
-        { rootMargin: '-35% 0px -55% 0px' },
-      );
-      sections.forEach((sec) => obs.observe(sec));
-    }
+    let currentSection = '';
+    const updateNavigation = () => {
+      const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const id = atEnd ? 'contact' : sections.filter(section =>
+        section.getBoundingClientRect().top <= innerHeight * .36
+      ).at(-1)?.id ?? '';
+      if (id === currentSection) return;
+      currentSection = id;
+      for (const link of navLinks) {
+        if (id && (link.dataset.navLink === id || link.dataset.drawerLink === id)) {
+          link.setAttribute('aria-current', 'true');
+        } else link.removeAttribute('aria-current');
+      }
+    };
+    window.addEventListener('scroll', updateNavigation, { passive: true });
+    window.addEventListener('resize', updateNavigation);
+    updateNavigation();
 
     import { createSnake } from '../components/snake';
     // Contribution range switching & day selection (single validated snapshot)

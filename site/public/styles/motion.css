@@ -1,0 +1,62 @@
+/* Keep the portrait still while its engraved frame settles into position. */
+.portrait { background: none; }
+.portrait::before, .portrait img { grid-area: 1 / 1; }
+.portrait::before {
+  content: "";
+  width: 100%;
+  aspect-ratio: 1;
+  background: url('../art/orbit.svg') center / contain no-repeat;
+}
+.mast nav a { position: relative; }
+.mast nav a:is(:hover, [aria-current]) { text-decoration: none; }
+.mast nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 4px;
+  height: 2px;
+  background: var(--crimson);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.mast nav a:is(:hover, :focus-visible, [aria-current])::after { transform: scaleX(1); }
+.mobile-drawer { overflow-y: auto; justify-content: safe center; padding-block: 76px 32px; }
+body:has(.mobile-drawer:not([hidden])) { overflow: hidden; }
+.channel, .button, .product summary { touch-action: manipulation; }
+.product summary:focus-visible { outline-offset: -2px; }
+.projects .case-grid dt, .index span { color: #ff6266; }
+.metrics dd { font-variant-numeric: tabular-nums; }
+.metrics div { justify-content: flex-end; }
+.calendar .motion-control { padding-inline: 0; color: var(--quiet); }
+.calendar .motion-control:hover { color: var(--paper); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes orbit-settle { from { transform: rotate(-32deg) scale(.93); opacity: .5; } }
+  @keyframes lift { from { transform: translateY(12px); opacity: .55; } }
+  @keyframes enter { from { transform: translateY(8px); opacity: .7; } }
+  .portrait::before { animation: orbit-settle 1.8s cubic-bezier(.2,.7,.1,1); }
+  .identity h1 em { animation: lift .65s ease-out; }
+  .mast nav a::after { transition: transform .22s ease-out; }
+  .mobile-drawer a, .case-grid, .product details[open] img { animation: enter .28s ease-out; }
+  .button, .channel, .links a, .signature a {
+    transition: border-color .18s, background-color .18s, color .18s, transform .2s;
+  }
+  .channel svg, .product figure img { transition: transform .42s cubic-bezier(.2,.7,.15,1); }
+  .button:active, .channel:active { transform: scale(.985); }
+  @media (hover: hover) and (pointer: fine) {
+    .button:hover { transform: translateY(-2px); }
+    .product figure:hover img { transform: translateY(-4px) scale(1.025); }
+    .channel:hover svg { transform: translateY(-4px); }
+    .signature a:hover { color: var(--focus); }
+  }
+  @supports (animation-timeline: view()) {
+    .chapter > h2, .about img, .product figure, .channel {
+      animation: lift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .mast nav a[aria-current] { text-decoration: underline; }
+  .channel, .button, .ranges button[aria-pressed="true"] { border: 2px solid ButtonText; }
+}
