@@ -1,11 +1,10 @@
-/* Keep the portrait still while its engraved frame settles into position. */
+/* Keep the portrait still while its frame settles into position. */
 .portrait { background: none; }
 .portrait::before, .portrait img { grid-area: 1 / 1; }
 .portrait::before {
   content: "";
   width: 100%;
   aspect-ratio: 1;
-  background: url('../art/orbit.svg') center / contain no-repeat;
 }
 .mast nav a { position: relative; }
 .mast nav a:is(:hover, [aria-current]) { text-decoration: none; }
