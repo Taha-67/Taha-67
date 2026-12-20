@@ -51,7 +51,12 @@ export function createSnake(grid: HTMLElement, weeks: HTMLElement, toggle: HTMLB
       ctx.fill();
       if (!part && follow && step !== lastStep && weeks.scrollWidth > weeks.clientWidth) {
         if (step === 0) weeks.scrollLeft = weeks.scrollWidth;
-        else if (x < weeks.scrollLeft + 54) weeks.scrollLeft = Math.max(0, x - weeks.clientWidth * .68);
+        else if (x < weeks.scrollLeft + 54 && weeks.scrollLeft > 0) {
+          weeks.scrollTo({
+            left: Math.max(0, x - weeks.clientWidth * .68),
+            behavior: reduce.matches ? 'instant' : 'smooth',
+          });
+        }
       }
     }
     lastStep = step;

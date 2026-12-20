@@ -124,6 +124,8 @@ html {
   position: relative;
 }
 .weeks {
+  display: grid;
+  justify-content: safe center;
   overflow-x: auto;
   padding: 6px 0 12px;
 }
@@ -182,7 +184,7 @@ html {
 .calendar .day-cell[data-level='2'] { background: #ae1731; }
 .calendar .day-cell[data-level='3'] { background: #e8313b; }
 .calendar .day-cell[data-level='4'] { background: #ff8274; }
-.calendar .day-cell[data-inactive='true'] { opacity: 0.14; pointer-events: none; }
+.calendar .day-cell:disabled, .days:has([data-inactive]) .day-pad { display: none; }
 .calendar .day-cell:is(:hover, :focus-visible, [data-selected='true']) {
   outline: 2px solid var(--focus);
   outline-offset: 1px;
