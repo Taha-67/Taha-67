@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 124" fill="none">
+  <rect width="340" height="124" rx="10" fill="#0c1009"/>
   <g stroke="#b6c88a" stroke-width="1.6">
     <rect x="5" y="34" width="76" height="54" rx="6"/>
     <path class="trace" pathLength="1" d="M5 47H81M81 62H126M214 62H249M30 97H57M43 88V97"/>
