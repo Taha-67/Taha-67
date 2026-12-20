@@ -454,16 +454,22 @@ html {
     max-width: none;
     padding: 0;
   }
+  .resume-sheet { gap: 16px; }
+  .resume-item + .resume-item { margin-top: 12px; }
+  .resume-item p, .resume-section li { line-height: 1.4; }
+  .resume-skills { gap: 6px 20px; }
   .resume-head img {
     border-color: #ccc;
     width: 56px;
     height: 56px;
   }
   .resume-section {
+    padding-top: 12px;
     border-top-color: #ccc;
     break-inside: avoid;
   }
   .resume-section h2 {
+    margin-bottom: 9px;
     color: #7c0d20 !important;
   }
   .resume-head p,
