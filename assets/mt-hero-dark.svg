@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="t">
+<title id="t">Mohammed Taha — Software Developer &amp; Creative Technologist</title>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#F5EEF0}
+.mono{font-family:"Courier New",monospace}
+.sub{fill:#D0C4C2}
+.accent{fill:#D92648}
+.pulse{stroke:#D92648;stroke-dasharray:12 88}
+@media (prefers-reduced-motion:no-preference){
+@keyframes signal{to{stroke-dashoffset:-100}}
+.pulse{animation:signal 5s linear infinite}
+}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+</style>
+<rect width="1200" height="320" rx="16" fill="#080406"/>
+<rect x="1" y="1" width="1198" height="318" rx="15" stroke="rgba(218,74,102,0.22)" stroke-width="2" fill="none"/>
+<rect x="907" y="34" width="254" height="252" fill="#10070B" stroke="rgba(218,74,102,0.22)" stroke-width="2"/>
+<path d="M907 57V34h23m208 0h23v23M907 263v23h23m208 0h23v-23" stroke="#D92648" stroke-width="3" fill="none"/>
+<g stroke="#AC193B" opacity=".64" fill="none">
+<path d="M926 113v-25l24-24h168M1142 207v25l-24 24H950"/>
+<path d="M935 113v-25l24-24h159M1133 207v25l-24 24H959"/>
+<path d="M944 113v-25l24-24h150M1124 207v25l-24 24H968"/>
+<path d="M953 113v-25l24-24h141M1115 207v25l-24 24H977"/>
+<path d="M962 113v-25l24-24h132M1106 207v25l-24 24H986"/>
+<path d="M971 113v-25l24-24h123M1097 207v25l-24 24H995"/>
+<path d="M980 113v-25l24-24h114M1088 207v25l-24 24H1004"/>
+<path d="M989 113v-25l24-24h105M1079 207v25l-24 24H1013"/>
+<path d="M998 113v-25l24-24h96M1070 207v25l-24 24H1022"/>
+<path d="M1007 113v-25l24-24h87M1061 207v25l-24 24H1031"/>
+<path d="M1016 113v-25l24-24h78M1052 207v25l-24 24H1040"/>
+</g>
+<text x="1034" y="186" font-size="76" text-anchor="middle" font-weight="700" letter-spacing="-5">MT</text>
+<text x="917" y="181" font-size="72" class="mono accent">{</text><text x="1108" y="181" font-size="72" class="mono accent">}</text>
+<text x="46" y="129" textLength="538" lengthAdjust="spacingAndGlyphs" font-size="105" font-weight="700" letter-spacing="-6">Mohammed</text>
+<text x="615" textLength="248" lengthAdjust="spacingAndGlyphs" y="130" font-size="122" style="font-family:Georgia,serif;font-style:italic;fill:#D92648" letter-spacing="-7">Taha</text>
+<text x="51" y="208" textLength="803" lengthAdjust="spacingAndGlyphs" font-size="43" letter-spacing="-1.6">Software Developer &amp; Creative Technologist</text>
+<path d="M52 264H527l16-12 24 24 20-12H850" fill="none" stroke="#AC193B" stroke-width="2" opacity=".6"/>
+<path d="M52 264H527l16-12 24 24 20-12H850" fill="none" class="pulse" pathLength="100" stroke-width="3" stroke-linecap="round"/>
+</svg>

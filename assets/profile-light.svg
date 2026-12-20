@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 222" role="img" aria-labelledby="t">
+<title id="t">Profile</title>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#170E11}
+.mono{font-family:"Courier New",monospace}
+.sub{fill:#554047}
+.accent{fill:#8F122D}
+
+</style>
+<rect width="960" height="222" rx="16" fill="#FAF7F8"/>
+<rect x="1" y="1" width="958" height="220" rx="15" stroke="#DFCACE" stroke-width="2" fill="none"/>
+<path stroke="#8F122D" stroke-width="5" d="M31 38V182"/>
+<text x="60" y="68" font-size="42" letter-spacing="-1.5" font-weight="600">I build offline tools and threaded forums.</text>
+<text x="60" y="125" font-size="39" class="sub" letter-spacing="-.8">I also edit photographs and video.</text>
+<text x="60" y="180" font-size="38" class="sub" letter-spacing="-1">BCA · Bhawanipur Global Campus · Third Year</text>
+</svg>
