@@ -72,5 +72,5 @@ I develop GymStack and ThreadHub independently. For GymMane, I reviewed 419 exer
 ---
 
 <p align="center">
-  <img src="https://avatars.githubusercontent.com/u/225175886?v=4" width="36" height="36" style="border-radius:50%" alt="" align="middle">&nbsp; <strong>Mohammed Taha</strong>
+  <img src="./assets/mt-avatar-circle.png" width="36" height="36" alt="" align="middle">&nbsp; <strong>Mohammed Taha</strong>
 </p>
