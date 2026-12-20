@@ -2,8 +2,7 @@ Skill & Technology Marks — Licenses
 ===================================
 
 1. Devicon v2.17.0 (MIT License)
-   Files: css3.svg, dart.svg, flutter.svg, git.svg, github.svg, html5.svg,
-          java.svg, javascript.svg, mariadb.svg, php.svg, playwright.svg, sqlite.svg
+   Files: flutter.svg, git.svg, github.svg, java.svg, mariadb.svg, playwright.svg
 
    The MIT License (MIT)
    Copyright (c) 2015 konpa
@@ -26,8 +25,9 @@ Skill & Technology Marks — Licenses
    CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 2. Simple Icons v16.41.0 (CC0 1.0 Universal, adapted with fill="currentColor")
-   Files: astro.svg, davinci-resolve.svg, github-actions.svg, maven.svg,
-          mcp.svg, nodejs.svg, python.svg, typescript.svg
+   Files: astro.svg, css3.svg, dart.svg, davinci-resolve.svg, github-actions.svg,
+          html5.svg, javascript.svg, maven.svg, mcp.svg, nodejs.svg, php.svg,
+          python.svg, sqlite.svg, typescript.svg
 
    Source: https://simpleicons.org/
    License: CC0 1.0 Universal (Public Domain Dedication). Trademarks remain the
