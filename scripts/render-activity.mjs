@@ -26,25 +26,25 @@ if (!days.length || days.length !== year.daysCount ||
 const route = traversal(days, days[0].weekday);
 const duration = route.length + recoverySteps;
 const percent = step => (100 * step / duration).toFixed(4) + '%';
-const coordinate = point => [54 + point.column * 18, 175 + point.row * 18];
-const levels = ['#4A0B1B', '#7A122B', '#AC193B', '#D92648'];
+const coordinate = point => [54 + point.column * 18, 191 + point.row * 18];
+const levels = ['#540812', '#790B16', '#A4101C', '#C81423'];
 const colors = {
-  dark: ['#080406', '#10070B', '#F5EEF0', '#D0C4C2', '#27171B', '#D92648', 'rgba(218,74,102,0.22)'],
-  light: ['#FAF7F8', '#FFFFFF', '#170E11', '#554047', '#E4DDDB', '#8F122D', '#DFCACE'],
+  dark: ['#050304', '#140A0F', '#F6F1E8', '#D1C4BA', '#281F21', '#D81929', '#392A2B', '#520810'],
+  light: ['#FAF7F2', '#FFFDF9', '#201417', '#594844', '#E4DDD6', '#A4101C', '#DFD5CB', '#EBD4C3'],
 };
-const labels = ['Contributions', 'Active days', 'Best streak', 'Peak day'];
+const labels = ['Contributions', 'Active days', 'Longest streak', 'Busiest day'];
 const values = [year.contributions, year.activeDays, year.longestStreak, year.busiestDay?.count ?? 0];
 
 function render(theme, animated) {
-  const [paper, panel, ink, muted, empty, body, border] = colors[theme];
+  const [paper, panel, ink, muted, empty, body, border, glow] = colors[theme];
   const stats = labels.map((label, i) => {
-    const x = 150 + i * 248;
-    const value = String(values[i]);
-    const size = Math.min(60, Math.floor(320 / value.length));
-    return `<g text-anchor="middle"><text x="${x}" y="77" font-weight="700" font-size="${size}">${value}</text><text x="${x}" y="119" fill="${muted}" font-size="36" letter-spacing="-.8">${label}</text></g>`;
+    const x = 47 + i * 245;
+    const size = Math.min(68, Math.floor(320 / String(values[i]).length));
+    return `<text x="${x}" y="61" fill="${muted}" font-size="27" letter-spacing="0">${label.toUpperCase()}</text>
+<text x="${x}" y="135" font-family="system-ui,sans-serif" font-weight="500" font-size="${size}" letter-spacing="-2">${values[i]}</text>`;
   });
   const legend = [empty, ...levels].map((fill, i) =>
-    `<rect x="${743 + 34*i}" y="335" width="27" height="27" rx="4" fill="${fill}"/>`);
+    `<rect x="${774 + 28*i}" y="342" width="22" height="22" rx="3" fill="${fill}"/>`);
   const rules = [];
   const grid = [];
   const active = [];
@@ -63,8 +63,8 @@ function render(theme, animated) {
   const snake = Array.from({ length: segments }, (_, i) => {
     const radius = (7 - i * .54).toFixed(2);
     const opacity = (1 - i * .075).toFixed(2);
-    const outline = i ? '' : ' stroke="#F5EEF0" stroke-width="1.8"';
-    return `<circle class="segment" r="${radius}" fill="${i ? body : '#7A122B'}"${outline} fill-opacity="${opacity}" style="animation-delay:${i * stepMs}ms"/>`;
+    const outline = i ? '' : ' stroke="#F6F1E8" stroke-width="1.8"';
+    return `<circle class="segment" r="${radius}" fill="${i ? body : '#850A17'}"${outline} fill-opacity="${opacity}" style="animation-delay:${i * stepMs}ms"/>`;
   }).reverse();
   const motion = animated ? `<style>
 .segment{opacity:0}
@@ -78,16 +78,23 @@ ${rules.join('\n')}
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1044 400" role="img" aria-labelledby="title">
 <title id="title">Public activity · ${year.contributions} contributions from ${year.startDate} to ${year.endDate}</title>
 ${motion}
-<rect width="1044" height="400" fill="${paper}" rx="16"/>
-<rect x="1" y="1" width="1042" height="398" rx="15" fill="none" stroke="${border}" stroke-width="2"/>
-<rect x="25" y="147" width="994" height="163" rx="10" fill="${panel}" stroke="${border}"/>
-<path d="M274 40v77M522 40v77M770 40v77" stroke="${border}" stroke-width="2"/>
-<g fill="${ink}" font-family="Arial,sans-serif" font-size="36">
+<defs>
+  <linearGradient id="surface" x2="0" y2="1"><stop stop-color="${panel}"/><stop offset="1" stop-color="${paper}"/></linearGradient>
+  <radialGradient id="light" cx=".89" cy="0" r=".63"><stop stop-color="${glow}"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient>
+  <rect id="stage" x="1" y="1" width="1042" height="398" rx="24"/>
+</defs>
+<use href="#stage" fill="${paper}"/>
+<use href="#stage" fill="url(#surface)"/>
+<use href="#stage" fill="url(#light)" stroke="${border}" stroke-width="2"/>
+<path d="M47 160H997" stroke="${border}" stroke-width="2"/>
+<g fill="${ink}" font-family="ui-monospace,monospace">
 ${stats.join('\n')}
-<text x="44" y="360" fill="${muted}">${year.startDate} – ${year.endDate} · UTC</text>
-<text x="646" y="360" fill="${muted}">Less</text>
+<g font-size="27" fill="${muted}">
+<text x="47" y="362">${year.startDate} – ${year.endDate} · UTC</text>
+<text x="692" y="362">Less</text>
 ${legend.join('\n')}
-<text x="925" y="360" fill="${muted}">More</text>
+<text x="934" y="362">More</text>
+</g>
 </g>
 <path d="${grid.join('')}" stroke="${empty}" stroke-width="14"/>
 ${active.join('\n')}

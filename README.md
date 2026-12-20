@@ -1,68 +1,22 @@
-<p>
-<a href="https://taha-67.github.io/Taha-67/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/mt-hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/mt-hero-light.svg">
-  <img src="./assets/mt-hero-dark.svg" width="100%" alt="Mohammed Taha — Software Developer &amp; Creative Technologist">
-</picture></a>
+<p align="center">
+  <a href="https://taha-67.github.io/Taha-67/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/mt-hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/mt-hero-light.svg">
+    <img src="./assets/mt-hero-dark.svg" width="100%" alt="Mohammed Taha">
+  </picture></a>
 </p>
 
-<p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/section-01-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/section-01-light.svg">
-  <img src="./assets/section-01-dark.svg" width="100%" alt="01 / Profile">
-</picture>
-</p>
+<p align="center"><strong>Software Developer &amp; Creative Technologist</strong></p>
 
-<p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-light.svg">
-  <img src="./assets/profile-dark.svg" width="100%" alt="I build offline tools and threaded forums. I also edit photographs and video. BCA · Bhawanipur Global Campus · Third Year.">
-</picture>
-</p>
+## 01 About
 
-<p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/section-02-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/section-02-light.svg">
-  <img src="./assets/section-02-dark.svg" width="100%" alt="02 / Selected work">
-</picture>
-</p>
+I build desktop and web software. In GymStack, I focus on keeping a gym running when the internet drops. In ThreadHub, I work on making long, branching conversations easy to follow.
 
-<p>
-<a href="https://github.com/Taha-67/GymStack"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/gymstack-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/gymstack-light.svg">
-  <img src="./assets/gymstack-dark.svg" width="100%" alt="GymStack v2.0.0 — Offline-first Java, JavaFX and SQLite desktop app for gym memberships and renewals. Open repository.">
-</picture></a>
-</p>
+Away from code, I edit photographs in Lightroom and video in DaVinci Resolve.
 
-<p>
-<a href="https://github.com/Taha-67/ThreadHub"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/threadhub-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/threadhub-light.svg">
-  <img src="./assets/threadhub-dark.svg" width="100%" alt="ThreadHub v2.0.0 — PHP and MariaDB community forum that keeps replies in context after deletion. Open repository.">
-</picture></a>
-</p>
+## 02 Activity
 
-<p>
-<a href="https://github.com/InlitX/GymMane/pull/590"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/gymmane-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/gymmane-light.svg">
-  <img src="./assets/gymmane-dark.svg" width="100%" alt="GymMane v2.9.0 — Upstream contribution. PR #590 closed issue #442. Detailed muscle tracking with 154 targets and 419 defaults. 1,502 regression tests passed, 6 skipped. Open merged PR.">
-</picture></a>
-</p>
-
-<p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/section-03-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/section-03-light.svg">
-  <img src="./assets/section-03-dark.svg" width="100%" alt="03 / Activity">
-</picture>
-</p>
-
-<p>
+<p align="center">
 <a href="https://taha-67.github.io/Taha-67/#activity"><picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/activity-dark-static.svg">
   <source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/activity-light-static.svg">
@@ -72,57 +26,51 @@
 </picture></a>
 </p>
 
-<p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/section-04-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/section-04-light.svg">
-  <img src="./assets/section-04-dark.svg" width="100%" alt="04 / Skills &amp; Technologies">
-</picture>
-</p>
+[Interactive calendar](https://taha-67.github.io/Taha-67/#activity) · [Public data](https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/data/contributions.json) · [Static view](https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/activity-dark-static.svg)
 
-<p>
-<a href="https://taha-67.github.io/Taha-67/#skills"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/toolkit-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/toolkit-light.svg">
-  <img src="./assets/toolkit-dark.svg" width="100%" alt="Systems and languages — Java, JavaFX, Dart, Flutter, Python. Web and data — PHP, TypeScript, Astro, MariaDB, SQLite. Tooling and media — Git, Playwright, Lightroom, DaVinci Resolve.">
-</picture></a>
-</p>
+## 03 Projects
 
-<p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/section-05-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/section-05-light.svg">
-  <img src="./assets/section-05-dark.svg" width="100%" alt="05 / Connect">
-</picture>
-</p>
+### GymStack
+
+I built an offline desktop app for gym staff to record fees and renew memberships. JavaFX handles the interface and SQLite keeps the records on the gym’s computer.
+
+[Source](https://github.com/Taha-67/GymStack) · [Browser demo](https://taha-67.github.io/GymStack/demo/) · [Product site](https://taha-67.github.io/GymStack/) · [v2.0.0](https://github.com/Taha-67/GymStack/releases/tag/v2.0.0)
+
+### ThreadHub
+
+I built a community forum in PHP and MariaDB. When a moderator removes a post, its place in the thread stays visible so readers can follow the replies.
+
+[Source](https://github.com/Taha-67/ThreadHub) · [Live forum](https://threadhub.alwaysdata.net/) · [Preview](https://taha-67.github.io/ThreadHub/) · [v2.0.0](https://github.com/Taha-67/ThreadHub/releases/tag/v2.0.0)
+
+### GymMane
+
+I contributed optional muscle tracking to [GymMane v2.9.0](https://github.com/InlitX/GymMane/releases/tag/v2.9.0). People can choose from 154 targets or use their own labels without changing past workout totals.
+
+[Issue #442](https://github.com/InlitX/GymMane/issues/442) · [PR #590](https://github.com/InlitX/GymMane/pull/590) · [Maintainer note](https://github.com/InlitX/GymMane/pull/590#issuecomment-7712916131) · [Upstream&nbsp;repo](https://github.com/InlitX/GymMane)
+
+## 04 Skills & Technologies
+
+- **Programming Languages** · Java, PHP, Dart, TypeScript, Python
+- **Web Development** · HTML, CSS, JavaScript, Astro, Node.js
+- **Software Development** · JavaFX, Flutter, Maven
+- **Databases** · SQLite, MariaDB, SQL
+- **Design & Creative Software** · Lightroom, DaVinci Resolve
+- **AI & Automation** · Codex, Antigravity, MCP
+- **Development Tools** · Git, GitHub, GitHub Actions, VS Code, Playwright
+- **Computer Science** · OOP, data structures
+
+## 05 Education & Experience
+
+**BCA** · Bhawanipur Global Campus · Third Year
+
+I develop GymStack and ThreadHub independently. For GymMane, I reviewed 419 exercise defaults while adding muscle tracking.
+
+## 06 Contact
+
+[Email](mailto:07md.taha07@gmail.com) · [GitHub](https://github.com/Taha-67) · <a href="https://www.instagram.com/__taha88__/" title="Instagram">@&#95;&#95;taha88&#95;&#95;</a> · [Portfolio](https://taha-67.github.io/Taha-67/) · [Résumé](https://taha-67.github.io/Taha-67/resume/)
+
+---
 
 <p align="center">
-<a href="https://taha-67.github.io/Taha-67/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/action-portfolio-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/action-portfolio-light.svg">
-  <img src="./assets/action-portfolio-dark.svg" width="145" alt="Portfolio">
-</picture></a>
-<a href="https://taha-67.github.io/Taha-67/resume/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/action-resume-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/action-resume-light.svg">
-  <img src="./assets/action-resume-dark.svg" width="145" alt="Printable résumé">
-</picture></a>
-<a href="https://www.instagram.com/__taha88__/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/action-instagram-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/action-instagram-light.svg">
-  <img src="./assets/action-instagram-dark.svg" width="145" alt="Instagram @__taha88__">
-</picture></a>
-<a href="mailto:07md.taha07@gmail.com"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/action-email-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/action-email-light.svg">
-  <img src="./assets/action-email-dark.svg" width="145" alt="Email 07md.taha07@gmail.com">
-</picture></a>
-</p>
-
-<p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/mt-footer-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/mt-footer-light.svg">
-  <img src="./assets/mt-footer-dark.svg" width="100%" alt="Mohammed Taha · Taha-67">
-</picture>
+  <img src="https://avatars.githubusercontent.com/u/225175886?v=4" width="36" height="36" style="border-radius:50%" alt="" align="middle">&nbsp; <strong>Mohammed Taha</strong>
 </p>

@@ -18,10 +18,10 @@ import { validateSnapshot } from './fetch-contributions.mjs';
 const REPO_ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const PAGES_BASE = '/Taha-67/';
 const ACTIVITY_FILES = [
-  { name: 'activity-dark.svg', theme: 'dark', animated: true, bg: '#080406' },
-  { name: 'activity-dark-static.svg', theme: 'dark', animated: false, bg: '#080406' },
-  { name: 'activity-light.svg', theme: 'light', animated: true, bg: '#FAF7F8' },
-  { name: 'activity-light-static.svg', theme: 'light', animated: false, bg: '#FAF7F8' },
+  { name: 'activity-dark.svg', theme: 'dark', animated: true, bg: '#050304' },
+  { name: 'activity-dark-static.svg', theme: 'dark', animated: false, bg: '#050304' },
+  { name: 'activity-light.svg', theme: 'light', animated: true, bg: '#FAF7F2' },
+  { name: 'activity-light-static.svg', theme: 'light', animated: false, bg: '#FAF7F2' },
 ];
 
 const args = process.argv.slice(2);
@@ -142,26 +142,9 @@ function checkActivitySvgs(snapshot) {
   }
 }
 
-function checkHeroSvg() {
-  if (!existsCaseSensitive(assetsDir, 'mt-hero.svg')) {
-    fail(`Missing hero SVG (case-sensitive): ${join(assetsDir, 'mt-hero.svg')}`);
-    return;
-  }
-  const svg = readFileSync(join(assetsDir, 'mt-hero.svg'), 'utf8');
-  validateSvgBasic('mt-hero.svg', svg);
-  if (!svg.includes('prefers-reduced-motion')) {
-    fail('mt-hero.svg: missing prefers-reduced-motion handling.');
-  }
-  checks.push(`mt-hero.svg (${Buffer.byteLength(svg)} bytes)`);
-}
-
 function checkProfilePictures(readme) {
   const pictures = readme.match(/<picture>[\s\S]*?<\/picture>/g) ?? [];
-  const names = [
-    'mt-hero', 'profile', 'gymstack', 'threadhub', 'gymmane', 'toolkit', 'mt-footer',
-    'section-01', 'section-02', 'section-03', 'section-04', 'section-05',
-    'action-portfolio', 'action-resume', 'action-instagram', 'action-email',
-  ];
+  const names = ['mt-hero'];
   for (const name of names) {
     const picture = pictures.find(block => block.includes(`./assets/${name}-dark.svg`));
     if (!picture || !/<img\b[^>]*alt="[^"]+"/.test(picture)) {
@@ -182,15 +165,10 @@ function checkProfilePictures(readme) {
       if (svg.includes('@keyframes') && !svg.includes('prefers-reduced-motion')) {
         fail(`${file}: missing reduced-motion handling.`);
       }
-      if (file === 'mt-hero-dark.svg' && existsSync(join(assetsDir, 'mt-hero.svg'))) {
-        const fallback = readFileSync(join(assetsDir, 'mt-hero.svg'), 'utf8');
-        if (svg.replaceAll('\r\n', '\n') !== fallback.replaceAll('\r\n', '\n')) {
-          fail('mt-hero.svg must match mt-hero-dark.svg.');
-        }
-      }
+      if (/<text\b/.test(svg)) fail(`${file}: wordmark must be outlined.`);
     }
   }
-  checks.push(`${names.length} paired profile pictures with theme sources and alt text`);
+  checks.push(`Paired profile hero with theme sources and alt text`);
 }
 
 function checkReadme() {
@@ -212,11 +190,14 @@ function checkReadme() {
     }
   }
 
+  const sections = ['01 About', '02 Activity', '03 Projects', '04 Skills & Technologies', '05 Education & Experience', '06 Contact'];
+  const headings = [...readme.matchAll(/^## (.+)$/gm)].map(match => match[1]);
+  if (headings.join('|') !== sections.join('|')) fail('README.md: missing or reordered profile sections.');
   checkProfilePictures(readme);
 
   // Verify all 4 theme/motion activity variants are wired inside <picture>
   for (const spec of ACTIVITY_FILES) {
-    if (!readme.includes(`./assets/${spec.name}`) && !readme.includes(`/generated-assets/assets/${spec.name}`)) {
+    if (!readme.includes(`https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/${spec.name}`)) {
       fail(`README.md does not reference ${spec.name}.`);
     }
   }
@@ -325,7 +306,6 @@ if (!distOnly) {
 }
 
 if (!assetsOnly && !distOnly) {
-  checkHeroSvg();
   checkReadme();
 }
 if (distDir) {
