@@ -47,6 +47,33 @@ export const PROJECTS = {
   },
 } as const;
 
+export const SKILL_MARKS: Record<string, string> = {
+  Java: 'java',
+  PHP: 'php',
+  Dart: 'dart',
+  TypeScript: 'typescript',
+  Python: 'python',
+  HTML: 'html5',
+  CSS: 'css3',
+  JavaScript: 'javascript',
+  Astro: 'astro',
+  'Node.js': 'nodejs',
+  JavaFX: 'javafx',
+  Flutter: 'flutter',
+  Maven: 'maven',
+  SQLite: 'sqlite',
+  MariaDB: 'mariadb',
+  SQL: 'sql',
+  Lightroom: 'lightroom',
+  'DaVinci Resolve': 'davinci-resolve',
+  MCP: 'mcp',
+  Git: 'git',
+  GitHub: 'github',
+  'GitHub Actions': 'github-actions',
+  'VS Code': 'vscode',
+  Playwright: 'playwright',
+};
+
 export interface ContributionDay {
   date: string;
   count: number;

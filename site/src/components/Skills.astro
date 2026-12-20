@@ -1,11 +1,11 @@
 ---
-import { withBase } from '../data/site';
+import { SKILL_MARKS, withBase } from '../data/site';
 
-// Devicon v2.17.0 originals, license alongside the marks.
-const marks: Record<string, string> = {
-  Java: 'java', PHP: 'php', Dart: 'dart', HTML: 'html5', CSS: 'css3',
-  JavaScript: 'javascript', Flutter: 'flutter', SQLite: 'sqlite',
-  MariaDB: 'mariadb', Git: 'git', GitHub: 'github', Playwright: 'playwright',
+const markStyle = (name: string): string => {
+  const slug = SKILL_MARKS[name];
+  if (!slug) return '';
+  const url = withBase(`marks/${slug}.svg`);
+  return `--mark-url: url('${url}')`;
 };
 ---
 <section class="wrap chapter skills" id="skills">
@@ -16,9 +16,9 @@ const marks: Record<string, string> = {
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 5L2 12l6 7m8-14 6 7-6 7M14 3l-4 18" /></svg>
       <strong>Programming Languages</strong>
       <span class="technologies">
-        {["Java","PHP","Dart"].map(name => (
+        {['Java', 'PHP', 'Dart', 'TypeScript', 'Python'].map((name) => (
           <span>
-            {marks[name] && <img src={withBase('marks/' + marks[name] + '.svg')} alt="" width="21" height="21" />}
+            {SKILL_MARKS[name] && <span class="skill-mark" aria-hidden="true" style={markStyle(name)}></span>}
             {name}
           </span>
         ))}
@@ -31,9 +31,9 @@ const marks: Record<string, string> = {
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 4h20v16H2zM2 9h20M6 6.5h1" /></svg>
       <strong>Web Development</strong>
       <span class="technologies">
-        {["HTML","CSS","JavaScript"].map(name => (
+        {['HTML', 'CSS', 'JavaScript', 'Astro', 'Node.js'].map((name) => (
           <span>
-            {marks[name] && <img src={withBase('marks/' + marks[name] + '.svg')} alt="" width="21" height="21" />}
+            {SKILL_MARKS[name] && <span class="skill-mark" aria-hidden="true" style={markStyle(name)}></span>}
             {name}
           </span>
         ))}
@@ -46,9 +46,9 @@ const marks: Record<string, string> = {
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2l10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5" /></svg>
       <strong>Software Development</strong>
       <span class="technologies">
-        {["JavaFX","Flutter"].map(name => (
+        {['JavaFX', 'Flutter', 'Maven'].map((name) => (
           <span>
-            {marks[name] && <img src={withBase('marks/' + marks[name] + '.svg')} alt="" width="21" height="21" />}
+            {SKILL_MARKS[name] && <span class="skill-mark" aria-hidden="true" style={markStyle(name)}></span>}
             {name}
           </span>
         ))}
@@ -61,9 +61,9 @@ const marks: Record<string, string> = {
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6a9 4 0 1 0 18 0 9 4 0 1 0-18 0v12a9 4 0 0 0 18 0V6M3 12a9 4 0 0 0 18 0" /></svg>
       <strong>Databases</strong>
       <span class="technologies">
-        {["SQLite","MariaDB","SQL"].map(name => (
+        {['SQLite', 'MariaDB', 'SQL'].map((name) => (
           <span>
-            {marks[name] && <img src={withBase('marks/' + marks[name] + '.svg')} alt="" width="21" height="21" />}
+            {SKILL_MARKS[name] && <span class="skill-mark" aria-hidden="true" style={markStyle(name)}></span>}
             {name}
           </span>
         ))}
@@ -74,11 +74,11 @@ const marks: Record<string, string> = {
   <details>
     <summary>
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 21l4-1L21 6l-3-3L4 17zM14 7l3 3" /></svg>
-      <strong>Design & Creative Software</strong>
+      <strong>Design &amp; Creative Software</strong>
       <span class="technologies">
-        {["Lightroom","DaVinci Resolve"].map(name => (
+        {['Lightroom', 'DaVinci Resolve'].map((name) => (
           <span>
-            {marks[name] && <img src={withBase('marks/' + marks[name] + '.svg')} alt="" width="21" height="21" />}
+            {SKILL_MARKS[name] && <span class="skill-mark" aria-hidden="true" style={markStyle(name)}></span>}
             {name}
           </span>
         ))}
@@ -89,11 +89,11 @@ const marks: Record<string, string> = {
   <details>
     <summary>
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12h5l3-9 4 18 3-9h5" /></svg>
-      <strong>AI & Automation</strong>
+      <strong>AI &amp; Automation</strong>
       <span class="technologies">
-        {["Codex","Antigravity","MCP"].map(name => (
+        {['Codex', 'Antigravity', 'MCP'].map((name) => (
           <span>
-            {marks[name] && <img src={withBase('marks/' + marks[name] + '.svg')} alt="" width="21" height="21" />}
+            {SKILL_MARKS[name] && <span class="skill-mark" aria-hidden="true" style={markStyle(name)}></span>}
             {name}
           </span>
         ))}
@@ -106,9 +106,9 @@ const marks: Record<string, string> = {
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4" /></svg>
       <strong>Development Tools</strong>
       <span class="technologies">
-        {["Git","GitHub","Playwright"].map(name => (
+        {['Git', 'GitHub', 'GitHub Actions', 'VS Code', 'Playwright'].map((name) => (
           <span>
-            {marks[name] && <img src={withBase('marks/' + marks[name] + '.svg')} alt="" width="21" height="21" />}
+            {SKILL_MARKS[name] && <span class="skill-mark" aria-hidden="true" style={markStyle(name)}></span>}
             {name}
           </span>
         ))}
@@ -121,9 +121,9 @@ const marks: Record<string, string> = {
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 9h6v6H9zM5 5h14v14H5zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3" /></svg>
       <strong>Computer Science</strong>
       <span class="technologies">
-        {["OOP","Data structures"].map(name => (
+        {['OOP', 'Data structures'].map((name) => (
           <span>
-            {marks[name] && <img src={withBase('marks/' + marks[name] + '.svg')} alt="" width="21" height="21" />}
+            {SKILL_MARKS[name] && <span class="skill-mark" aria-hidden="true" style={markStyle(name)}></span>}
             {name}
           </span>
         ))}

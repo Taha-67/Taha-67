@@ -10,11 +10,23 @@
 }
 .technologies, .technologies > span { display: flex; align-items: center; }
 .technologies { flex-wrap: wrap; gap: 10px clamp(14px, 2vw, 30px); font-size: .94rem; }
-.technologies > span { gap: 7px; }
+.technologies > span { gap: 7px; color: var(--ink-secondary); }
+.skill-mark {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--ink-secondary);
+  background-color: currentColor;
+  -webkit-mask: var(--mark-url) center / contain no-repeat;
+  mask: var(--mark-url) center / contain no-repeat;
+}
+.skills summary:is(:hover, :focus-visible) .skill-mark { color: var(--ink-primary); }
+.skills details[open] .skill-mark { color: var(--crimson); }
 .skills details[open] { background: linear-gradient(90deg, transparent, var(--surface-2), transparent); }
 .skills details[open] p { color: var(--paper); }
 @media (prefers-reduced-motion: no-preference) {
-  .skills summary strong { transition: color .2s; }
+  .skill-mark, .skills summary strong { transition: color .2s; }
   .skills details[open] p { animation: skill-note .22s ease-out; }
   @keyframes skill-note { from { opacity: .35; transform: translateY(-5px); } }
 }
@@ -114,6 +126,7 @@ a.channel:hover, button.channel:hover { border-color: var(--crimson); background
 @media (max-width: 760px) {
   .skills summary { grid-template-columns: 24px 1fr 18px; gap: 8px 12px; }
   .skills summary .technologies { grid-column: 2 / -1; font-size: .9rem; gap: 8px 14px; }
+  .skill-mark { width: 17px; height: 17px; }
   .skills summary::after { grid-area: 1 / 3; }
   .skills details p { padding-left: 36px; }
   .split { grid-template-columns: 1fr; gap: 38px; }
