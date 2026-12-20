@@ -1,4 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1100 390" role="img" aria-labelledby="name">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes settle { from { transform: rotate(-32deg); opacity: .5; } }
+      g[stroke="url(#ink)"] { transform-origin: 0 0; animation: settle 1.8s ease-out; }
+    }
+  </style>
   <title id="name">Mohammed Taha — Software Developer &amp; Creative Technologist</title>
   <rect width="1100" height="390" fill="#000" rx="20"/>
   <clipPath id="portrait"><circle cx="882" cy="195" r="100"/></clipPath>
