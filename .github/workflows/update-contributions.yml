@@ -1,33 +1,135 @@
-name: Validate contribution snapshot
+name: Refresh public contribution assets
 
 on:
   workflow_dispatch:
-  # Daily refresh schedule will be enabled after Phase 10 publication approval:
+    inputs:
+      dry_run:
+        description: Fetch, render, and validate without pushing to generated-assets
+        type: boolean
+        required: false
+        default: true
+  # Daily refresh schedule will be uncommented after Phase 10 publication approval:
   # schedule:
   #   - cron: '17 3 * * *'
 
+# Least privilege by default; write scope is granted only to the refresh job
+# to push verified outputs strictly to the isolated `generated-assets` branch.
 permissions:
   contents: read
 
+concurrency:
+  group: generated-assets-refresh
+  cancel-in-progress: false
+
 jobs:
-  snapshot-check:
+  refresh-generated-assets:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TARGET_BRANCH: generated-assets
+      TARGET_LOGIN: Taha-67
     steps:
-      - name: Checkout repository
+      - name: Guard against modifying protected branches
+        run: |
+          if [ "$TARGET_BRANCH" != "generated-assets" ] || [ "$TARGET_BRANCH" = "main" ] || [ "$TARGET_BRANCH" = "dev" ]; then
+            echo "::error::Automated commits are restricted strictly to the generated-assets branch."
+            exit 1
+          fi
+
+      - name: Checkout repository source (read-only)
         uses: actions/checkout@v4
+        with:
+          persist-credentials: true
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Check script syntax
-        run: node --check scripts/fetch-contributions.mjs
-
-      - name: Validate snapshot if present
+      - name: Verify script syntax
         run: |
-          if [ -f site/data/contributions.json ]; then
-            node scripts/fetch-contributions.mjs --validate site/data/contributions.json
+          node --check scripts/fetch-contributions.mjs
+          node --check scripts/render-activity.mjs
+          node --check scripts/validate-assets.mjs
+
+      - name: Fetch genuine public contribution snapshot
+        id: fetch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_LOGIN: ${{ env.TARGET_LOGIN }}
+        run: |
+          OUT_DIR="$RUNNER_TEMP/fresh"
+          mkdir -p "$OUT_DIR/assets"
+          if node scripts/fetch-contributions.mjs --no-stale-write --expected-login "$TARGET_LOGIN" --out "$OUT_DIR/contributions.json"; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
           else
-            echo "No snapshot file committed yet; skipping live fetch until publication."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Live GitHub GraphQL contribution refresh failed; preserving last-known-good assets without committing."
           fi
+
+      - name: Validate snapshot, render theme-aware SVGs, and validate outputs
+        if: steps.fetch.outputs.ok == 'true'
+        run: |
+          OUT_DIR="$RUNNER_TEMP/fresh"
+          node scripts/fetch-contributions.mjs --validate "$OUT_DIR/contributions.json" --expected-login "$TARGET_LOGIN"
+          node scripts/render-activity.mjs --in "$OUT_DIR/contributions.json" --out "$OUT_DIR/assets"
+          node scripts/validate-assets.mjs --assets-only --snapshot "$OUT_DIR/contributions.json" --assets "$OUT_DIR/assets"
+
+      - name: Publish validated artifacts to isolated generated-assets branch
+        if: steps.fetch.outputs.ok == 'true' && inputs.dry_run != true
+        run: |
+          set -euo pipefail
+          if [ "$TARGET_BRANCH" != "generated-assets" ]; then
+            echo "::error::Refusing to push to $TARGET_BRANCH"
+            exit 1
+          fi
+
+          WORK="$RUNNER_TEMP/generated-assets-wt"
+          OUT_DIR="$RUNNER_TEMP/fresh"
+          rm -rf "$WORK"
+
+          if git ls-remote --exit-code --heads origin "$TARGET_BRANCH" >/dev/null 2>&1; then
+            git fetch origin "$TARGET_BRANCH:$TARGET_BRANCH" --depth=1
+            git worktree add "$WORK" "$TARGET_BRANCH"
+          else
+            git worktree add --detach "$WORK"
+            git -C "$WORK" checkout --orphan "$TARGET_BRANCH"
+            git -C "$WORK" rm -rf . >/dev/null 2>&1 || true
+          fi
+
+          mkdir -p "$WORK/assets" "$WORK/data"
+          cp "$OUT_DIR/contributions.json" "$WORK/data/contributions.json"
+          cp "$OUT_DIR/assets/activity-dark.svg" "$WORK/assets/activity-dark.svg"
+          cp "$OUT_DIR/assets/activity-dark-static.svg" "$WORK/assets/activity-dark-static.svg"
+          cp "$OUT_DIR/assets/activity-light.svg" "$WORK/assets/activity-light.svg"
+          cp "$OUT_DIR/assets/activity-light-static.svg" "$WORK/assets/activity-light-static.svg"
+
+          if [ ! -f "$WORK/README.md" ]; then
+            printf '# Generated Assets\n\nAutomated public contribution snapshot and theme-aware activity SVGs for Taha-67.\nIsolated from main and dev.\n' > "$WORK/README.md"
+          fi
+
+          git -C "$WORK" config user.name "github-actions[bot]"
+          git -C "$WORK" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$WORK" add README.md data/contributions.json assets/activity-*.svg
+
+          if git -C "$WORK" diff --cached --quiet; then
+            echo "No changes in generated contribution artifacts; skipping commit."
+          else
+            STAMP="$(node -e "console.log(JSON.parse(require('node:fs').readFileSync('$OUT_DIR/contributions.json','utf8')).ranges['1Y'].endDate)")"
+            git -C "$WORK" commit -m "chore(assets): refresh public contribution snapshot ($STAMP)"
+            git -C "$WORK" push origin "$TARGET_BRANCH"
+            echo "Updated $TARGET_BRANCH for $STAMP."
+          fi
+
+          git worktree remove --force "$WORK"
+
+      - name: Write job summary
+        if: always()
+        run: |
+          {
+            echo "### Contribution refresh summary"
+            echo "- Target branch: \`$TARGET_BRANCH\` (isolated from \`main\` and \`dev\`)"
+            echo "- Dry run: \`${{ inputs.dry_run }}\`"
+            echo "- Live fetch succeeded: \`${{ steps.fetch.outputs.ok }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"

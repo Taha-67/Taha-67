@@ -1,0 +1,103 @@
+name: Build and deploy portfolio (Pages)
+
+on:
+  workflow_dispatch:
+  # Enable automatic deployment ONLY after Phase 10 publication approval
+  # and after switching Repository Settings -> Pages -> Source to "GitHub Actions":
+  # push:
+  #   branches: [main]
+  # workflow_run:
+  #   workflows: ["Refresh public contribution assets"]
+  #   types: [completed]
+  #   branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Load fresh contribution snapshot with last-known-good fallback
+        id: snapshot
+        run: |
+          set -euo pipefail
+          COMMITTED="site/data/contributions.json"
+          CANDIDATE="$RUNNER_TEMP/generated-contributions.json"
+          SOURCE="committed-fallback"
+
+          if git ls-remote --exit-code --heads origin generated-assets >/dev/null 2>&1; then
+            git fetch origin generated-assets --depth=1
+            if git show origin/generated-assets:data/contributions.json > "$CANDIDATE" 2>/dev/null; then
+              if node scripts/fetch-contributions.mjs --validate "$CANDIDATE" --expected-login Taha-67; then
+                cp "$CANDIDATE" "$COMMITTED"
+                SOURCE="generated-assets"
+              else
+                echo "::warning::generated-assets snapshot failed validation; keeping committed last-known-good snapshot."
+              fi
+            else
+              echo "::warning::generated-assets branch has no data/contributions.json yet; keeping committed snapshot."
+            fi
+          else
+            echo "generated-assets branch not yet created; using committed snapshot."
+          fi
+
+          node scripts/fetch-contributions.mjs --validate "$COMMITTED" --expected-login Taha-67
+          echo "source=$SOURCE" >> "$GITHUB_OUTPUT"
+
+      - name: Install site dependencies
+        working-directory: site
+        run: npm ci --no-audit --no-fund
+
+      - name: Build Astro static site
+        working-directory: site
+        env:
+          PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}
+        run: npm run build
+
+      - name: Validate built Pages paths (case-sensitive) and assets
+        run: node scripts/validate-assets.mjs --dist site/dist --snapshot site/data/contributions.json
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+      - name: Write build summary
+        run: |
+          {
+            echo "### Portfolio build summary"
+            echo "- Snapshot source: \`${{ steps.snapshot.outputs.source }}\`"
+            echo "- Pages base path: \`/Taha-67/\`"
+            echo "- Deploy gate: \`github.ref == 'refs/heads/main' && vars.ENABLE_PAGES_DEPLOY == 'true'\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    needs: build
+    # Hard safety gate: prevents overwriting the existing CV on main until Phase 10 approval.
+    if: github.ref == 'refs/heads/main' && vars.ENABLE_PAGES_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
