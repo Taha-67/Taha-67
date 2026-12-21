@@ -6,13 +6,13 @@
     .node { stroke:#724743; fill:#1d0e15 }
     .icon { stroke:#f6f1e8; stroke-width:1.5; stroke-linejoin:round; stroke-linecap:round }
     .wire { stroke:#784440; stroke-width:1.6; stroke-linejoin:round }
-    .packet { stroke:#c3a582; stroke-width:3; stroke-dasharray:9 91; stroke-linecap:round }
+    .packet { stroke:#d3bda1; stroke-width:3; stroke-dasharray:13 87; stroke-linecap:round }
     @media (prefers-reduced-motion: no-preference) {
       @keyframes send { from { stroke-dashoffset:10 } to { stroke-dashoffset:-90 } }
-      @keyframes pulse { 0%,100% { fill:#61303a } 45% { fill:#c3a582 } }
-      .packet { animation:send 2.25s linear infinite }
-      .gate { animation:pulse 2.25s ease-in-out infinite }
-      .late { animation-delay:-1.4s }
+      @keyframes pulse { 0%,100% { fill:#61303a } 45% { fill:#d3bda1 } }
+      .packet { animation:send 1.6s linear infinite }
+      .gate { animation:pulse 1.6s ease-in-out infinite }
+      .late { animation-delay:-.95s }
     }
   </style>
   <defs>
@@ -31,14 +31,14 @@
   <path class="icon" d="M48 71H88V97H48ZM48 78H88M60 104H76M68 97V104M55 84H62V91H55ZM68 84H81M68 89H77"/>
   <path class="node" d="M217 48L251 67V104L217 124L183 104V67Z"/>
   <path class="icon" d="M204 81H230V101H204ZM209 81V75A8 8 0 0 1 225 75V81"/>
-  <circle class="gate" cx="217" cy="91" r="4" fill="#c3a582"/>
+  <circle class="gate" cx="217" cy="91" r="4" fill="#d3bda1"/>
   <rect class="node" x="338" y="54" width="68" height="66" rx="6"/>
   <g class="icon">
     <ellipse cx="372" cy="74" rx="17" ry="6"/>
     <path d="M355 74V99a17 6 0 0 0 34 0V74M355 86a17 6 0 0 0 34 0"/>
   </g>
   <path stroke="#f6f1e8" d="M157 83l5 4-5 4m148-8 5 4-5 4"/>
-  <circle cx="329" cy="141" r="3" fill="#c3a582"/>
+  <circle cx="329" cy="141" r="3" fill="#d3bda1"/>
   <text x="339" y="146" class="note">WAL</text>
   <g text-anchor="middle">
     <text x="68" y="168">Desktop UI</text>

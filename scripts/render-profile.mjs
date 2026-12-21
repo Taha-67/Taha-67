@@ -39,16 +39,16 @@ text{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif}
 .italic{font-style:italic}
 .shine,.flow,.scan,.ember,.trace{opacity:0}
 @media (prefers-reduced-motion:no-preference){
-  .shine{animation:sheen 8s ease-in-out infinite}
-  .flow{stroke-dasharray:15 560;opacity:.9;animation:flow 6s linear infinite}
+  .shine{animation:sheen 5.6s ease-in-out infinite}
+  .flow{stroke-dasharray:15 560;opacity:.9;animation:flow 3.4s linear infinite}
   .glint{animation:glint 4s ease-in-out infinite alternate}
-  .trace{opacity:.7;stroke-dasharray:65 3400;animation:trace 19s linear infinite}
+  .trace{opacity:.7;stroke-dasharray:65 3400;animation:trace 9s linear infinite}
   .ember{animation:rise 10s linear infinite}
-  .orbit{animation:turn 36s linear infinite}
-  .orbit.reverse{animation-duration:54s;animation-direction:reverse}
+  .orbit{animation:turn 23s linear infinite}
+  .orbit.reverse{animation-duration:34s;animation-direction:reverse}
   @keyframes turn{to{transform:rotate(360deg)}}
-  .orb{animation:drift 16s ease-in-out infinite alternate}
-  .scan{animation:scan 13s ease-in-out infinite}
+  .orb{animation:drift 10s ease-in-out infinite alternate}
+  .scan{animation:scan 8s ease-in-out infinite}
   .draw{stroke-dasharray:1200;animation:draw 1.6s ease-out}
   .cursor{animation:blink 1.6s steps(2) infinite}
   .pulse{animation:pulse 7s ease-in-out infinite}

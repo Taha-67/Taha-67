@@ -6,13 +6,13 @@
     .node { stroke:#724743; fill:#1d0e15 }
     .icon { stroke:#f6f1e8; stroke-width:1.5; stroke-linejoin:round; stroke-linecap:round }
     .wire { stroke:#784440; stroke-width:1.6; stroke-linejoin:round }
-    .packet { stroke:#c3a582; stroke-width:3; stroke-dasharray:9 91; stroke-linecap:round }
+    .packet { stroke:#d3bda1; stroke-width:3; stroke-dasharray:13 87; stroke-linecap:round }
     @media (prefers-reduced-motion: no-preference) {
       @keyframes send { from { stroke-dashoffset:10 } to { stroke-dashoffset:-90 } }
-      @keyframes pulse { 0%,100% { fill:#61303a } 45% { fill:#c3a582 } }
-      .packet { animation:send 2.25s linear infinite }
-      .gate { animation:pulse 2.25s ease-in-out infinite }
-      .late { animation-delay:-1.4s }
+      @keyframes pulse { 0%,100% { fill:#61303a } 45% { fill:#d3bda1 } }
+      .packet { animation:send 1.6s linear infinite }
+      .gate { animation:pulse 1.6s ease-in-out infinite }
+      .late { animation-delay:-.95s }
     }
   </style>
   <defs>

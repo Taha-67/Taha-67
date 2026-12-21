@@ -3,11 +3,10 @@ import { PROFILE, withBase } from '../data/site';
 const email = PROFILE.publicEmail;
 ---
 <section class="wrap chapter contact" id="contact" data-motion-phase="07a">
-  <h2 class="index"><span>06</span> Contact</h2>
-  <div class="channels channels-three">
+  <p class="index"><span>06</span> Contact</p>
+  <h2>Get in <em>touch.</em></h2>
+  <div class="channels">
     <div class="channel channel-email" data-email-card>
-      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5h20v14H2zM2 5l10 8L22 5" /></svg>
-      <span>Email</span>
       <a class="channel-meta channel-email-link" href={`mailto:${email}`} data-email-value>{email}</a>
       <div class="channel-controls">
         <a class="channel-control gmail" target="_blank" rel="noopener noreferrer" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`}>Open Gmail</a>

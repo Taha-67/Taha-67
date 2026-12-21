@@ -35,10 +35,10 @@ body:has(.mobile-drawer:not([hidden])) { overflow: hidden; }
     from { clip-path: inset(-12% -4% 74%); translate: 0 .36em; }
     to { clip-path: inset(-12% -4% -20%); translate: 0; }
   }
-  @keyframes float-in { from { opacity: .7; translate: 0 10px; } }
+  @keyframes float-in { from { opacity: .35; translate: 0 20px; } }
   @keyframes note-in { from { opacity: .25; translate: 0 -5px; } }
-  .arrive, .identity em { animation: line-in .74s var(--ease-out) var(--delay,0ms) backwards; }
-  .channel.arrive, figure.arrive, .mobile-drawer a { animation: float-in .55s var(--ease-out) var(--delay,0ms) backwards; }
+  .arrive, .identity h1 { animation: line-in .74s var(--ease-out) var(--delay,0ms) backwards; }
+  .timeline li.arrive, .calendar.arrive, .upstream.arrive, .skills details.arrive, .channel.arrive, figure.arrive, .mobile-drawer a { animation: float-in .55s var(--ease-out) var(--delay,0ms) backwards; }
   .arrive:focus-within { animation: none; }
   .mast nav a::after { transition: transform .28s var(--ease-out); }
   .button, .channel, .links a, .signature a {
@@ -51,7 +51,9 @@ body:has(.mobile-drawer:not([hidden])) { overflow: hidden; }
   @media (hover: hover) and (pointer: fine) {
     .actions .button, .channel-control { translate: var(--pull-x,0px) var(--pull-y,0px); }
     .product figure:hover img { transform: scale(1.018); }
-    .channel:hover svg { transform: translateY(-3px); }
+    a.channel:hover { translate:0 -4px; }
+    a.channel::before { transition:translate .25s var(--ease-out); }
+    a.channel:hover::before { translate:5px 0; }
     .signature a:hover { color: var(--focus); }
     :is(.calendar, .channel, .upstream) { position: relative; }
     @supports (mask-composite: exclude) {
@@ -90,7 +92,7 @@ body:has(.mobile-drawer:not([hidden])) { overflow: hidden; }
 }
 .portfolio::after {
   inset: 0;
-  background: radial-gradient(480px circle at var(--light-x,-800px) var(--light-y,-800px),#d1a57612, transparent);
+  background: radial-gradient(480px circle at var(--light-x,-800px) var(--light-y,-800px),#d1a5761a, transparent);
 }
 .orbit {
   position: absolute;
@@ -143,16 +145,44 @@ body:has(.viewer[open]) { overflow: hidden; }
 }
 @property --edge { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 @media (prefers-reduced-motion:no-preference) {
-  .portfolio::before { animation: current 16s ease-in-out infinite alternate; }
-  .orbit { animation: revolve 44s linear infinite; }
-  .orbit.inner { animation: revolve 66s linear infinite reverse; }
-  .ticker { animation: travel 39s linear infinite; }
+  .portfolio::before { animation: current 10s ease-in-out infinite alternate; }
+  .orbit { animation: revolve 23s linear infinite; }
+  .orbit.inner { animation: revolve 34s linear infinite reverse; }
+  .ticker { animation: travel 30s linear infinite; }
   .actions .button, .channel-control { position: relative; }
   .actions .button::before, .channel-control::before {
     content:''; position:absolute; inset:-1px; padding:1px; border-radius:inherit;
     background:conic-gradient(from var(--edge),transparent 68%, #d8c4a9aa,transparent);
     mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-    mask-composite:exclude; pointer-events:none; animation:edge 7s linear infinite;
+    mask-composite:exclude; pointer-events:none; animation:edge 4s linear infinite;
+  }
+  .portrait { animation:portrait-in .8s var(--ease-out) backwards; }
+  .identity p, .actions { animation:float-in .54s .12s var(--ease-out) backwards; }
+  .actions { animation-delay:.21s; }
+  .identity:not(.lit) .orbit, .identity:not(.lit) .button::before,
+  .technologies-strip:not(.lit) .ticker { animation-play-state:paused; }
+  @keyframes portrait-in { from { opacity:.2; scale:.91; } }
+  .timeline::after { transform:scaleY(var(--progress,1)); }
+  .timeline li::before { transition:background .24s, scale .24s; }
+  .timeline li:not(.reached)::before { background:var(--surface-1); scale:.84; }
+  .timeline li.reached::before { scale:1.12; }
+  .skills details { transition:border-color .2s, background-color .2s; }
+  .skills details:is(:hover,[open]) { border-color:var(--crimson-4); }
+  .skills summary::after { transition:rotate .22s; }
+  .skills details[open] summary::after { content:'+'; rotate:45deg; color:var(--crimson); }
+  .skills summary .skill-mark { transition:color .18s, scale .24s; }
+  .technologies > span:hover .skill-mark { scale:1.15; }
+  .channel-control[data-copied] { background:var(--focus); color:var(--ink); }
+  @supports (mask-composite:exclude) {
+    :is(.calendar,.upstream,.product figure,.channel-email).lit::after {
+      content:''; position:absolute; inset:-1px; border-radius:inherit;
+      padding:1.5px; pointer-events:none;
+      background:radial-gradient(180px at var(--mx,-400px) var(--my,-400px),var(--focus),transparent),
+        conic-gradient(from var(--edge),transparent 66%,var(--crimson) 82%,transparent 87%);
+      mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+      mask-composite:exclude; animation:edge 5s linear infinite;
+    }
+    .forum figure.lit::after { animation-direction:reverse; }
   }
   @keyframes current { from { transform: translate(-7%, -6%); } to { transform: translate(8%, 7%); } }
   @keyframes revolve { to { transform: rotate(360deg); } }
@@ -160,12 +190,17 @@ body:has(.viewer[open]) { overflow: hidden; }
   @keyframes edge { to { --edge: 360deg; } }
   @media (hover:hover) and (pointer:fine) {
     .product figure, .portrait { transition: transform .38s ease-out; transform: perspective(1050px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); }
-    .skills details::before, .product figure::after {
-      content:''; position:absolute; inset:0; pointer-events:none;
+    .skills details::before, .product .enlarge::after {
+      content:''; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
       background:radial-gradient(350px circle at var(--mx,-500px) var(--my,-500px),#d0ac8521,transparent);
     }
   }
 }
 @media (prefers-reduced-motion:reduce) {
   .technologies-strip { display: none; }
+}
+.calendar, .upstream { position:relative; }
+.reading-progress { background:linear-gradient(90deg,var(--crimson-4),var(--crimson)); }
+@media (prefers-reduced-motion:reduce) {
+  .portfolio::after { display:none; }
 }

@@ -7,8 +7,8 @@
     @media (prefers-reduced-motion:no-preference) {
       @keyframes transmit { to { stroke-dashoffset:-100 } }
       @keyframes read { 50% { transform: translateY(-6px) } }
-      .trace { animation:transmit 4s linear infinite }
-      .ui { animation:read 5s ease-in-out infinite }
+      .trace { animation:transmit 2.4s linear infinite }
+      .ui { animation:read 3.4s ease-in-out infinite }
     }
   </style>
   <defs>

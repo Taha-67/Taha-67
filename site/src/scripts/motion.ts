@@ -6,6 +6,8 @@ function trackReading(root: HTMLElement) {
   const sections = [...root.querySelectorAll<HTMLElement>('section.chapter[id]')];
   const links = root.querySelectorAll<HTMLElement>('[data-nav-link], [data-drawer-link]');
   const bar = document.querySelector<HTMLElement>('.reading-progress')!;
+  const milestones = [...root.querySelectorAll<HTMLElement>('.timeline li')];
+  const timeline = root.querySelector<HTMLElement>('.timeline')!;
   let current = '';
   let frame = 0;
   function render() {
@@ -14,6 +16,12 @@ function trackReading(root: HTMLElement) {
     const progress = Math.max(0, Math.min(1, scrollY / extent));
     const active = scrollY >= extent - 2 ? 'contact' :
       sections.filter(section => section.getBoundingClientRect().top <= innerHeight * .36).at(-1)?.id ?? '';
+    const rail = timeline.getBoundingClientRect();
+    if (rail.bottom >= 0 && rail.top <= innerHeight && !reduce.matches) {
+      const cursor = innerHeight * .68;
+      timeline.style.setProperty('--progress', String(Math.min(1, Math.max(0, (cursor - rail.top) / rail.height))));
+      milestones.forEach(node => node.classList.toggle('reached', node.getBoundingClientRect().top + 46 <= cursor));
+    }
     bar.style.transform = `scaleX(${progress})`;
     if (active === current) return;
     current = active;
@@ -24,6 +32,7 @@ function trackReading(root: HTMLElement) {
   }
   function schedule() { if (!frame) frame = requestAnimationFrame(render); }
   window.addEventListener('scroll', schedule, { passive: true });
+  reduce.addEventListener('change', schedule);
   window.addEventListener('resize', schedule);
   new ResizeObserver(schedule).observe(root);
   render();
@@ -44,7 +53,7 @@ function reveal(root: HTMLElement) {
       node.classList.add('arrive');
     }
   });
-  root.querySelectorAll('.chapter .index, .chapter h2, .product figure, .product h3, .skills details, .split h3, .channel')
+  root.querySelectorAll('.chapter .index, .chapter h2, .product figure, .product h3, .skills details, .timeline li, .channel, .about p, .calendar, .upstream')
     .forEach(node => observer.observe(node));
 }
 
@@ -65,13 +74,13 @@ function reflect(node: HTMLElement) {
       if (magnetic) {
         // Bound the diagonal displacement as well as each individual axis.
         const dx = x / box.width - .5, dy = y / box.height - .5;
-        const gain = 8 / Math.max(.65, Math.hypot(dx,dy));
+        const gain = 11 / Math.max(.65, Math.hypot(dx,dy));
         node.style.setProperty('--pull-x', dx * gain + 'px');
         node.style.setProperty('--pull-y', dy * gain + 'px');
       } else {
         if (node.matches('figure, .portrait')) {
-          node.style.setProperty('--rx', (0.5 - y / box.height) * 6 + 'deg');
-          node.style.setProperty('--ry', (x / box.width - 0.5) * 7 + 'deg');
+          node.style.setProperty('--rx', (0.5 - y / box.height) * 8 + 'deg');
+          node.style.setProperty('--ry', (x / box.width - 0.5) * 9 + 'deg');
         }
         node.style.setProperty('--mx', x + 'px');
         node.style.setProperty('--my', y + 'px');
@@ -127,6 +136,14 @@ if (root) {
       root.style.setProperty('--light-y', event.clientY + 'px');
     });
   }, { passive: true });
+  // Keep painted edge highlights dormant outside the viewport.
+  if ('IntersectionObserver' in window) {
+    const lights = new IntersectionObserver(entries => {
+      for (const entry of entries) entry.target.classList.toggle('lit', entry.isIntersecting);
+    });
+    root.querySelectorAll('.calendar, .product figure, .upstream, .channel-email, .identity, .technologies-strip')
+      .forEach(node => lights.observe(node));
+  }
   trackReading(root);
   reveal(root);
   root.querySelectorAll<HTMLElement>('.portrait, .actions .button, .channel-control, .skills details, .channel, .product figure, .calendar, .upstream')
