@@ -1,6 +1,6 @@
 import { traversal, stepMs, segments, recoverySteps } from '../data/route.mjs';
 
-type Point = { x: number; y: number; cell: HTMLButtonElement };
+type Point = { x: number; y: number; cell?: HTMLButtonElement };
 
 export function createSnake(grid: HTMLElement, weeks: HTMLElement, toggle: HTMLButtonElement) {
   const canvas = grid.querySelector('canvas')!;
@@ -18,10 +18,40 @@ export function createSnake(grid: HTMLElement, weeks: HTMLElement, toggle: HTMLB
   let viewport = 0;
   let limit = 0;
   let pitch = 0;
-  const cadence = stepMs * 1.18;
+  const colors = ['#F3ECEE','#EF8A9F','#EF8A9F','#D45B72','#D45B72','#B8334E','#B8334E','#8E1F36','#8E1F36'];
+  const marker = grid.querySelector<HTMLElement>('.streak-marker')!;
+  const caption = weeks.closest('.calendar')!.querySelector<HTMLElement>('.streak-caption')!;
   let radius = 0;
   let route: Point[] = [];
   let cells: HTMLButtonElement[] = [];
+  let start = 0;
+  let streak: HTMLButtonElement[] = [];
+
+  function markStreak() {
+    let run = 0, best = 0, end = 0;
+    cells.forEach((cell, index) => {
+      run = Number(cell.dataset.count) ? run + 1 : 0;
+      if (run > best) { best = run; end = index; }
+    });
+    streak = cells.slice(end + 1 - best, end + 1);
+    marker.hidden = caption.hidden = !best;
+    if (!best) return;
+    const dates = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+    const date = (cell: HTMLButtonElement) => new Date(cell.dataset.date! + 'T00:00:00Z');
+    const span = dates.formatRange(date(streak[0]), date(streak.at(-1)!));
+    caption.textContent = 'Longest streak · ' + best + (best === 1 ? ' day · ' : ' days · ') + span;
+  }
+
+  function followHead() {
+    if (!follow || !limit) return;
+    if (reducedMotion && paused && phase === 0) {
+      weeks.scrollLeft = limit;
+      return;
+    }
+    // Pan at one column per seven steps, independent of vertical turns.
+    const x = start + (phase - 1) * pitch / 7;
+    weeks.scrollLeft = Math.min(limit, Math.max(0, start, x - viewport * .48));
+  }
 
   function restore() {
     for (const cell of consumed) cell.removeAttribute('data-eaten');
@@ -36,17 +66,31 @@ export function createSnake(grid: HTMLElement, weeks: HTMLElement, toggle: HTMLB
     canvas.width = Math.round(box.width * scale);
     canvas.height = Math.round(box.height * scale);
     ctx?.setTransform(canvas.width / box.width, 0, 0, canvas.height / box.height, 0, 0);
-    const days = cells.map(cell => ({ weekday: Number(cell.dataset.row) }));
-    route = traversal(days, days[0].weekday).map(({ index }) => {
-      const cell = cells[index];
-      const rect = cell.getBoundingClientRect();
-      return { cell, x: rect.left - box.left + rect.width / 2, y: rect.top - box.top + rect.height / 2 };
-    });
-    const side = cells[0].getBoundingClientRect().width;
-    radius = side * .42;
+    const first = cells[0].getBoundingClientRect();
+    const side = first.width;
+    radius = side * .49;
     pitch = side + parseFloat(getComputedStyle(grid).columnGap);
+    start = first.left - box.left;
     limit = weeks.scrollWidth - weeks.clientWidth;
     viewport = box.width - limit;
+    // Complete the two partial weeks with blank waypoints, never extra dates.
+    const offset = Number(cells[0].dataset.row);
+    const slots = Array.from({ length: Math.ceil((cells.length + offset) / 7) * 7 },
+      (_, i) => ({ weekday: i % 7 }));
+    route = traversal(slots, 0).map(({ index, column, row }) => ({
+      cell: cells[index - offset],
+      x: start + column * pitch + side / 2,
+      y: row * pitch + side / 2,
+    }));
+    const last = route.at(-1)!;
+    route.unshift({ x: route[0].x, y: route[0].y - pitch });
+    route.push({ x: last.x + pitch, y: last.y });
+    if (streak.length) {
+      const left = streak[0].getBoundingClientRect().left;
+      marker.style.left = (left - box.left) + 'px';
+      marker.style.width = (streak.at(-1)!.getBoundingClientRect().right - left) + 'px';
+    }
+    followHead();
     if (phase && !(reducedMotion && paused)) paint();
   }
 
@@ -70,39 +114,42 @@ export function createSnake(grid: HTMLElement, weeks: HTMLElement, toggle: HTMLB
     for (let part = segments - 1; part >= 0; part--) {
       const position = phase - part;
       const index = Math.floor(position);
-      const from = route[index];
-      if (!from) continue;
+      if (index < 0 || index >= route.length - 1) continue;
       const t = position - index;
       const { x, y } = pointAt(index, t);
-      ctx.globalAlpha = (1 - part * .075) * (index === route.length - 1 ? 1 - t : 1);
-      ctx.fillStyle = part ? '#d81929' : '#850a17';
+      ctx.globalAlpha = index === 0 ? t : index === route.length - 2 ? 1 - t : 1;
+      const r = radius * (1 - part * .062);
+      ctx.fillStyle = colors[part];
       ctx.beginPath();
-      ctx.arc(x, y, radius * (1 - part * .075), 0, Math.PI * 2);
+      ctx.roundRect(x - r, y - r, r * 2, r * 2, r * .46);
       ctx.fill();
       if (!part) {
-        ctx.strokeStyle = '#F6F1E8';
-        ctx.lineWidth = Math.min(1.6, radius * .38);
-        ctx.stroke();
+        ctx.fillStyle = '#140A0F';
+        ctx.beginPath();
+        for (const sign of [-1, 1]) {
+          const eyeY = y + sign * r * .4;
+          ctx.moveTo(x + r * .3, eyeY);
+          ctx.arc(x + r * .3, eyeY, Math.max(.85, r * .18), 0, Math.PI * 2);
+        }
+        ctx.fill();
       }
     }
   }
 
   function draw(time: number) {
-    const index = Math.floor(phase);
-    const point = route[index];
-    if (point && Number(point.cell.dataset.count) && !consumed.has(point.cell)) {
-      point.cell.dataset.eaten = 'true';
-      consumed.add(point.cell);
-    }
-    if (index >= route.length + segments && consumed.size) restore();
     const delta = previous ? Math.min(time - previous, stepMs) : 0;
     previous = time;
-    phase = (phase + delta / cadence) % (route.length + recoverySteps);
-    if (follow && limit > 0 && !reducedMotion) {
-      // Pan at a steady week rate instead of jerking sideways at each turn.
-      const x = route[0].x - Math.max(0, phase - Number(route[0].cell.dataset.row)) * pitch / 7;
-      weeks.scrollLeft = Math.max(0, Math.min(limit, x - viewport * .48));
+    phase += delta / stepMs;
+    if (phase >= route.length + recoverySteps) {
+      phase %= route.length + recoverySteps;
+      restore();
     }
+    const cell = route[Math.floor(phase)]?.cell;
+    if (cell && Number(cell.dataset.count) && !consumed.has(cell)) {
+      cell.dataset.eaten = 'true';
+      consumed.add(cell);
+    }
+    followHead();
     paint();
     frame = requestAnimationFrame(draw);
   }
@@ -122,12 +169,8 @@ export function createSnake(grid: HTMLElement, weeks: HTMLElement, toggle: HTMLB
     restore();
     phase = 0;
     follow = true;
-    weeks.scrollLeft = limit;
+    followHead();
     ctx?.clearRect(0, 0, canvas.width, canvas.height);
-    // For stale activity, enter near the latest contribution on first play.
-    // Every subsequent pass starts at the newest date, even in an empty year.
-    const firstActive = route.findIndex(p => Number(p.cell.dataset.count) > 0);
-    if (firstActive > 16) phase = firstActive - segments;
     sync();
   }
 
@@ -148,16 +191,14 @@ export function createSnake(grid: HTMLElement, weeks: HTMLElement, toggle: HTMLB
     visible = entry.isIntersecting;
     sync();
   }).observe(weeks);
-  const resize = new ResizeObserver(() => {
-    measure();
-    if (follow && !phase) weeks.scrollLeft = limit;
-  });
+  const resize = new ResizeObserver(measure);
   resize.observe(weeks);
   resize.observe(grid);
 
   return {
     setRange(next: HTMLButtonElement[]) {
       cells = next;
+      markStreak();
       inspecting = false;
       measure();
       reset();
