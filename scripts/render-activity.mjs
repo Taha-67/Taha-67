@@ -36,8 +36,8 @@ const travel = [...entry, ...route, ...padding, exit];
 const steps = travel.length + recoverySteps;
 const duration = steps * stepMs;
 const pct = n => (100 * n / steps).toFixed(5) + '%';
-const palette = ['#140A0F','#3A0B17','#5E1225','#8E1F36','#D45B72','#EF8A9F'];
-const scales = ['#F3ECEE','#EF8A9F','#EF8A9F','#D45B72','#D45B72','#B8334E','#B8334E','#8E1F36','#8E1F36'];
+const palette = ['#24161a','#35171d','#50232a','#602934','#d3bda1','#ede1cc'];
+const scales = ['#f4efe6','#e6d9c5','#d2bda0','#c5a683','#ad876c','#95644f','#895646','#764039','#693533'];
 const mono = "'JetBrains Mono', ui-monospace, Consolas, monospace";
 const serif = 'Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif';
 const metrics = [['Contributions',year.contributions],['Active days',year.activeDays],
@@ -55,13 +55,13 @@ function render(theme, animated, mobile) {
   const top = mobile ? 508 : 212;
   const x = col => 80 + col * 20;
   const y = row => top + row * 20;
-  const label = (cx,cy,size,s,fill='#B9ADB1',anchor='start',font=mono) =>
+  const label = (cx,cy,size,s,fill='#cabfba',anchor='start',font=mono) =>
     `<text x="${cx}" y="${cy}" fill="${fill}" text-anchor="${anchor}" font-size="${size}" font-family="${font}">${s}</text>`;
   const stats = metrics.map(([name,value],i)=>{
     const left = mobile ? 65+575*(i%2) : 68+i*281;
     const baseline = mobile ? 72+186*Math.floor(i/2) : 55;
-    return label(left,baseline,mobile?37:21,name.toUpperCase(),'#EF8A9F')+
-      label(left,baseline+(mobile?111:70),Math.min(mobile?98:67,Math.floor((mobile?900:460)/String(value).length)),value,'#F3ECEE','start',serif);
+    return label(left,baseline,mobile?37:21,name.toUpperCase(),'#ede1cc')+
+      label(left,baseline+(mobile?111:70),Math.min(mobile?98:67,Math.floor((mobile?900:460)/String(value).length)),value,'#f4efe6','start',serif);
   });
   const months = [];
   let previous = '', lastX = -Infinity;
@@ -108,25 +108,25 @@ ${rules.join('\n')}
 }</style>` : '';
   const a = end-best+1;
   const col = i => Math.floor((i+days[0].weekday)/7);
-  const marker = best ? `<path d="M${x(col(a))-8} ${top+140}v9H${x(col(end))+8}v-9" fill="none" stroke="#EF8A9F" stroke-width="3"/>`+
+  const marker = best ? `<path d="M${x(col(a))-8} ${top+140}v9H${x(col(end))+8}v-9" fill="none" stroke="#ede1cc" stroke-width="3"/>`+
     label(68,top+(mobile?215:193),mobile?36:20,
-      `Longest streak · ${best} ${best===1?'day':'days'} · ${fmt(days[a].date)} – ${fmt(days[end].date)}`,'#EF8A9F') : '';
+      `Longest streak · ${best} ${best===1?'day':'days'} · ${fmt(days[a].date)} – ${fmt(days[end].date)}`,'#ede1cc') : '';
   // Theme-specific outer matte, with the same Obsidian Bordeaux panel on both.
   const matte = theme==='dark'?'#050304':'#FAF7F2';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 ${h}" width="1200" height="${h}" role="img" aria-labelledby="title">
 <title id="title">Public activity · ${year.contributions} contributions from ${year.startDate} to ${year.endDate}</title>
 <desc>${year.activeDays} active days. Longest streak: ${best} days. Busiest day: ${metrics[3][1]} contributions.</desc>
-<defs><radialGradient id="wine" cx=".85" cy="0" r=".76"><stop stop-color="#220811"/><stop offset=".6" stop-color="#0C0407"/><stop offset="1" stop-color="#080305"/></radialGradient></defs>
+<defs><radialGradient id="wine" cx=".85" cy="0" r=".76"><stop stop-color="#30141b"/><stop offset=".6" stop-color="#1c0e12"/><stop offset="1" stop-color="#180c11"/></radialGradient></defs>
 ${motion}
 <rect width="1200" height="${h}" rx="20" fill="${matte}"/>
-<rect x="2" y="2" width="1196" height="${h-4}" rx="18" stroke="#5E1225" stroke-width="2" fill="url(#wine)"/>
+<rect x="2" y="2" width="1196" height="${h-4}" rx="18" stroke="#50232a" stroke-width="2" fill="url(#wine)"/>
 ${stats.join('\n')}
-<path d="M66 ${top-(mobile?98:63)}H1134" stroke="rgba(255,224,232,0.13)" stroke-width="2"/>
+<path d="M66 ${top-(mobile?98:63)}H1134" stroke="rgba(246,236,218,0.13)" stroke-width="2"/>
 ${months.join('\n')}
-<path d="${grid.join('')}" stroke="#140A0F" stroke-width="16"/>
+<path d="${grid.join('')}" stroke="#24161a" stroke-width="16"/>
 ${active.join('\n')}
 ${marker}
-${label(mobile?68:1130,h-(mobile?44:33),mobile?34:19,year.startDate+' – '+year.endDate+' · UTC','#B9ADB1',mobile?'start':'end')}
+${label(mobile?68:1130,h-(mobile?44:33),mobile?34:19,year.startDate+' – '+year.endDate+' · UTC','#cabfba',mobile?'start':'end')}
 ${animated?snake.join('\n'):''}
 </svg>\n`;
 }

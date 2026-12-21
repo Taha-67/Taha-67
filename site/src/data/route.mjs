@@ -10,4 +10,5 @@ export function traversal(days, firstWeekday) {
 
 export const stepMs = 55;
 export const segments = 9;
-export const recoverySteps = 18;
+// The head re-enters as the last segment leaves the final cell.
+export const recoverySteps = segments - 2;
