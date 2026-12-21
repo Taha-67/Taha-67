@@ -33,9 +33,19 @@ Skill & Technology Marks — Licenses
    License: CC0 1.0 Universal (Public Domain Dedication). Trademarks remain the
    property of their respective owners and are used solely to identify technologies.
 
-3. Original Monochrome Vector Marks (this repository)
-   Files: javafx.svg, lightroom.svg, sql.svg, vscode.svg
+3. Additional Simple Icons (CC0, https://github.com/simple-icons/simple-icons)
+   9.21.0: lightroom (adobelightroom), vscode (visualstudiocode)
+   11.15.0: adobeaftereffects, adobephotoshop, adobepremierepro, blender, c, canva,
+   cplusplus, discord, figma, framer, google, googlechrome, notion, powershell, slack
+   15.10.0: claude, elevenlabs, googlegemini, openai
 
-   Simple single-color geometric glyphs authored for this portfolio using
-   currentColor. Trademarks for Adobe Lightroom, JavaFX, and Visual Studio Code
-   remain the property of their respective owners.
+4. LobeHub https://github.com/lobehub/lobe-icons (MIT, see LOBE-LICENSE.txt)
+   antigravity, codex, notebooklm, opencode
+
+5. Product icons used for identification, respective owners retain rights.
+   capcut.png: www.capcut.com (lv_web-2.ico)
+   m365.png: www.microsoft365.com (Microsoft 365 Copilot favicon)
+   aistudio.png: aistudio.google.com (logo_ai_studio_color_1x_web_64dp.png)
+   higgsfield.png: higgsfield.ai/icon.png
+
+6. Original monochrome glyphs for JavaFX and SQL in this repository.

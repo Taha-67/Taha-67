@@ -1,0 +1,18 @@
+[
+  {"title":"Programming Languages","items":["Java","PHP","Dart","TypeScript","Python","C","C++"],"note":"Java powers GymStack, PHP handles ThreadHub requests and Dart supports GymMane. C, C++ and Python are coursework."},
+  {"title":"Video Editing & Color Grading","items":["DaVinci Resolve","Adobe Premiere Pro","CapCut"],"note":"I use DaVinci Resolve to cut video and grade footage."},
+  {"title":"Web Development","items":["HTML","CSS","JavaScript","Astro","Node.js","REST APIs"],"note":"ThreadHub uses JavaScript for nested discussions. Astro builds this site as static pages."},
+  {"title":"Photography & Image Editing","items":["Adobe Lightroom","Adobe Photoshop"],"note":"I edit photographs in Lightroom, working with exposure and colour."},
+  {"title":"Software Development","items":["JavaFX","Flutter","Maven","Offline-first architecture"],"note":"GymStack uses JavaFX and keeps records on the desktop. My GymMane contribution uses Flutter."},
+  {"title":"UI/UX & Visual Design","items":["Figma","Framer","Canva"],"note":"Layouts, interface prototypes and visual assets."},
+  {"title":"Databases","items":["SQLite","MariaDB","SQL","PDO","Relational schemas"],"note":"GymStack stores local data in SQLite. ThreadHub uses PDO to access MariaDB."},
+  {"title":"Motion Graphics & 3D","items":["Adobe After Effects","Blender"],"note":"Compositing, motion graphics and 3D scenes."},
+  {"title":"Development Tools","items":["Git","GitHub","GitHub Actions","VS Code","PowerShell"],"note":"I sign changes with Git and use GitHub Actions for the contribution calendar."},
+  {"title":"Generative AI & Creative Media","items":["Higgsfield","ElevenLabs","Google Veo 3.1"],"note":"Creative interests include generated video, audio and the DaVinci Resolve scripting API."},
+  {"title":"Computer Science","items":["OOP","Data structures","Tree traversal"],"note":"ThreadHub keeps replies connected in a tree even when a comment is removed."},
+  {"title":"Productivity & Collaboration","items":["Notion","Google Workspace","Microsoft 365","Slack","Discord"],"note":"Planning, shared documents and team communication."},
+  {"title":"Browser Automation","items":["Playwright","Playwright MCP","Chrome DevTools"],"note":"I test responsive layouts, keyboard navigation and browser interactions."},
+  {"title":"AI & Automation","items":["ChatGPT","Claude","Gemini","Codex","Antigravity","MCP"],"note":"I use Codex and MCP to inspect code and verify changes in the browser."},
+  {"title":"Open-source Collaboration","items":["Issue discussion","Code review","Regression testing"],"note":"For GymMane, I discussed issue #442 with the maintainer and tested the changes in PR #590."},
+  {"title":"AI Workflows","items":["OpenCode","Google AI Studio","NotebookLM","Multi-model routing"],"note":"Areas of exploration include routing tasks across models and connecting development tools."}
+]

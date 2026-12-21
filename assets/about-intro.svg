@@ -60,7 +60,7 @@ text{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif}
 <text x="24" y="106" font-size="22" fill="#cabfba" class="" text-anchor="start">Desktop, web and mobile</text>
 </g><g transform="translate(744 166) scale(1)"><rect x="0" y="0" width="430" height="128" rx="16" fill="url(#wine)" stroke="rgba(246,236,218,0.13)" /><circle cx="27" cy="27" r="11" fill="url(#spark)" class="glint" style="animation-delay:-1s"/><circle cx="27" cy="27" r="3" fill="#ede1cc" /><text x="48" y="34" font-size="16" fill="#ede1cc" class="mono" text-anchor="start">CREATIVE MEDIA</text>
 <text x="24" y="75" font-size="30" fill="#f4efe6" class="" text-anchor="start">Photography &amp; video</text>
-<text x="24" y="106" font-size="22" fill="#cabfba" class="" text-anchor="start">Lightroom · DaVinci Resolve</text>
+<text x="24" y="106" font-size="22" fill="#cabfba" class="" text-anchor="start">DaVinci Resolve · Lightroom</text>
 </g><g transform="translate(744 308) scale(1)"><rect x="0" y="0" width="430" height="128" rx="16" fill="url(#wine)" stroke="rgba(246,236,218,0.13)" /><circle cx="27" cy="27" r="11" fill="url(#spark)" class="glint" style="animation-delay:-2s"/><circle cx="27" cy="27" r="3" fill="#ede1cc" /><text x="48" y="34" font-size="16" fill="#ede1cc" class="mono" text-anchor="start">ENGINEERING FOCUS</text>
 <text x="24" y="75" font-size="30" fill="#f4efe6" class="" text-anchor="start">Offline data &amp; reply trees</text>
 <text x="24" y="106" font-size="22" fill="#cabfba" class="" text-anchor="start">SQLite · Nested discussions</text>

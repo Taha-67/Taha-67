@@ -141,7 +141,7 @@ function about(){
     }).join('')+rect(26,phone?498:374,13,20,1,brass,'none','class="cursor"');
   const cards=[
     ['Primary Languages','Java · PHP · Dart','Desktop, web and mobile'],
-    ['Creative Media','Photography & video','Lightroom · DaVinci Resolve'],
+    ['Creative Media','Photography & video','DaVinci Resolve · Lightroom'],
     ['Engineering Focus','Offline data & reply trees','SQLite · Nested discussions']
   ].map(([label,name,desc],i)=>{
     const width=phone?560:430,h=phone?152:128;
@@ -187,31 +187,35 @@ function project(name,version,role,description,stack,caption,diagram) {
     group(40,phone?54:58,body)+group(phone?40:638,phone?390:43,d));
 }
 
-const skills=[
-  ['Programming Languages','Java · PHP · Dart','TypeScript · Python','M-11 -10L-21 0L-11 10M11 -10L21 0L11 10M4 -16L-4 16'],
-  ['Web Development','HTML · CSS · JavaScript','Astro · Node.js','M-20 -15H20V15H-20ZM-20 -6H20M-14 -11H-9'],
-  ['Software Development','JavaFX · Flutter','Maven','M0 -20L22 -8L0 4L-22 -8ZM-22 0L0 12L22 0M-22 8L0 20L22 8'],
-  ['Databases','SQLite · MariaDB','SQL','M-18 -12V12C-18 22 18 22 18 12V-12M-18 -12C-18 -22 18 -22 18 -12S-18 -2 -18 -12M-18 0C-18 10 18 10 18 0'],
-  ['Design & Creative Software','Lightroom','DaVinci Resolve','M-18 17L-13 3L8 -18L18 -8L-3 13ZM2 -12L12 -2M-13 3L-3 13'],
-  ['AI & Automation','Codex · Antigravity','MCP','M0 -21Q2 -2 20 0Q2 2 0 21Q-2 2 -20 0Q-2 -2 0 -21Z'],
-  ['Development Tools','Git · GitHub · GitHub Actions','VS Code · Playwright','M-10 -13V14M-10 7C-10 -5 11 6 11 -12M-15 -17H-5V-8H-15ZM6 -17H16V-8H6ZM-15 10H-5V19H-15Z'],
-  ['Computer Science','OOP · Data structures','','M-7 -18H7V-5H-7ZM0 -5V3M-15 9V3H15V9M-21 9H-9V20H-21ZM9 9H21V20H9Z']
-];
+const skills = JSON.parse(readFileSync(new URL('../site/src/data/skills.json',import.meta.url)));
 function toolkit(){
-  const step=phone?162:164;
-  const panels=skills.map(([label,a,b,icon],i)=>{
-    const x=phone?66:(i%2?674:28), y=26+step*(phone?i:Math.floor(i/2));
-    const slug=['java','javascript','flutter','sqlite','lightroom','mcp','git'][i];
-    const glyph=slug ? `<image x="20" y="23" width="44" height="44" style="filter:brightness(0) invert(.88)" xlink:href="data:image/svg+xml;base64,${readFileSync(new URL('../site/public/marks/'+slug+'.svg',import.meta.url)).toString('base64')}"/>` : group(42,45,path(icon,linen,2.3));
-    return group(x,y,rect(0,0,phone?508:498,142,18,'url(#wine)',line)+glyph+
-      text(82,49,phone?29:28,label)+
-      mono(82,b?88:97,phone?23:22,a,soft)+mono(82,119,phone?23:22,b,soft));
-  }).join('');
-  const network=phone?trace('M30 97V1231')+skills.map((_,i)=>path('M30 '+(97+step*i)+'h36',brass)+spark(30,97+step*i,i)).join(''):
-    trace('M600 97V589')+[0,1,2,3].map(i=>group(600,97+step*i,
-      trace('M-74 0H74')+spark(0,0,i)+dot(-74,0,4,brass)+dot(74,0,4,brass))).join('')+
-      group(600,343,rect(-45,-39,90,78,22,'#30141b',brass)+text(0,12,35,'MT',ivory,'italic','middle'));
-  save('tech-constellation','Skills & Technologies',phone?1328:686,network+panels);
+  const marks = ['java','davinci-resolve','javascript','lightroom','flutter','figma','sqlite','blender',
+    'git','elevenlabs','cplusplus','notion','playwright','openai','github','opencode'];
+  const cols = phone ? 1 : 2, width = phone ? 516 : 540;
+  const wrap = items => items.reduce((rows,item)=>{
+    const next = [rows.at(-1),item].filter(Boolean).join(' · ');
+    if(next.length > 35) rows.push(item);
+    else rows[rows.length-1] = next;
+    return rows;
+  },['']);
+  let body='', rail='', y=22;
+  for(let i=0;i<skills.length;i+=cols){
+    const row = skills.slice(i,i+cols);
+    const height = 83 + 31*Math.max(...row.map(g=>wrap(g.items).length));
+    const middle = y+height/2, axis=phone?30:600;
+    rail+=trace('M'+axis+' '+y+'v'+(height+16))+spark(axis,middle,i);
+    row.forEach(({title,items},j)=>{
+      const icon=readFileSync(new URL('../site/public/marks/'+marks[i+j]+'.svg',import.meta.url)).toString('base64');
+      const glyph=`<image x="22" y="17" width="35" height="35" style="filter:brightness(0) invert(.88)" xlink:href="data:image/svg+xml;base64,${icon}"/>`;
+      const x=phone?60:(j?636:24);
+      rail+=path('M'+axis+' '+middle+'H'+(j||phone?x:x+width),brass);
+      body+=group(x,y,rect(0,0,width,height,16,'url(#wine)',line)+glyph+
+        text(72,44,title.length>26?26:29,title)+
+        wrap(items).map((line,k)=>mono(22,83+31*k,21,line)).join(''));
+    });
+    y+=height+16;
+  }
+  save('tech-constellation','Skills & Technologies',y+8,rail+body);
 }
 function education(){
   const rows=[

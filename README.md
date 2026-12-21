@@ -22,7 +22,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/about-intro-mobile.svg">
-    <img src="./assets/about-intro.svg" width="100%" alt="Taha-67 · Java, PHP and Dart. I build offline workspaces and threaded forums, edit photographs in Lightroom and cut video in DaVinci Resolve.">
+    <img src="./assets/about-intro.svg" width="100%" alt="Taha-67 · Java, PHP and Dart. I build offline workspaces and threaded forums, edit video in DaVinci Resolve and photographs in Adobe Lightroom.">
   </picture>
 </p>
 
@@ -107,7 +107,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/tech-constellation-mobile.svg">
-    <img src="./assets/tech-constellation.svg" width="100%" alt="Eight skill groups spanning programming, web and software development, databases, creative media, AI, developer tools and computer science. Full list in the text version below.">
+    <img src="./assets/tech-constellation.svg" width="100%" alt="Sixteen groups covering programming, web and software development, databases, creative media, AI, developer tools and computer science. Full list in the text version below.">
   </picture>
 </p>
 
@@ -152,7 +152,7 @@
 **Mohammed Taha** · Software Developer & Creative Technologist<br>
 BCA · Bhawanipur Global Campus · Third Year
 
-I build desktop and web software independently. I also edit photographs in Lightroom and video in DaVinci Resolve.
+I build desktop and web software independently. I also edit video in DaVinci Resolve and photographs in Adobe Lightroom.
 
 **GymStack v2.0.0** · I built an offline membership and fee manager with JavaFX and SQLite. Only the native app uses the encrypted workspace. The browser demo uses fictional local data. I verified the native app on Windows 11 x64. Signing and notarization were deferred.<br>
 [Repo](https://github.com/Taha-67/GymStack) · [Browser demo](https://taha-67.github.io/GymStack/demo/) · [Product site](https://taha-67.github.io/GymStack/) · [v2.0.0](https://github.com/Taha-67/GymStack/releases/tag/v2.0.0) · [Dashboard screenshot](./site/public/art/gymstack-dashboard.webp)
@@ -167,14 +167,24 @@ I build desktop and web software independently. I also edit photographs in Light
 
 **Skills & Technologies**
 
-- **Programming Languages** · Java, PHP, Dart, TypeScript, Python
-- **Web Development** · HTML, CSS, JavaScript, Astro, Node.js
-- **Software Development** · JavaFX, Flutter, Maven
-- **Databases** · SQLite, MariaDB, SQL
-- **Design & Creative Software** · Lightroom, DaVinci Resolve
-- **AI & Automation** · Codex, Antigravity, MCP
-- **Development Tools** · Git, GitHub, GitHub Actions, VS Code, Playwright
-- **Computer Science** · OOP, data structures
+- **Programming Languages** · Java, PHP, Dart, TypeScript, Python, C, C++
+- **Video Editing & Color Grading** · DaVinci Resolve, Adobe Premiere Pro, CapCut
+- **Web Development** · HTML, CSS, JavaScript, Astro, Node.js, REST APIs
+- **Photography & Image Editing** · Adobe Lightroom, Adobe Photoshop
+- **Software Development** · JavaFX, Flutter, Maven, Offline-first architecture
+- **UI/UX & Visual Design** · Figma, Framer, Canva
+- **Databases** · SQLite, MariaDB, SQL, PDO, Relational schemas
+- **Motion Graphics & 3D** · Adobe After Effects, Blender
+- **Development Tools** · Git, GitHub, GitHub Actions, VS Code, PowerShell
+- **Generative AI & Creative Media** · Higgsfield, ElevenLabs, Google Veo 3.1
+- **Computer Science** · OOP, Data structures, Tree traversal
+- **Productivity & Collaboration** · Notion, Google Workspace, Microsoft 365, Slack, Discord
+- **Browser Automation** · Playwright, Playwright MCP, Chrome DevTools
+- **AI & Automation** · ChatGPT, Claude, Gemini, Codex, Antigravity, MCP
+- **Open-source Collaboration** · Issue discussion, Code review, Regression testing
+- **AI Workflows** · OpenCode, Google AI Studio, NotebookLM, Multi-model routing
+
+C, C++ and Python are coursework. I’m exploring multi-model routing, Google Veo 3.1 and the DaVinci Resolve scripting API.
 
 [Portfolio](https://taha-67.github.io/Taha-67/) · [Résumé](https://taha-67.github.io/Taha-67/resume/) · [GitHub](https://github.com/Taha-67) · [Instagram @&#95;&#95;taha88&#95;&#95;](https://www.instagram.com/__taha88__/) · [07md.taha07@gmail.com](mailto:07md.taha07@gmail.com)
 
