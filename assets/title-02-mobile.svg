@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 124" width="600" height="124" role="img" aria-labelledby="title">
 <title id="title">02 Projects</title>
 <defs>
-  <radialGradient id="wine" cx=".72" cy=".38" r=".74"><stop stop-color="#220811"/><stop offset=".6" stop-color="#0C0407"/><stop offset="1" stop-color="#020102"/></radialGradient>
-  <radialGradient id="spark"><stop stop-color="#EF8A9F"/><stop offset="1" stop-color="#B8334E" stop-opacity="0"/></radialGradient>
-  <linearGradient id="edge" x2="1" y2="1"><stop stop-color="#5E1225"/><stop offset=".48" stop-color="#D45B72"/><stop offset="1" stop-color="#5E1225"/></linearGradient>
-  <linearGradient id="sweep"><stop stop-color="#D45B72"/><stop offset=".52" stop-color="#F3ECEE"/><stop offset="1" stop-color="#D45B72"/></linearGradient>
-  <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="26" x2="574" y1="0" y2="0"><stop stop-color="#D45B72"/><stop offset="1" stop-color="#3A0B17"/></linearGradient>
+  <radialGradient id="wine" cx=".75" cy=".22" r=".97"><stop stop-color="#35181f"/><stop offset=".6" stop-color="#241015"/><stop offset="1" stop-color="#13090c"/></radialGradient>
+  <radialGradient id="spark"><stop stop-color="#ede1cc"/><stop offset="1" stop-color="#764039" stop-opacity="0"/></radialGradient>
+  <linearGradient id="edge" x2="1" y2="1"><stop stop-color="#50232a"/><stop offset=".48" stop-color="#d3bda1"/><stop offset="1" stop-color="#50232a"/></linearGradient>
+  <linearGradient id="sweep"><stop stop-color="#d3bda1"/><stop offset=".52" stop-color="#f4efe6"/><stop offset="1" stop-color="#d3bda1"/></linearGradient>
+  <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="26" x2="574" y1="0" y2="0"><stop stop-color="#d3bda1"/><stop offset="1" stop-color="#35171d"/></linearGradient>
 </defs>
 <style>
 text{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif}
@@ -18,6 +18,9 @@ text{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif}
   .glint{animation:glint 4s ease-in-out infinite alternate}
   .trace{opacity:.7;stroke-dasharray:65 3400;animation:trace 19s linear infinite}
   .ember{animation:rise 10s linear infinite}
+  .orbit{animation:turn 36s linear infinite}
+  .orbit.reverse{animation-duration:54s;animation-direction:reverse}
+  @keyframes turn{to{transform:rotate(360deg)}}
   .orb{animation:drift 16s ease-in-out infinite alternate}
   .scan{animation:scan 13s ease-in-out infinite}
   .draw{stroke-dasharray:1200;animation:draw 1.6s ease-out}
@@ -36,11 +39,11 @@ text{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif}
 @keyframes drift{to{transform:translate(-68px,30px)}}
 @keyframes scan{0%,100%{opacity:0}50%{opacity:.16}to{transform:translateY(100px)}}
 </style>
-<rect x="0" y="0" width="600" height="124" rx="0" fill="#000000" stroke="none" />
-<rect x="1" y="1" width="598" height="122" rx="18" fill="#080305" stroke="#5E1225" />
+<rect x="0" y="0" width="600" height="124" rx="0" fill="#10090b" stroke="none" />
+<rect x="1" y="1" width="598" height="122" rx="18" fill="url(#wine)" stroke="#50232a" />
 
-<text x="28" y="36" font-size="20" fill="#D45B72" class="mono" text-anchor="start">02  /  SOFTWARE</text>
-<text x="26" y="92" font-size="45" fill="#D45B72" class="italic" text-anchor="start">Projects</text>
+<text x="28" y="36" font-size="20" fill="#d3bda1" class="mono" text-anchor="start">02</text>
+<text x="26" y="92" font-size="45" fill="#d3bda1" class="italic" text-anchor="start">Projects</text>
 <text x="26" y="92" font-size="45" fill="url(#sweep)" class="italic shine" text-anchor="start">Projects</text>
 <path d="M26 108H574" fill="none" stroke="url(#rule)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="draw"/><circle cx="28" cy="108" r="9" fill="url(#spark)" class="pulse"/>
 </svg>
