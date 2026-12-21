@@ -29,20 +29,20 @@
   color-scheme: dark;
 
   /* Obsidian Bordeaux */
-  --bg-canvas: #000000;
-  --surface-1: #080607;
-  --surface-2: #0e0a0c;
-  --surface-3: #150f12;
-  --border-subtle: rgba(255,224,232,0.08);
-  --border-strong: rgba(255,224,232,0.13);
-  --crimson-1: #3a0b17;
-  --crimson-2: #5e1225;
-  --crimson-3: #8e1f36;
-  --crimson-4: #b8334e;
-  --ink-primary: #f3ecee;
-  --ink-secondary: #b9adb1;
-  --ink-muted: #8c7e83;
-  --ink-mono: #f3ecee;
+  --bg-canvas: #10090b;
+  --surface-1: #190d10;
+  --surface-2: #201015;
+  --surface-3: #28151a;
+  --border-subtle: rgba(246,236,218,0.08);
+  --border-strong: rgba(246,236,218,0.13);
+  --crimson-1: #35171d;
+  --crimson-2: #50232a;
+  --crimson-3: #602934;
+  --crimson-4: #764039;
+  --ink-primary: #f4efe6;
+  --ink-secondary: #cabfba;
+  --ink-muted: #aa9c95;
+  --ink-mono: #f4efe6;
 
   /* Semantic colors */
   --paper: var(--ink-primary);
@@ -52,8 +52,8 @@
   --rule: var(--border-subtle);
   --wine: var(--crimson-1);
   --action: var(--crimson-3);
-  --crimson: #d45b72;
-  --focus: #ef8a9f;
+  --crimson: #d3bda1;
+  --focus: #ede1cc;
 
   --gutter: clamp(20px, 6vw, 100px);
   --section: clamp(54px, 6.6vw, 104px);
@@ -82,8 +82,11 @@ h2 { font-size: clamp(2rem, 5.5vw, 5rem); text-wrap: balance; }
   letter-spacing: -.045em;
 }
 .portfolio {
+  isolation: isolate;
   overflow-x: clip;
-  background: radial-gradient(ellipse 65% 780px at 78% 0, #220811 0%, #0c0407 42%, transparent 96%);
+  background:
+    radial-gradient(ellipse 70% 680px at 80% 300px,#33161f,transparent),
+    linear-gradient(163deg,#170d10,#281219 21%,#140b0e 39%,#271219 60%,#150b0f 80%,#281318);
 }
 .portfolio .index {
   gap: 16px;
@@ -139,7 +142,7 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
   border-bottom: 1px solid var(--rule);
   width: 100%;
   padding-inline: max(var(--gutter), (100% - 1220px) / 2);
-  background: rgba(0,0,0,.78);
+  background: rgba(19,9,12,.84);
   backdrop-filter: blur(22px);
 }
 .mast a, .button { text-decoration: none; }
@@ -147,7 +150,7 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
 .mast nav a { padding-block: 12px; color: var(--quiet); }
 .mast nav a:is(:hover, [aria-current]) { color: var(--paper); text-decoration: underline var(--crimson) 2px; }
 .brand { font-size: 1.5rem; font-weight: 650; letter-spacing: -.07em; }
-.brand b { color: var(--crimson); font-family: var(--mono); }
+.brand b { color: var(--focus); font-family: var(--mono); }
 
 .menu-toggle {
   display: none;
@@ -184,7 +187,7 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
   display: grid;
   grid-template-columns: 55% 45%;
   align-items: center;
-  padding-block: clamp(56px, 6.7vw, 102px);
+  padding-block: clamp(65px, 7.6vw, 116px);
 }
 .identity h1 {
   font-size: min(8.2vw, 116px);
@@ -201,16 +204,16 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
   box-shadow: inset 0 1px #fff1, 0 8px 28px #0004;
 }
 .actions .primary {
-  background: linear-gradient(150deg, #a62641, #8e1f36);
-  box-shadow: inset 0 1px #fff2, 0 8px 32px #8e1f3633;
+  background: linear-gradient(150deg, #652d37, #602934);
+  box-shadow: inset 0 1px #fff2, 0 8px 32px #60293433;
 }
-.actions .button:hover { border-color: #ef8a9f; }
+.actions .button:hover { border-color: #ede1cc; }
 .portrait {
   position: relative;
   isolation: isolate;
   display: grid;
   place-items: center;
-  width: min(90%, 462px);
+  width: min(92%, 484px);
   justify-self: center;
   aspect-ratio: 1;
 }
@@ -223,9 +226,9 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
   inset: -38%;
   z-index: -2;
   background:
-    linear-gradient(#ffe0e809 1px, transparent 1px) center / 40px 40px,
-    linear-gradient(90deg,#ffe0e809 1px, transparent 1px) center / 40px 40px,
-    radial-gradient(closest-side, #8e1f3666, #3a0b17aa 54%, transparent);
+    linear-gradient(#f6ecda09 1px, transparent 1px) center / 40px 40px,
+    linear-gradient(90deg,#f6ecda09 1px, transparent 1px) center / 40px 40px,
+    radial-gradient(closest-side, #60293466, #35171daa 54%, transparent);
   mask-image: radial-gradient(closest-side, #000 44%, transparent);
 }
 .portrait::after {
@@ -233,7 +236,7 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
   z-index: -1;
   background: url('../art/orbit.svg') center / contain no-repeat;
 }
-.portrait img { display: block; width: 82%; height: auto; border-radius: 50%; }
+.portrait img { display: block; width: 80%; height: auto; border-radius: 50%; }
 
 /* Printable Résumé page */
 .resume-page {
@@ -316,10 +319,9 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
     background: var(--panel);
     color: var(--paper);
   }
-  .portfolio { background: radial-gradient(ellipse 95% 480px at 60% 110px, #220811, transparent); }
-  .identity { grid-template-columns: 1fr; text-align: center; padding-block: 18px 56px; }
+  .identity { grid-template-columns: 1fr; text-align: center; padding-block: 39px 48px; }
   .identity h1 { font-size: min(14.8vw, 92px); }
-  .identity .portrait { grid-row: 1; width: min(72vw, 300px); margin: 0 auto 22px; }
+  .identity .portrait { grid-row: 1; width: min(72vw, 300px); margin: 0 auto 38px; }
   .identity p { max-width: 22ch; margin: 20px auto 26px; text-wrap: balance; }
   .actions .button { min-height: 49px; padding-inline: clamp(15px, 5vw, 24px); gap: 10px; }
   .actions { justify-content: center; gap: 10px; flex-wrap: wrap; }
@@ -352,7 +354,7 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
   .resume-skills { gap: 6px 20px; }
   .resume-head img { border-color: #ccc; width: 56px; height: 56px; }
   .resume-section { padding-top: 12px; border-top-color: #ccc; break-inside: avoid; }
-  .resume-section h2 { margin-bottom: 9px; color: #8e1f36 !important; }
+  .resume-section h2 { margin-bottom: 9px; color: #602934 !important; }
   .resume-head p, .resume-item .meta, .resume-item p, .resume-section li { color: #333 !important; }
   .resume-skills strong { color: #111 !important; }
   a { color: #111 !important; text-decoration: underline; }

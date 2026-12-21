@@ -1,12 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
   <defs>
-    <linearGradient id="edge" x2="1" y2="1">
-      <stop stop-color="#5E1225"/>
-      <stop offset=".48" stop-color="#D45B72"/>
-      <stop offset="1" stop-color="#5E1225"/>
+    <linearGradient id="rim" x2=".75" y2="1">
+      <stop stop-color="#653238"/><stop offset=".45" stop-color="#cab394"/><stop offset="1" stop-color="#60313b"/>
     </linearGradient>
   </defs>
-  <rect x="22" y="22" width="356" height="356" rx="42" fill="#080607" stroke="url(#edge)" stroke-width="1.5"/>
-  <rect x="30" y="30" width="340" height="340" rx="35" fill="#020102" stroke="#ffe0e8" stroke-opacity=".13"/>
-  <path d="M32 10H10V32M368 10H390V32M10 368V390H32M390 368V390H368" stroke="#D45B72" stroke-width="1.5"/>
+  <circle cx="200" cy="200" r="171" stroke="url(#rim)" fill="#160b0f"/>
+  <circle cx="200" cy="200" r="177" stroke="#cfb799" stroke-opacity=".38" stroke-dasharray="1 7"/>
+  <path d="M200 13v18m0 338v18M13 200h18m338 0h18" stroke="#b19a81"/>
 </svg>

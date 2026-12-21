@@ -1,5 +1,5 @@
 ---
-import { PROFILE, withBase } from '../data/site';
+import { PROFILE, SKILL_MARKS, withBase } from '../data/site';
 const navItems = [
   { href: '#about', label: 'About' },
   { href: '#activity', label: 'Activity' },
@@ -48,6 +48,15 @@ const navItems = [
     </div>
   </div>
   <div class="portrait" aria-hidden="true">
+    <span class="orbit outer"></span><span class="orbit inner"></span>
     <img src={withBase('art/mt.webp')} alt="" width="768" height="768" fetchpriority="high" />
   </div>
 </section>
+<div class="technologies-strip" aria-hidden="true">
+  <div class="ticker">
+    {[0,1].map(() => <div>
+      {['Java','PHP','Dart','TypeScript','Python','JavaFX','SQLite','MariaDB','Flutter','Astro','Git','Playwright'].map(name =>
+        <span><i style={`--logo:url('${withBase('marks/'+SKILL_MARKS[name]+'.svg')}')`}></i>{name}</span>)}
+    </div>)}
+  </div>
+</div>

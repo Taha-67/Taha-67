@@ -90,7 +90,7 @@
   align-items: flex-start;
   gap: 12px;
   padding: clamp(20px,2.2vw,34px);
-  background: radial-gradient(ellipse at left top, #3a0b1780, transparent 80%), var(--surface-1);
+  background: radial-gradient(ellipse at left top, #35171d80, transparent 80%), var(--surface-1);
   border: 1px solid var(--rule);
   border-radius: 18px;
   box-shadow: inset 0 1px #ffffff12;

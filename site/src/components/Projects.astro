@@ -2,16 +2,18 @@
 import { PROJECTS, withBase } from '../data/site';
 ---
 <section class="wrap chapter projects" id="projects" data-motion-phase="07a">
-  <p class="index"><span>03</span> Projects</p>
+  <p class="index"><span>03</span></p>
   <h2>Projects<em>.</em></h2>
   <article class="product gym">
     <figure>
+      <button class="enlarge" type="button" aria-haspopup="dialog">
       <img src={withBase('art/gymstack-dashboard.webp')} width="1280" height="701" alt="GymStack desktop dashboard with membership and revenue summaries" loading="lazy" />
+      </button>
     </figure>
     <div>
       <h3><img src={withBase('art/gymstack-mark.svg')} alt="" width="44" height="44" />GymStack</h3>
       <p class="tools">Java · JavaFX · SQLite · v2.0.0</p>
-      <p>I built GymStack so a gym can record fees and renew memberships even when its internet connection drops.</p>
+      <p>Gym staff can look up members, record fees and renew memberships during an internet outage. I built GymStack to keep those records on the gym’s computer.</p>
       <details>
         <summary>How the offline workspace works</summary>
         <dl class="case-grid">
@@ -40,18 +42,20 @@ import { PROJECTS, withBase } from '../data/site';
   </article>
   <article class="product forum">
     <figure>
+      <button class="enlarge" type="button" aria-haspopup="dialog">
       <img src={withBase('art/threadhub.webp')} width="1280" height="800" alt="ThreadHub community feed with discussions grouped by category" loading="lazy" />
+      </button>
     </figure>
     <div>
       <h3><img src={withBase('art/threadhub-mark.svg')} alt="" width="44" height="44" />ThreadHub</h3>
       <p class="tools">PHP 8.3 · PDO · MariaDB · JavaScript · v2.0.0</p>
-      <p>I built ThreadHub around a small but important detail. Even when a moderator removes a post, readers can still follow the replies.</p>
+      <p>ThreadHub is a community forum with nested discussions. I designed the reply tree so that removing a comment keeps the conversation beneath it readable.</p>
       <details>
         <summary>How a reply keeps its place</summary>
         <dl class="case-grid">
           <div>
             <dt>Thread structure</dt>
-            <dd>Each nested reply (Chikari thread) references its parent. A removed post keeps its place in the tree, so the next reader can tell which branch a reply belongs to.</dd>
+            <dd>Each nested reply references its parent. A removed post keeps its place in the tree, so the next reader can tell which branch a reply belongs to.</dd>
           </div>
           <div>
             <dt>Access and storage</dt>
@@ -89,7 +93,7 @@ import { PROJECTS, withBase } from '../data/site';
         <dl class="case-grid">
           <div>
             <dt>Review</dt>
-            <dd>PR #590 merged on 14 December 2026. The separate proposal for <a href="https://github.com/InlitX/GymMane/issues/551">issue #551</a> has only been acknowledged.</dd>
+            <dd>PR #590 merged on 14 December 2026.</dd>
           </div>
           <div>
             <dt>Checks for this change</dt>
@@ -110,3 +114,20 @@ import { PROJECTS, withBase } from '../data/site';
     </div>
   </article>
 </section>
+<dialog class="viewer" aria-label="Project screenshot">
+  <form method="dialog"><button class="button" autofocus>Close</button></form>
+  <img src={withBase('art/gymstack-dashboard.webp')} alt="" />
+</dialog>
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('.viewer')!;
+  document.querySelectorAll('.enlarge').forEach(button => {
+    button.addEventListener('click', () => {
+      const source = button.querySelector('img')!;
+      const image = viewer.querySelector('img')!;
+      image.alt = source.alt;
+      image.src = source.src;
+      viewer.showModal();
+    });
+  });
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+</script>

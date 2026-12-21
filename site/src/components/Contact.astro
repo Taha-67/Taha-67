@@ -8,27 +8,11 @@ const email = PROFILE.publicEmail;
     <div class="channel channel-email" data-email-card>
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5h20v14H2zM2 5l10 8L22 5" /></svg>
       <span>Email</span>
-      <div class="channel-controls" hidden>
-        <button
-          type="button"
-          class="channel-control"
-          aria-expanded="false"
-          aria-controls="revealed-email"
-          data-reveal-email
-        >
-          Reveal email
-        </button>
-        <button
-          type="button"
-          class="channel-control"
-          data-copy-email={email}
-          aria-label="Copy email address"
-        >
-          Copy
-        </button>
+      <a class="channel-meta channel-email-link" href={`mailto:${email}`} data-email-value>{email}</a>
+      <div class="channel-controls">
+        <a class="channel-control gmail" target="_blank" rel="noopener noreferrer" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`}>Open Gmail</a>
+        <button hidden type="button" class="channel-control" data-copy-email={email} aria-label="Copy email address">Copy</button>
       </div>
-      <a class="channel-meta channel-email-link" id="revealed-email" href={`mailto:${email}`} hidden data-email-value>{email}</a>
-      <noscript><a class="channel-meta" href={`mailto:${email}`}>{email}</a></noscript>
     </div>
 
     <a class="channel" href={PROFILE.githubUrl}>
@@ -59,17 +43,10 @@ const email = PROFILE.publicEmail;
 
 <script>
   const card = document.querySelector<HTMLElement>('[data-email-card]')!;
-  const reveal = card.querySelector<HTMLButtonElement>('[data-reveal-email]')!;
   const address = card.querySelector<HTMLAnchorElement>('[data-email-value]')!;
   const copy = card.querySelector<HTMLButtonElement>('[data-copy-email]')!;
   const status = document.querySelector<HTMLElement>('[data-copy-feedback]')!;
   let timer = 0;
-
-  function setVisible(show: boolean) {
-    address.hidden = !show;
-    reveal.setAttribute('aria-expanded', String(show));
-    reveal.textContent = show ? 'Hide email' : 'Reveal email';
-  }
 
   function clearFeedback() {
     clearTimeout(timer);
@@ -78,10 +55,6 @@ const email = PROFILE.publicEmail;
     status.textContent = '';
   }
 
-  reveal.addEventListener('click', () => {
-    clearFeedback();
-    setVisible(address.hidden);
-  });
   copy.addEventListener('click', async () => {
     clearFeedback();
     try {
@@ -91,11 +64,10 @@ const email = PROFILE.publicEmail;
       status.textContent = 'Email address copied.';
       timer = window.setTimeout(clearFeedback, 2400);
     } catch {
-      setVisible(true);
       const selection = window.getSelection();
       selection?.selectAllChildren(address);
       status.textContent = 'Clipboard unavailable. Copy the address manually or open it in your email app.';
     }
   });
-  card.querySelector<HTMLElement>('.channel-controls')!.hidden = false;
+  copy.hidden = false;
 </script>

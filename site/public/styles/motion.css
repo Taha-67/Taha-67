@@ -49,13 +49,13 @@ body:has(.mobile-drawer:not([hidden])) { overflow: hidden; }
   details[data-transition="in"] > :not(summary) { animation: note-in .38s var(--ease-out); }
   details[data-transition="out"] > :not(summary) { opacity: .2; transition: opacity .2s; }
   @media (hover: hover) and (pointer: fine) {
-    .button.primary { translate: var(--pull-x,0px) var(--pull-y,0px); }
+    .actions .button, .channel-control { translate: var(--pull-x,0px) var(--pull-y,0px); }
     .product figure:hover img { transform: scale(1.018); }
     .channel:hover svg { transform: translateY(-3px); }
     .signature a:hover { color: var(--focus); }
-    :is(.calendar, .product figure, .channel, .upstream) { position: relative; }
+    :is(.calendar, .channel, .upstream) { position: relative; }
     @supports (mask-composite: exclude) {
-      :is(.calendar, .product figure, .channel, .upstream)::after {
+      :is(.calendar, .channel, .upstream)::after {
         content: '';
         position: absolute;
         inset: -1px;
@@ -75,4 +75,97 @@ body:has(.mobile-drawer:not([hidden])) { overflow: hidden; }
 @media (forced-colors: active) {
   .mast nav a[aria-current] { text-decoration: underline; }
   .channel, .button, .ranges button[aria-pressed="true"] { border: 2px solid ButtonText; }
+}
+/* Two independent light fields keep the wine visible between sections. */
+.portfolio::before, .portfolio::after {
+  content: '';
+  position: fixed;
+  inset: -13%;
+  z-index: -1;
+  pointer-events: none;
+}
+.portfolio::before {
+  background: radial-gradient(ellipse 54% 70% at 12% 65%, #43202973, transparent),
+              radial-gradient(ellipse 51% 76% at 89% 28%, #48232c75, transparent);
+}
+.portfolio::after {
+  inset: 0;
+  background: radial-gradient(480px circle at var(--light-x,-800px) var(--light-y,-800px),#d1a57612, transparent);
+}
+.orbit {
+  position: absolute;
+  inset: -4%;
+  border: 1px solid #ccb19155;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.orbit.inner { inset: -14%; border-color: #ccb19126; rotate: 145deg; }
+.orbit::before, .orbit::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #c6b092;
+}
+.orbit::after { left: 100%; width: 4px; height: 4px; }
+.technologies-strip {
+  overflow: hidden;
+  border-top: 1px solid var(--border-strong);
+  background: #13090d66;
+  mask-image: linear-gradient(90deg,transparent,#000 9% 91%,transparent);
+}
+.ticker, .ticker > div, .ticker span { display: flex; align-items: center; width: max-content; }
+.ticker > div { min-width: 100vw; justify-content: space-around; }
+.ticker span { gap: 12px; padding: 25px clamp(22px,2.6vw,52px); color: var(--quiet); font: 1.26rem var(--editorial); }
+.ticker i { width: 23px; height: 23px; background: currentColor; mask: var(--logo) center / contain no-repeat; }
+.technologies-strip:hover .ticker { animation-play-state: paused; }
+.enlarge { background: none; padding: 0; border: none; cursor: zoom-in; width: 100%; }
+.enlarge img { display: block; }
+.viewer { max-width: 94vw; max-height: 95dvh; background: var(--surface-1); color: var(--paper); border: 1px solid var(--border-strong); border-radius: 14px; }
+.viewer::backdrop { background: #0c0609e6; }
+.viewer form { text-align: right; margin-bottom: 10px; }
+.viewer button { background: var(--panel); }
+.viewer img { display: block; max-height: 76dvh; max-width: 100%; }
+body:has(.viewer[open]) { overflow: hidden; }
+.gmail { display: inline-flex; align-items: center; text-decoration: none; letter-spacing: 0; }
+.channel-email-link { margin-top: auto; }
+.channel-email .channel-controls { margin-top: 0; }
+.skills details { position: relative; }
+@media (max-width: 760px) {
+  .ticker span { padding: 17px 20px; font-size: 1rem; }
+  .ticker i { width: 18px; height: 18px; }
+  .orbit.inner { inset: -10%; }
+  .portfolio::after { display: none; }
+}
+@property --edge { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@media (prefers-reduced-motion:no-preference) {
+  .portfolio::before { animation: current 16s ease-in-out infinite alternate; }
+  .orbit { animation: revolve 44s linear infinite; }
+  .orbit.inner { animation: revolve 66s linear infinite reverse; }
+  .ticker { animation: travel 39s linear infinite; }
+  .actions .button, .channel-control { position: relative; }
+  .actions .button::before, .channel-control::before {
+    content:''; position:absolute; inset:-1px; padding:1px; border-radius:inherit;
+    background:conic-gradient(from var(--edge),transparent 68%, #d8c4a9aa,transparent);
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask-composite:exclude; pointer-events:none; animation:edge 7s linear infinite;
+  }
+  @keyframes current { from { transform: translate(-7%, -6%); } to { transform: translate(8%, 7%); } }
+  @keyframes revolve { to { transform: rotate(360deg); } }
+  @keyframes travel { to { transform: translateX(-50%); } }
+  @keyframes edge { to { --edge: 360deg; } }
+  @media (hover:hover) and (pointer:fine) {
+    .product figure, .portrait { transition: transform .38s ease-out; transform: perspective(1050px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); }
+    .skills details::before, .product figure::after {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background:radial-gradient(350px circle at var(--mx,-500px) var(--my,-500px),#d0ac8521,transparent);
+    }
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .technologies-strip { display: none; }
 }

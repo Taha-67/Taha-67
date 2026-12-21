@@ -44,17 +44,17 @@ function reveal(root: HTMLElement) {
       node.classList.add('arrive');
     }
   });
-  root.querySelectorAll('.chapter .index, .chapter h2, .product figure, .product h3, .split h3, .channel')
+  root.querySelectorAll('.chapter .index, .chapter h2, .product figure, .product h3, .skills details, .split h3, .channel')
     .forEach(node => observer.observe(node));
 }
 
 function reflect(node: HTMLElement) {
-  const magnetic = node.classList.contains('primary');
+  const magnetic = node.matches('.button, .channel-control');
   let frame = 0;
   function clear() {
     cancelAnimationFrame(frame);
     frame = 0;
-    for (const key of ['--mx','--my','--pull-x','--pull-y']) node.style.removeProperty(key);
+    for (const key of ['--mx','--my','--pull-x','--pull-y','--rx','--ry']) node.style.removeProperty(key);
   }
   node.addEventListener('pointermove', e => {
     if (frame || !fine.matches || e.pointerType === 'touch') return;
@@ -65,10 +65,14 @@ function reflect(node: HTMLElement) {
       if (magnetic) {
         // Bound the diagonal displacement as well as each individual axis.
         const dx = x / box.width - .5, dy = y / box.height - .5;
-        const gain = 3.5 / Math.max(.65, Math.hypot(dx,dy));
+        const gain = 8 / Math.max(.65, Math.hypot(dx,dy));
         node.style.setProperty('--pull-x', dx * gain + 'px');
         node.style.setProperty('--pull-y', dy * gain + 'px');
       } else {
+        if (node.matches('figure, .portrait')) {
+          node.style.setProperty('--rx', (0.5 - y / box.height) * 6 + 'deg');
+          node.style.setProperty('--ry', (x / box.width - 0.5) * 7 + 'deg');
+        }
         node.style.setProperty('--mx', x + 'px');
         node.style.setProperty('--my', y + 'px');
       }
@@ -114,9 +118,18 @@ function disclosure(panel: HTMLDetailsElement) {
 
 const root = document.querySelector<HTMLElement>('.portfolio');
 if (root) {
+  let lightFrame = 0;
+  window.addEventListener('pointermove', event => {
+    if (!fine.matches || lightFrame || event.pointerType === 'touch') return;
+    lightFrame = requestAnimationFrame(() => {
+      lightFrame = 0;
+      root.style.setProperty('--light-x', event.clientX + 'px');
+      root.style.setProperty('--light-y', event.clientY + 'px');
+    });
+  }, { passive: true });
   trackReading(root);
   reveal(root);
-  root.querySelectorAll<HTMLElement>('.button.primary, .channel, .product figure, .calendar, .upstream')
+  root.querySelectorAll<HTMLElement>('.portrait, .actions .button, .channel-control, .skills details, .channel, .product figure, .calendar, .upstream')
     .forEach(reflect);
   root.querySelectorAll<HTMLDetailsElement>('.projects details, .skills details').forEach(disclosure);
 }
