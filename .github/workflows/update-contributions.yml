@@ -103,6 +103,7 @@ jobs:
           cp "$OUT_DIR/assets/activity-dark-static.svg" "$WORK/assets/activity-dark-static.svg"
           cp "$OUT_DIR/assets/activity-light.svg" "$WORK/assets/activity-light.svg"
           cp "$OUT_DIR/assets/activity-light-static.svg" "$WORK/assets/activity-light-static.svg"
+          cp "$OUT_DIR"/assets/activity-*-mobile.svg "$WORK/assets/"
 
           if [ ! -f "$WORK/README.md" ]; then
             printf '# Generated Assets\n\nAutomated public contribution snapshot and theme-aware activity SVGs for Taha-67.\nIsolated from main and dev.\n' > "$WORK/README.md"

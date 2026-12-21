@@ -24,88 +24,119 @@ if (!days.length || days.length !== year.daysCount ||
   throw Error('Calendar and annual metrics disagree');
 }
 const route = traversal(days, days[0].weekday);
-const duration = route.length + recoverySteps;
-const percent = step => (100 * step / duration).toFixed(4) + '%';
-const coordinate = point => [54 + point.column * 18, 191 + point.row * 18];
-const levels = ['#540812', '#790B16', '#A4101C', '#C81423'];
-const colors = {
-  dark: ['#050304', '#140A0F', '#F6F1E8', '#D1C4BA', '#281F21', '#D81929', '#392A2B', '#520810'],
-  light: ['#FAF7F2', '#FFFDF9', '#201417', '#594844', '#E4DDD6', '#A4101C', '#DFD5CB', '#EBD4C3'],
-};
-const labels = ['Contributions', 'Active days', 'Longest streak', 'Busiest day'];
-const values = [year.contributions, year.activeDays, year.longestStreak, year.busiestDay?.count ?? 0];
 
-function render(theme, animated) {
-  const [paper, panel, ink, muted, empty, body, border, glow] = colors[theme];
-  const stats = labels.map((label, i) => {
-    const x = 47 + i * 245;
-    const size = Math.min(68, Math.floor(320 / String(values[i]).length));
-    return `<text x="${x}" y="61" fill="${muted}" font-size="27" letter-spacing="0">${label.toUpperCase()}</text>
-<text x="${x}" y="135" font-family="system-ui,sans-serif" font-weight="500" font-size="${size}" letter-spacing="-2">${values[i]}</text>`;
+// Include blank rows before the first date in the entrance, not in the data.
+const entry = Array.from({ length: route[0].row + 1 }, (_, i) => ({ column: 0, row: i - 1 }));
+const exit = { column: route.at(-1).column + 1, row: route.at(-1).row };
+const tail = route.at(-1);
+const padding = Array.from({length:tail.column%2 ? tail.row : 6-tail.row}, (_,i) =>
+  ({column:tail.column, row:tail.row+(i+1)*(tail.column%2?-1:1)}));
+exit.row = tail.column%2 ? 0 : 6;
+const travel = [...entry, ...route, ...padding, exit];
+const steps = travel.length + recoverySteps;
+const duration = steps * stepMs;
+const pct = n => (100 * n / steps).toFixed(5) + '%';
+const palette = ['#140A0F','#3A0B17','#5E1225','#8E1F36','#D45B72','#EF8A9F'];
+const scales = ['#F3ECEE','#EF8A9F','#EF8A9F','#D45B72','#D45B72','#B8334E','#B8334E','#8E1F36','#8E1F36'];
+const mono = "'JetBrains Mono', ui-monospace, Consolas, monospace";
+const serif = 'Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif';
+const metrics = [['Contributions',year.contributions],['Active days',year.activeDays],
+  ['Longest streak',year.longestStreak],['Busiest day',year.busiestDay?.count ?? 0]];
+const fmt = date => new Date(date+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+let run = 0, best = 0, end = 0;
+days.forEach(({count}, i) => {
+  run = count ? run + 1 : 0;
+  if (run > best) { best = run; end = i; }
+});
+if (best !== year.longestStreak) throw Error('Streak and snapshot disagree');
+
+function render(theme, animated, mobile) {
+  const h = mobile ? 844 : 438;
+  const top = mobile ? 508 : 212;
+  const x = col => 80 + col * 20;
+  const y = row => top + row * 20;
+  const label = (cx,cy,size,s,fill='#B9ADB1',anchor='start',font=mono) =>
+    `<text x="${cx}" y="${cy}" fill="${fill}" text-anchor="${anchor}" font-size="${size}" font-family="${font}">${s}</text>`;
+  const stats = metrics.map(([name,value],i)=>{
+    const left = mobile ? 65+575*(i%2) : 68+i*281;
+    const baseline = mobile ? 72+186*Math.floor(i/2) : 55;
+    return label(left,baseline,mobile?37:21,name.toUpperCase(),'#EF8A9F')+
+      label(left,baseline+(mobile?111:70),Math.min(mobile?98:67,Math.floor((mobile?900:460)/String(value).length)),value,'#F3ECEE','start',serif);
   });
-  const legend = [empty, ...levels].map((fill, i) =>
-    `<rect x="${774 + 28*i}" y="342" width="22" height="22" rx="3" fill="${fill}"/>`);
-  const rules = [];
-  const grid = [];
-  const active = [];
-  const frames = [];
-  route.forEach((point, i) => {
-    const [x, y] = coordinate(point);
-    const count = days[point.index].count;
-    grid.push(`M${x - 7} ${y}h14`);
-    frames.push(`${percent(i)}{transform:translate(${x}px,${y}px)}`);
-    if (!count) return;
-    const color = levels[count <= 2 ? 0 : count <= 5 ? 1 : count <= 9 ? 2 : 3];
-    active.push(`<rect x="${x - 7}" y="${y - 7}" width="14" height="14" rx="3" fill="${color}" class="d${i}"/>`);
-    rules.push(`@keyframes eat${i}{0%,${percent(i)}{opacity:1}${percent(i+1)},${percent(route.length+segments)}{opacity:0}100%{opacity:1}} .d${i}{animation:eat${i} ${duration*stepMs}ms infinite}`);
-  });
-  // One shared route, staggered by one day per segment. Paint the head last.
-  const snake = Array.from({ length: segments }, (_, i) => {
-    const radius = (7 - i * .54).toFixed(2);
-    const opacity = (1 - i * .075).toFixed(2);
-    const outline = i ? '' : ' stroke="#F6F1E8" stroke-width="1.8"';
-    return `<circle class="segment" r="${radius}" fill="${i ? body : '#850A17'}"${outline} fill-opacity="${opacity}" style="animation-delay:${i * stepMs}ms"/>`;
+  const months = [];
+  let previous = '', lastX = -Infinity;
+  for (const p of [...route].sort((a,b)=>a.index-b.index)) {
+    const month = days[p.index].date.slice(5,7);
+    if (month === previous) continue;
+    // Skip a short leading partial month instead of dropping the first full month.
+    if (p.index===0 && days[mobile?40:18].date.slice(5,7)!==month) {
+      previous=month;
+      continue;
+    }
+    previous = month;
+    const left = x(p.column)-8;
+    if (left-lastX < (mobile?145:64) || left > (mobile?1080:1100)) continue;
+    months.push(label(left,top-32,mobile?33:19,fmt(days[p.index].date).split(' ')[0]));
+    lastX = left;
+  }
+  const active=[], rules=[], grid=[];
+  for (const [i,p] of route.entries()) {
+    const cx=x(p.column)-8, cy=y(p.row)-8;
+    grid.push(`M${cx} ${cy+8}h16`);
+    const n=days[p.index].count;
+    if (!n) continue;
+    const fill=palette[n<=2?1:n<=5?2:n<=9?3:n<=25?4:5];
+    active.push(`<rect class="day${i}" x="${cx}" y="${cy}" width="16" height="16" rx="3" fill="${fill}"/>`);
+    const hit=entry.length+i;
+    rules.push(`@keyframes eat${i}{0%,${pct(hit)}{opacity:1}${pct(hit+1)},100%{opacity:0}} .day${i}{animation:eat${i} ${duration}ms linear infinite}`);
+  }
+  const frames=travel.map(({column,row},i)=>
+    `${pct(i)}{transform:translate(${x(column)}px,${y(row)}px);opacity:${i===0 || i===travel.length-1?0:1}}`);
+  const snake = Array.from({length:segments},(_,i)=>{
+    const r=9-i*.56;
+    const eyes=i?'':'<circle cx="3" cy="-3.5" r="1.65"/><circle cx="3" cy="3.5" r="1.65"/>';
+    return `<g class="segment" style="animation-delay:${i*stepMs}ms"><rect x="-${r}" y="-${r}" width="${2*r}" height="${2*r}" rx="${r*.48}" fill="${scales[i]}"/>${eyes}</g>`;
   }).reverse();
   const motion = animated ? `<style>
 .segment{opacity:0}
-@media (prefers-reduced-motion:reduce){.segment{display:none}}
 @media (prefers-reduced-motion:no-preference){
-@keyframes travel{0%{opacity:1}${frames.join('\n')}
-${percent(route.length-1)}{opacity:1}${percent(route.length)},100%{opacity:0;transform:translate(${coordinate(route.at(-1)).join('px,')}px)}}
-.segment{animation:travel ${duration*stepMs}ms linear infinite}
+@keyframes travel{
+${frames.join('\n')}
+100%{opacity:0;transform:translate(${x(exit.column)}px,${y(exit.row)}px)}}
+.segment{animation:travel ${duration}ms linear infinite}
 ${rules.join('\n')}
 }</style>` : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1044 400" role="img" aria-labelledby="title">
+  const a = end-best+1;
+  const col = i => Math.floor((i+days[0].weekday)/7);
+  const marker = best ? `<path d="M${x(col(a))-8} ${top+140}v9H${x(col(end))+8}v-9" fill="none" stroke="#EF8A9F" stroke-width="3"/>`+
+    label(68,top+(mobile?215:193),mobile?36:20,
+      `Longest streak · ${best} ${best===1?'day':'days'} · ${fmt(days[a].date)} – ${fmt(days[end].date)}`,'#EF8A9F') : '';
+  // Theme-specific outer matte, with the same Obsidian Bordeaux panel on both.
+  const matte = theme==='dark'?'#050304':'#FAF7F2';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 ${h}" width="1200" height="${h}" role="img" aria-labelledby="title">
 <title id="title">Public activity · ${year.contributions} contributions from ${year.startDate} to ${year.endDate}</title>
+<desc>${year.activeDays} active days. Longest streak: ${best} days. Busiest day: ${metrics[3][1]} contributions.</desc>
+<defs><radialGradient id="wine" cx=".85" cy="0" r=".76"><stop stop-color="#220811"/><stop offset=".6" stop-color="#0C0407"/><stop offset="1" stop-color="#080305"/></radialGradient></defs>
 ${motion}
-<defs>
-  <linearGradient id="surface" x2="0" y2="1"><stop stop-color="${panel}"/><stop offset="1" stop-color="${paper}"/></linearGradient>
-  <radialGradient id="light" cx=".89" cy="0" r=".63"><stop stop-color="${glow}"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient>
-  <rect id="stage" x="1" y="1" width="1042" height="398" rx="24"/>
-</defs>
-<use href="#stage" fill="${paper}"/>
-<use href="#stage" fill="url(#surface)"/>
-<use href="#stage" fill="url(#light)" stroke="${border}" stroke-width="2"/>
-<path d="M47 160H997" stroke="${border}" stroke-width="2"/>
-<g fill="${ink}" font-family="ui-monospace,monospace">
+<rect width="1200" height="${h}" rx="20" fill="${matte}"/>
+<rect x="2" y="2" width="1196" height="${h-4}" rx="18" stroke="#5E1225" stroke-width="2" fill="url(#wine)"/>
 ${stats.join('\n')}
-<g font-size="27" fill="${muted}">
-<text x="47" y="362">${year.startDate} – ${year.endDate} · UTC</text>
-<text x="692" y="362">Less</text>
-${legend.join('\n')}
-<text x="934" y="362">More</text>
-</g>
-</g>
-<path d="${grid.join('')}" stroke="${empty}" stroke-width="14"/>
+<path d="M66 ${top-(mobile?98:63)}H1134" stroke="rgba(255,224,232,0.13)" stroke-width="2"/>
+${months.join('\n')}
+<path d="${grid.join('')}" stroke="#140A0F" stroke-width="16"/>
 ${active.join('\n')}
-${animated ? snake.join('\n') : ''}
+${marker}
+${label(mobile?68:1130,h-(mobile?44:33),mobile?34:19,year.startDate+' – '+year.endDate+' · UTC','#B9ADB1',mobile?'start':'end')}
+${animated?snake.join('\n'):''}
 </svg>\n`;
 }
 
-mkdirSync(outputDir, { recursive: true });
-for (const theme of Object.keys(colors)) {
-  for (const animated of [true, false]) {
-    const name = `activity-${theme}${animated ? '' : '-static'}.svg`;
-    writeFileSync(join(outputDir, name), render(theme, animated));
+mkdirSync(outputDir,{recursive:true});
+for (const theme of ['dark','light']) {
+  for (const animated of [true,false]) {
+    for (const mobile of [false,true]) {
+      const file = `activity-${theme}${animated?'':'-static'}${mobile?'-mobile':''}.svg`;
+      writeFileSync(join(outputDir,file),render(theme,animated,mobile));
+    }
   }
 }

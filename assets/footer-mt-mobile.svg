@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 258" width="600" height="258" role="img" aria-labelledby="title">
+<title id="title">Mohammed Taha — Software Developer &amp; Creative Technologist</title>
+<defs>
+  <radialGradient id="wine" cx=".72" cy=".38" r=".74"><stop stop-color="#220811"/><stop offset=".6" stop-color="#0C0407"/><stop offset="1" stop-color="#020102"/></radialGradient>
+  <radialGradient id="spark"><stop stop-color="#EF8A9F"/><stop offset="1" stop-color="#B8334E" stop-opacity="0"/></radialGradient>
+  <linearGradient id="edge" x2="1" y2="1"><stop stop-color="#5E1225"/><stop offset=".48" stop-color="#D45B72"/><stop offset="1" stop-color="#5E1225"/></linearGradient>
+  <linearGradient id="sweep"><stop stop-color="#D45B72"/><stop offset=".52" stop-color="#F3ECEE"/><stop offset="1" stop-color="#D45B72"/></linearGradient>
+  <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="26" x2="574" y1="0" y2="0"><stop stop-color="#D45B72"/><stop offset="1" stop-color="#3A0B17"/></linearGradient>
+</defs>
+<style>
+text{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif}
+.mono{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace}
+.italic{font-style:italic}
+.shine,.flow,.scan,.ember,.trace{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .shine{animation:sheen 8s ease-in-out infinite}
+  .flow{stroke-dasharray:15 560;opacity:.9;animation:flow 6s linear infinite}
+  .glint{animation:glint 4s ease-in-out infinite alternate}
+  .trace{opacity:.7;stroke-dasharray:65 3400;animation:trace 19s linear infinite}
+  .ember{animation:rise 10s linear infinite}
+  .orb{animation:drift 16s ease-in-out infinite alternate}
+  .scan{animation:scan 13s ease-in-out infinite}
+  .draw{stroke-dasharray:1200;animation:draw 1.6s ease-out}
+  .cursor{animation:blink 1.6s steps(2) infinite}
+  .pulse{animation:pulse 7s ease-in-out infinite}
+}
+@keyframes sheen{0%,55%,100%{opacity:0;clip-path:inset(0 100% 0 0) fill-box}62%{opacity:.85;clip-path:inset(0 70% 0 0) fill-box}80%{opacity:.85;clip-path:inset(0 0 0 70%) fill-box}87%{opacity:0;clip-path:inset(0 0 0 100%) fill-box}}
+
+@keyframes flow{to{stroke-dashoffset:-575}}
+@keyframes trace{to{stroke-dashoffset:-3465}}
+@keyframes draw{from{stroke-dashoffset:1200}}
+@keyframes glint{from{opacity:.18}to{opacity:.95}}
+@keyframes blink{50%{opacity:.15}}
+@keyframes pulse{0%,20%{opacity:0}28%{opacity:1}95%,100%{opacity:0;transform:translateX(538px)}}
+@keyframes rise{0%,100%{opacity:0}40%{opacity:.6}to{transform:translate(12px,-58px)}}
+@keyframes drift{to{transform:translate(-68px,30px)}}
+@keyframes scan{0%,100%{opacity:0}50%{opacity:.16}to{transform:translateY(234px)}}
+</style>
+<rect x="0" y="0" width="600" height="258" rx="0" fill="#000000" stroke="none" />
+<rect x="1" y="1" width="598" height="256" rx="18" fill="url(#wine)" stroke="#5E1225" />
+<defs>
+    <pattern id="mesh" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" fill="none" stroke="#D45B72" stroke-opacity=".15"/></pattern>
+    <radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <mask id="field"><ellipse cx="390" cy="129" rx="372" ry="185.76" fill="url(#fade)"/></mask>
+  </defs>
+  <g mask="url(#field)">
+    <rect x="2" y="2" width="596" height="254" rx="16" fill="url(#mesh)" stroke="none" />
+    <g opacity=".12"><circle cx="516" cy="77.39999999999999" r="230" fill="url(#spark)" class="orb"/><circle cx="210" cy="232.20000000000002" r="170" fill="url(#spark)" class="orb" style="animation-delay:-12s"/></g>
+    <path d="M20 12H580" fill="none" stroke="#D45B72" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="scan"/>
+  </g>
+  <circle cx="36" cy="82.56" r="2.4" fill="#EF8A9F" class="ember" style="animation-delay:-0s"/><circle cx="144" cy="152.22000000000003" r="2.4" fill="#EF8A9F" class="ember" style="animation-delay:-1.7s"/><circle cx="324" cy="221.88000000000002" r="2.4" fill="#EF8A9F" class="ember" style="animation-delay:-3.4s"/><circle cx="378" cy="82.56" r="2.4" fill="#EF8A9F" class="ember" style="animation-delay:-5.1s"/><circle cx="558" cy="152.22000000000003" r="2.4" fill="#EF8A9F" class="ember" style="animation-delay:-6.8s"/><circle cx="582" cy="221.88000000000002" r="2.4" fill="#EF8A9F" class="ember" style="animation-delay:-8.5s"/>
+  <rect x="2" y="2" width="596" height="254" rx="18" fill="none" stroke="#D45B72" class="trace" stroke-width="2"/>
+<text x="300" y="105" font-size="60" fill="#D45B72" class="italic" text-anchor="middle">Mohammed Taha</text>
+<text x="300" y="105" font-size="60" fill="url(#sweep)" class="italic shine" text-anchor="middle">Mohammed Taha</text>
+<text x="300" y="164" font-size="29" fill="#B9ADB1" class="" text-anchor="middle">Software Developer</text>
+<text x="300" y="201" font-size="29" fill="#B9ADB1" class="" text-anchor="middle">&amp; Creative Technologist</text>
+
+</svg>

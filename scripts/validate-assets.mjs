@@ -144,31 +144,41 @@ function checkActivitySvgs(snapshot) {
 
 function checkProfilePictures(readme) {
   const pictures = readme.match(/<picture>[\s\S]*?<\/picture>/g) ?? [];
-  const names = ['mt-hero'];
-  for (const name of names) {
-    const picture = pictures.find(block => block.includes(`./assets/${name}-dark.svg`));
-    if (!picture || !/<img\b[^>]*alt="[^"]+"/.test(picture)) {
-      fail(`${name}: missing picture or descriptive fallback.`);
+  const names = ['hero-mt', 'title-01', 'about-intro', 'title-02', 'project-gymstack',
+    'project-threadhub', 'project-gymmane', 'title-03', 'activity', 'title-04',
+    'tech-constellation', 'title-05', 'education', 'title-06', 'footer-mt'];
+  for (const [index, name] of names.entries()) {
+    const picture = pictures[index] ?? '';
+    if (!/<img\b[^>]*alt="[^"]+"/.test(picture)) fail(name + ': missing alt text.');
+    if (name === 'activity') {
+      for (const spec of ACTIVITY_FILES) {
+        const mobile = spec.name.replace('.svg', '-mobile.svg');
+        for (const file of [mobile, spec.name]) {
+          const media = [file === mobile && '(max-width: 600px)',
+            !spec.animated && '(prefers-reduced-motion: reduce)',
+            '(prefers-color-scheme: ' + spec.theme + ')'].filter(Boolean).join(' and ');
+          const url = 'https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/' + file;
+          if (!picture.includes(`media="${media}" srcset="${url}"`)) fail(file + ': missing activity source.');
+          if (!existsCaseSensitive(assetsDir, file)) fail('Missing ' + file);
+          else validateSvgBasic(file, readFileSync(join(assetsDir, file), 'utf8'));
+        }
+      }
       continue;
     }
-    for (const theme of ['dark', 'light']) {
-      const file = `${name}-${theme}.svg`;
-      if (!picture.includes(`media="(prefers-color-scheme: ${theme})" srcset="./assets/${file}"`)) {
-        fail(`${file}: missing matching theme source.`);
-      }
+    for (const suffix of ['', '-mobile']) {
+      const file = name + suffix + '.svg';
+      const attr = suffix ? 'media="(max-width: 600px)" srcset' : 'src';
+      if (!picture.includes(`${attr}="./assets/${file}"`)) fail(file + ': missing responsive source.');
       if (!existsCaseSensitive(assetsDir, file)) {
-        fail(`Missing profile SVG: ${file}`);
+        fail('Missing ' + file);
         continue;
       }
       const svg = readFileSync(join(assetsDir, file), 'utf8');
       validateSvgBasic(file, svg);
-      if (svg.includes('@keyframes') && !svg.includes('prefers-reduced-motion')) {
-        fail(`${file}: missing reduced-motion handling.`);
-      }
-      if (/<text\b/.test(svg)) fail(`${file}: wordmark must be outlined.`);
+      if (!svg.includes('prefers-reduced-motion')) fail(file + ': missing reduced-motion handling.');
     }
   }
-  checks.push(`Paired profile hero with theme sources and alt text`);
+  checks.push('Responsive profile pictures, activity variants and alt text');
 }
 
 function checkReadme() {
@@ -190,23 +200,7 @@ function checkReadme() {
     }
   }
 
-  const sections = ['01 About', '02 Activity', '03 Projects', '04 Skills & Technologies', '05 Education & Experience', '06 Contact'];
-  const headings = [...readme.matchAll(/^## (.+)$/gm)].map(match => match[1]);
-  if (headings.join('|') !== sections.join('|')) fail('README.md: missing or reordered profile sections.');
   checkProfilePictures(readme);
-
-  // Verify all 4 theme/motion activity variants are wired inside <picture>
-  for (const spec of ACTIVITY_FILES) {
-    if (!readme.includes(`https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/${spec.name}`)) {
-      fail(`README.md does not reference ${spec.name}.`);
-    }
-  }
-  if (!readme.includes('(prefers-color-scheme: dark)') || !readme.includes('(prefers-color-scheme: light)')) {
-    fail('README.md <picture> is missing dark or light color-scheme source.');
-  }
-  if (!readme.includes('(prefers-reduced-motion: reduce)')) {
-    fail('README.md <picture> is missing reduced-motion source.');
-  }
 
   // Verify every local ./ relative asset/link with exact case sensitivity
   const attrMatches = [...readme.matchAll(/\b(?:src|srcset|href)="(\.\/[^"]+)"/g)];

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 124" width="600" height="124" role="img" aria-labelledby="title">
+<title id="title">03 Activity</title>
+<defs>
+  <radialGradient id="wine" cx=".72" cy=".38" r=".74"><stop stop-color="#220811"/><stop offset=".6" stop-color="#0C0407"/><stop offset="1" stop-color="#020102"/></radialGradient>
+  <radialGradient id="spark"><stop stop-color="#EF8A9F"/><stop offset="1" stop-color="#B8334E" stop-opacity="0"/></radialGradient>
+  <linearGradient id="edge" x2="1" y2="1"><stop stop-color="#5E1225"/><stop offset=".48" stop-color="#D45B72"/><stop offset="1" stop-color="#5E1225"/></linearGradient>
+  <linearGradient id="sweep"><stop stop-color="#D45B72"/><stop offset=".52" stop-color="#F3ECEE"/><stop offset="1" stop-color="#D45B72"/></linearGradient>
+  <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="26" x2="574" y1="0" y2="0"><stop stop-color="#D45B72"/><stop offset="1" stop-color="#3A0B17"/></linearGradient>
+</defs>
+<style>
+text{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif}
+.mono{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace}
+.italic{font-style:italic}
+.shine,.flow,.scan,.ember,.trace{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .shine{animation:sheen 8s ease-in-out infinite}
+  .flow{stroke-dasharray:15 560;opacity:.9;animation:flow 6s linear infinite}
+  .glint{animation:glint 4s ease-in-out infinite alternate}
+  .trace{opacity:.7;stroke-dasharray:65 3400;animation:trace 19s linear infinite}
+  .ember{animation:rise 10s linear infinite}
+  .orb{animation:drift 16s ease-in-out infinite alternate}
+  .scan{animation:scan 13s ease-in-out infinite}
+  .draw{stroke-dasharray:1200;animation:draw 1.6s ease-out}
+  .cursor{animation:blink 1.6s steps(2) infinite}
+  .pulse{animation:pulse 7s ease-in-out infinite}
+}
+@keyframes sheen{0%,55%,100%{opacity:0;clip-path:inset(0 100% 0 0) fill-box}62%{opacity:.85;clip-path:inset(0 70% 0 0) fill-box}80%{opacity:.85;clip-path:inset(0 0 0 70%) fill-box}87%{opacity:0;clip-path:inset(0 0 0 100%) fill-box}}
+
+@keyframes flow{to{stroke-dashoffset:-575}}
+@keyframes trace{to{stroke-dashoffset:-3465}}
+@keyframes draw{from{stroke-dashoffset:1200}}
+@keyframes glint{from{opacity:.18}to{opacity:.95}}
+@keyframes blink{50%{opacity:.15}}
+@keyframes pulse{0%,20%{opacity:0}28%{opacity:1}95%,100%{opacity:0;transform:translateX(538px)}}
+@keyframes rise{0%,100%{opacity:0}40%{opacity:.6}to{transform:translate(12px,-58px)}}
+@keyframes drift{to{transform:translate(-68px,30px)}}
+@keyframes scan{0%,100%{opacity:0}50%{opacity:.16}to{transform:translateY(100px)}}
+</style>
+<rect x="0" y="0" width="600" height="124" rx="0" fill="#000000" stroke="none" />
+<rect x="1" y="1" width="598" height="122" rx="18" fill="#080305" stroke="#5E1225" />
+
+<text x="28" y="36" font-size="20" fill="#D45B72" class="mono" text-anchor="start">03  /  GITHUB</text>
+<text x="26" y="92" font-size="45" fill="#D45B72" class="italic" text-anchor="start">Activity</text>
+<text x="26" y="92" font-size="45" fill="url(#sweep)" class="italic shine" text-anchor="start">Activity</text>
+<path d="M26 108H574" fill="none" stroke="url(#rule)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="draw"/><circle cx="28" cy="108" r="9" fill="url(#spark)" class="pulse"/>
+</svg>
