@@ -83,15 +83,15 @@
 
 <p align="center">
   <a href="https://taha-67.github.io/Taha-67/#activity"><picture>
-    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/activity-dark-static-mobile.svg?v=e3a9916">
-    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./assets/activity-light-static-mobile.svg?v=e3a9916">
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/activity-dark-mobile.svg?v=e3a9916">
-    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/activity-light-mobile.svg?v=e3a9916">
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/activity-dark-static.svg?v=e3a9916">
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./assets/activity-light-static.svg?v=e3a9916">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg?v=e3a9916">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/activity-light.svg?v=e3a9916">
-    <img src="./assets/activity-dark-static.svg?v=e3a9916" width="100%" alt="One year of public contributions, active days, longest streak and busiest day. Open the interactive calendar to inspect individual dates.">
+    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/activity-dark-static-mobile.svg">
+    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/activity-light-static-mobile.svg">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/activity-dark-mobile.svg">
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/activity-light-mobile.svg">
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/activity-dark-static.svg">
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/activity-light-static.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/activity-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/activity-light.svg">
+    <img src="https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/activity-dark-static.svg" width="100%" alt="One year of public contributions, active days, longest streak and busiest day. Open the interactive calendar to inspect individual dates.">
   </picture></a>
 </p>
 
@@ -162,7 +162,7 @@ I build desktop and web software, including offline tools and discussion forums.
 **[GymMane v2.9.0](https://github.com/InlitX/GymMane/releases/tag/v2.9.0)** · I contributed optional muscle tags without changing workout history or existing totals. I added 154 selectable targets and reviewed 419 catalogue defaults. The PR reported 1,502 tests passed and 6 skipped. Two-device sync, live Wear transfer and spoken TalkBack were unverified.<br>
 [Issue #442](https://github.com/InlitX/GymMane/issues/442) · [PR #590](https://github.com/InlitX/GymMane/pull/590) · [Maintainer note](https://github.com/InlitX/GymMane/pull/590#issuecomment-7712916131) · [Upstream repo](https://github.com/InlitX/GymMane)
 
-**Activity** · [Interactive calendar](https://taha-67.github.io/Taha-67/#activity) · [Public data](https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/data/contributions.json) · [Static view](./assets/activity-dark-static.svg)
+**Activity** · [Interactive calendar](https://taha-67.github.io/Taha-67/#activity) · [Public data](https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/data/contributions.json) · [Static view](https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/activity-dark-static.svg)
 
 **Skills & Technologies**
 

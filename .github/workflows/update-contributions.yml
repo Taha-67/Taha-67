@@ -31,7 +31,7 @@ jobs:
     steps:
       - name: Guard against modifying protected branches
         run: |
-          if [ "$TARGET_BRANCH" != "generated-assets" ] || [ "$TARGET_BRANCH" = "main" ] || [ "$TARGET_BRANCH" = "dev" ]; then
+          if [ "$TARGET_BRANCH" != "generated-assets" ] || [ "$TARGET_BRANCH" = "main" ] || [ "$TARGET_BRANCH" = "dev" ] || [ "$TARGET_BRANCH" = "threadhub-redesign" ]; then
             echo "::error::Automated commits are restricted strictly to the generated-assets branch."
             exit 1
           fi
