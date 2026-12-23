@@ -89,38 +89,6 @@ function ambient(h) {
   ${rect(2,2,W-4,h-4,18,'none',brass,'class="trace" stroke-width="2"')}`;
 }
 
-function workspace(){
-  const node=(x,label,icon)=>group(x,84,
-    rect(0,0,142,146,14,'#190d10',line)+group(71,54,icon)+mono(71,120,19,label,ivory,'middle'));
-  return trace('M160 146H362')+
-    node(14,'JavaFX',rect(-30,-21,60,39,4,'none',linen,'stroke-width="3"')+path('M0 18V29M-16 29H16M-22 -12H12M-22 -2H-6',brass,3))+
-    node(189,'Key',path('M-16 -2V-14A16 16 0 0 1 16 -14V-2',linen,3)+rect(-24,-2,48,35,7,'#35171d',brass,'stroke-width="3"')+dot(0,14,4))+
-    node(364,'SQLite',path('M-27 -19V20C-27 34 27 34 27 20V-19M-27 -19C-27 -33 27 -33 27 -19S-27 -5 -27 -19M-27 0C-27 14 27 14 27 0',linen,3))+
-    spark(172,146)+spark(348,146,2)+mono(260,280,20,'Encrypted local workspace',soft,'middle');
-}
-function tree(){
-  const entries=[[37,69,'Discussion'],[85,132,'Removed comment'],[132,195,'Reply still visible'],[85,258,'Sibling reply']];
-  return trace('M52 94V251Q52 269 70 269H86M52 127Q52 145 70 145H86M100 156V188Q100 207 120 207H132')+
-    entries.map(([x,y,s],i)=>rect(x,y-10,481-x,48,10,i===1?'#190d10':'#30141b',i===1?line:edge,i===1?'stroke-dasharray="6 6"':'')+
-      spark(x+19,y+14,i)+text(x+39,y+22,24,s,i===1?soft:ivory)).join('');
-}
-function upstream(){
-  return trace('M52 109H462M122 109C200 109 147 60 226 60H318Q368 60 368 109')+
-    [[60,109,'#442'],[270,60,'#590'],[446,109,'v2.9.0']].map(([x,y,label],i)=>
-      dot(x,y,10,card,'stroke="#d3bda1" stroke-width="2"')+spark(x,y,i)+mono(x,y+41,21,label,ivory,'middle')).join('')+
-    path('M24 174H496',line)+
-    [[133,'154','targets'],[386,'419','defaults']].map(([x,n,label])=>text(x,229,48,n,linen,'','middle')+mono(x,260,20,label,soft,'middle')).join('');
-}
-function project(name,version,role,description,stack,caption,diagram) {
-  const d = rect(0,0,520,316,18,'url(#wine)',line)+mono(26,36,18,caption,linen)+diagram();
-  const body=mono(0,0,phone?21:17,role,brass)+text(0,80,phone?66:68,name)+
-    mono(520,74,phone?23:21,version,linen,'end')+
-    lines(0,137,phone?28:27,38,description)+path('M0 249H520',line)+
-    mono(0,291,phone?22:20,stack,ivory);
-  save('project-'+name.toLowerCase(),name+' '+version+' — '+role,phone?740:402,
-    group(40,phone?54:58,body)+group(phone?40:638,phone?390:43,d));
-}
-
 const skills = JSON.parse(readFileSync(new URL('../site/src/data/skills.json',import.meta.url)));
 function toolkit(){
   const marks = ['java','davinci-resolve','javascript','lightroom','flutter','figma','sqlite','blender',
@@ -153,14 +121,5 @@ function toolkit(){
 }
 for(phone of [false,true]){
   W=phone?600:1200;
-  project('GymStack','v2.0.0','01  /  DESKTOP',
-    ['Gym staff can renew memberships','and record fees offline. Each gym keeps','its records in a local workspace.'],
-    'Java · JavaFX · SQLite','OFFLINE WRITE PATH',workspace);
-  project('ThreadHub','v2.0.0','02  /  WEB',
-    ['Forum replies stay in context.','If a moderator removes a comment,','the rest of the branch stays readable.'],
-    'PHP 8.3 · PDO · MariaDB · JavaScript','NESTED REPLIES',tree);
-  project('GymMane','v2.9.0','03  /  UPSTREAM CONTRIBUTION',
-    ['I added optional muscle tags without','changing past workout totals. Device','sync and TalkBack remain unverified.'],
-    'PR tests · 1,502 passed / 6 skipped','ISSUE  /  MERGED PR  /  RELEASE',upstream);
   toolkit();
 }

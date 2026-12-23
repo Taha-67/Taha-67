@@ -78,4 +78,51 @@ for (const mobile of [false,true]){
     dot(mid,rule,29,'url(#pulse)')+beacon(mid,rule)+
     (mobile?center(215,28,'Software Developer','body',ink)+center(250,28,'& Creative Technologist','body',ink):
       center(218,27,role,'body',ink)),'ft-bg',false);
+
+  // The sequence below each capture is a diagram, separate from the unaltered UI.
+  function showcase(file,name,kind,logo,words,stack,steps){
+    const upstream=file==='gymmane', x=mobile?32:44;
+    const start=upstream?(mobile?470:275):(mobile?762:474);
+    const title=label(x,59,kind,mobile?22:19,rose)+image(x,95,62,62,logo)+
+      text(x+82,151,mobile?72:79,name)+
+      words.map((line,i)=>text(x,219+41*i,mobile?28:27,line,'body',ink)).join('')+
+      label(x,382,stack,mobile?21:19,soft);
+    const preview=upstream?'':group(mobile?30:573,mobile?410:32,
+      frame(0,0,mobile?540:594,mobile?330:375,1.46)+
+      image(10,10,mobile?520:574,mobile?310:355,file==='gymstack'?'gymstack-dashboard.webp':'threadhub.webp'));
+    const credits=upstream?
+      (mobile?'':group(581,40,frame(0,0,574,343,2.1)+dust(574,343,13)+
+       label(32,53,'PULL REQUEST CHECKS',19,rose)+text(30,137,65,'1,502 passed')+
+       label(32,181,'6 skipped',22)+signal('M32 213H538')+
+       text(32,268,25,'Two-device sync, live Wear transfer','body',ink)+
+       text(32,306,25,'and spoken TalkBack remain unverified.','body',ink))):'';
+    // Trace above the desktop steps so the panels never eclipse a moving pulse.
+    const route=mobile?'M50 63V361':'M54 -27H1146';
+    const symbols={
+      gymstack:['M2 34Q2 15 18 15T34 34M18 15a7 7 0 1 1 .1 0','M0 5H36V31H0ZM0 13H36M7 24h10','M2 8C2 -1 34 -1 34 8S2 17 2 8V30C2 39 34 39 34 30V8M2 19C2 28 34 28 34 19'],
+      threadhub:['M24 24a13 13 0 1 1 .1 0L36 36','M1 3H35V25H15L6 34V25H1ZM8 11H27M8 17H22','M2 2H22M7 2V29H34M7 15H29M24 10l6 5-6 5M29 24l6 5-6 5'],
+      gymmane:['M1 18l11 11L34 6','M6 1V35M30 2Q30 18 6 22M0 8l6-6 6 6','M18 1l5 11 12 2-9 8 2 13-10-6-10 6 2-13-9-8 12-2Z']
+    };
+    const flow=group(0,upstream&&!mobile?449:start,signal(route,0,3.6)+
+      steps.map(([key,value],i)=>{
+        const left=mobile?86:32+i*391, top=mobile?i*147:0;
+        const width=mobile?484:354;
+        return (mobile?signal(`M50 ${top+63}H86`,i*.5,1.6)+beacon(50,top+63):signal(`M${left+177} -27v27`,i*.72,1.3))+
+          panel(left,top,width,126,i+2,
+            `<rect width="${width}" height="126" rx="18" fill="#8E1F36" fill-opacity=".46" class="moving" style="animation:stage 4.8s linear -${(3-i)*1.6}s infinite"/>`+
+            group(width-61,17,`<path d="${symbols[file][i]}" fill="none" stroke="#D45B72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`)+label(21,43,key,mobile?21:17,ink)+text(21,94,mobile?37:32,value));
+      }).join(''));
+    const h=mobile?start+461:upstream?610:638;
+    const note=upstream&&mobile?text(x,428,23,'PR tests · 1,502 passed / 6 skipped','body',soft):'';
+    save('project-'+file,name+' · '+kind,h,title+preview+credits+note+flow);
+  }
+  showcase('gymstack','GymStack','01   /   DESKTOP     v2.0.0','gymstack-mark.svg',
+    ['Gym staff can renew memberships','and record fees without a connection.','Each gym has its own encrypted','workspace on the desktop.'],
+    'Java · JavaFX · SQLite',[['MEMBERS','Find a member'],['BILLING','Record a payment'],['LOCAL STORAGE','Save to SQLite']]);
+  showcase('threadhub','ThreadHub','02   /   WEB     v2.0.0','threadhub-mark.svg',
+    ['Search by topic or member, then','follow a thread of nested replies.','If a moderator removes a comment,','its replies stay in the discussion.'],
+    'PHP 8.3 · PDO · MariaDB · JavaScript',[['COMMAND SEARCH','Find a topic'],['DISCUSSION','Open a thread'],['NESTED REPLIES','↳ Reply in context']]);
+  showcase('gymmane','GymMane','03   /   UPSTREAM CONTRIBUTION','gymmane-icon.webp',
+    ['I added optional muscle tags without','changing historical workout totals.','The maintainer acknowledged my','contribution in the v2.9.0 release.'],
+    '154 targets · 419 reviewed defaults',[['ISSUE #442','Design accepted'],['PULL REQUEST #590','Changes merged'],['RELEASE CREDIT','GymMane v2.9.0']]);
 }
