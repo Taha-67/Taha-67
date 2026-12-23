@@ -1,39 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 844" width="1200" height="844" role="img" aria-labelledby="title">
-<title id="title">Public activity · 446 contributions from 2025-12-24 to 2026-12-23</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1038" width="720" height="1038" role="img" aria-labelledby="title">
+<title id="title">Public activity · 472 contributions from 2025-12-24 to 2026-12-23</title>
 <desc>16 active days. Longest streak: 7 days. Busiest day: 108 contributions.</desc>
-<defs><radialGradient id="wine" cx=".85" cy="0" r=".76"><stop stop-color="#30141b"/><stop offset=".6" stop-color="#1c0e12"/><stop offset="1" stop-color="#180c11"/></radialGradient></defs>
+<defs><radialGradient id="h-bg" cx="72%" cy="34%" r="82%">
+      <stop offset="0" stop-color="#220811"/>
+      <stop offset=".52" stop-color="#0C0407"/>
+      <stop offset="1" stop-color="#020102"/>
+    </radialGradient>
+<radialGradient id="h-glow-a" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#8E1F36" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#3A0B17" stop-opacity="0"/>
+    </radialGradient>
+<radialGradient id="h-glow-b" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#B8334E" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#8E1F36" stop-opacity="0"/>
+    </radialGradient>
+<linearGradient id="h-trace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".35" stop-color="#D45B72"/>
+      <stop offset=".75" stop-color="#8E1F36"/>
+      <stop offset="1" stop-color="#8E1F36" stop-opacity="0"/>
+    </linearGradient>
+<filter id="h-bloom" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+<linearGradient id="ft-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050203"/><stop offset="1" stop-color="#14060B"/>
+    </linearGradient>
+<radialGradient id="ft-glow" cx="50%" cy="100%" r="72%">
+      <stop offset="0" stop-color="#8E1F36" stop-opacity=".65"/><stop offset="1" stop-color="#3A0B17" stop-opacity="0"/>
+    </radialGradient>
+<linearGradient id="m2-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12050A"/><stop offset=".55" stop-color="#070305"/><stop offset="1" stop-color="#020102"/>
+    </linearGradient>
+<radialGradient id="m2-glow" cx="82%" cy="28%" r="58%">
+      <stop offset="0" stop-color="#8E1F36" stop-opacity=".52"/><stop offset="1" stop-color="#3A0B17" stop-opacity="0"/>
+    </radialGradient>
+<linearGradient id="tc-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12050A"/><stop offset="1" stop-color="#040203"/>
+    </linearGradient>
+<radialGradient id="pulse"><stop stop-color="#FFFFFF"/><stop offset=".25" stop-color="#D45B72"/><stop offset="1" stop-color="#8E1F36" stop-opacity="0"/></radialGradient></defs>
 
-<rect width="1200" height="844" rx="20" fill="#FAF7F2"/>
-<rect x="2" y="2" width="1196" height="840" rx="18" stroke="#50232a" stroke-width="2" fill="url(#wine)"/>
-<text x="65" y="72" fill="#ede1cc" text-anchor="start" font-size="37" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">CONTRIBUTIONS</text><text x="65" y="183" fill="#f4efe6" text-anchor="start" font-size="98" font-family="Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif">446</text>
-<text x="640" y="72" fill="#ede1cc" text-anchor="start" font-size="37" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">ACTIVE DAYS</text><text x="640" y="183" fill="#f4efe6" text-anchor="start" font-size="98" font-family="Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif">16</text>
-<text x="65" y="258" fill="#ede1cc" text-anchor="start" font-size="37" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">LONGEST STREAK</text><text x="65" y="369" fill="#f4efe6" text-anchor="start" font-size="98" font-family="Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif">7</text>
-<text x="640" y="258" fill="#ede1cc" text-anchor="start" font-size="37" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">BUSIEST DAY</text><text x="640" y="369" fill="#f4efe6" text-anchor="start" font-size="98" font-family="Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif">108</text>
-<path d="M66 410H1134" stroke="rgba(246,236,218,0.13)" stroke-width="2"/>
-<text x="92" y="476" fill="#cabfba" text-anchor="start" font-size="33" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Jan</text>
-<text x="272" y="476" fill="#cabfba" text-anchor="start" font-size="33" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Mar</text>
-<text x="432" y="476" fill="#cabfba" text-anchor="start" font-size="33" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">May</text>
-<text x="612" y="476" fill="#cabfba" text-anchor="start" font-size="33" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Jul</text>
-<text x="792" y="476" fill="#cabfba" text-anchor="start" font-size="33" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Sep</text>
-<text x="972" y="476" fill="#cabfba" text-anchor="start" font-size="33" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Nov</text>
-<path d="M72 568h16M72 588h16M72 608h16M72 628h16M92 628h16M92 608h16M92 588h16M92 568h16M92 548h16M92 528h16M92 508h16M112 508h16M112 528h16M112 548h16M112 568h16M112 588h16M112 608h16M112 628h16M132 628h16M132 608h16M132 588h16M132 568h16M132 548h16M132 528h16M132 508h16M152 508h16M152 528h16M152 548h16M152 568h16M152 588h16M152 608h16M152 628h16M172 628h16M172 608h16M172 588h16M172 568h16M172 548h16M172 528h16M172 508h16M192 508h16M192 528h16M192 548h16M192 568h16M192 588h16M192 608h16M192 628h16M212 628h16M212 608h16M212 588h16M212 568h16M212 548h16M212 528h16M212 508h16M232 508h16M232 528h16M232 548h16M232 568h16M232 588h16M232 608h16M232 628h16M252 628h16M252 608h16M252 588h16M252 568h16M252 548h16M252 528h16M252 508h16M272 508h16M272 528h16M272 548h16M272 568h16M272 588h16M272 608h16M272 628h16M292 628h16M292 608h16M292 588h16M292 568h16M292 548h16M292 528h16M292 508h16M312 508h16M312 528h16M312 548h16M312 568h16M312 588h16M312 608h16M312 628h16M332 628h16M332 608h16M332 588h16M332 568h16M332 548h16M332 528h16M332 508h16M352 508h16M352 528h16M352 548h16M352 568h16M352 588h16M352 608h16M352 628h16M372 628h16M372 608h16M372 588h16M372 568h16M372 548h16M372 528h16M372 508h16M392 508h16M392 528h16M392 548h16M392 568h16M392 588h16M392 608h16M392 628h16M412 628h16M412 608h16M412 588h16M412 568h16M412 548h16M412 528h16M412 508h16M432 508h16M432 528h16M432 548h16M432 568h16M432 588h16M432 608h16M432 628h16M452 628h16M452 608h16M452 588h16M452 568h16M452 548h16M452 528h16M452 508h16M472 508h16M472 528h16M472 548h16M472 568h16M472 588h16M472 608h16M472 628h16M492 628h16M492 608h16M492 588h16M492 568h16M492 548h16M492 528h16M492 508h16M512 508h16M512 528h16M512 548h16M512 568h16M512 588h16M512 608h16M512 628h16M532 628h16M532 608h16M532 588h16M532 568h16M532 548h16M532 528h16M532 508h16M552 508h16M552 528h16M552 548h16M552 568h16M552 588h16M552 608h16M552 628h16M572 628h16M572 608h16M572 588h16M572 568h16M572 548h16M572 528h16M572 508h16M592 508h16M592 528h16M592 548h16M592 568h16M592 588h16M592 608h16M592 628h16M612 628h16M612 608h16M612 588h16M612 568h16M612 548h16M612 528h16M612 508h16M632 508h16M632 528h16M632 548h16M632 568h16M632 588h16M632 608h16M632 628h16M652 628h16M652 608h16M652 588h16M652 568h16M652 548h16M652 528h16M652 508h16M672 508h16M672 528h16M672 548h16M672 568h16M672 588h16M672 608h16M672 628h16M692 628h16M692 608h16M692 588h16M692 568h16M692 548h16M692 528h16M692 508h16M712 508h16M712 528h16M712 548h16M712 568h16M712 588h16M712 608h16M712 628h16M732 628h16M732 608h16M732 588h16M732 568h16M732 548h16M732 528h16M732 508h16M752 508h16M752 528h16M752 548h16M752 568h16M752 588h16M752 608h16M752 628h16M772 628h16M772 608h16M772 588h16M772 568h16M772 548h16M772 528h16M772 508h16M792 508h16M792 528h16M792 548h16M792 568h16M792 588h16M792 608h16M792 628h16M812 628h16M812 608h16M812 588h16M812 568h16M812 548h16M812 528h16M812 508h16M832 508h16M832 528h16M832 548h16M832 568h16M832 588h16M832 608h16M832 628h16M852 628h16M852 608h16M852 588h16M852 568h16M852 548h16M852 528h16M852 508h16M872 508h16M872 528h16M872 548h16M872 568h16M872 588h16M872 608h16M872 628h16M892 628h16M892 608h16M892 588h16M892 568h16M892 548h16M892 528h16M892 508h16M912 508h16M912 528h16M912 548h16M912 568h16M912 588h16M912 608h16M912 628h16M932 628h16M932 608h16M932 588h16M932 568h16M932 548h16M932 528h16M932 508h16M952 508h16M952 528h16M952 548h16M952 568h16M952 588h16M952 608h16M952 628h16M972 628h16M972 608h16M972 588h16M972 568h16M972 548h16M972 528h16M972 508h16M992 508h16M992 528h16M992 548h16M992 568h16M992 588h16M992 608h16M992 628h16M1012 628h16M1012 608h16M1012 588h16M1012 568h16M1012 548h16M1012 528h16M1012 508h16M1032 508h16M1032 528h16M1032 548h16M1032 568h16M1032 588h16M1032 608h16M1032 628h16M1052 628h16M1052 608h16M1052 588h16M1052 568h16M1052 548h16M1052 528h16M1052 508h16M1072 508h16M1072 528h16M1072 548h16M1072 568h16M1072 588h16M1072 608h16M1072 628h16M1092 628h16M1092 608h16M1092 588h16M1092 568h16M1092 548h16M1092 528h16M1092 508h16M1112 508h16M1112 528h16M1112 548h16M1112 568h16" stroke="#24161a" stroke-width="16"/>
-<rect class="day287" x="892" y="560" width="16" height="16" rx="3" fill="#35171d"/>
-<rect class="day343" x="1052" y="560" width="16" height="16" rx="3" fill="#ede1cc"/>
-<rect class="day344" x="1052" y="540" width="16" height="16" rx="3" fill="#ede1cc"/>
-<rect class="day345" x="1052" y="520" width="16" height="16" rx="3" fill="#d3bda1"/>
-<rect class="day346" x="1052" y="500" width="16" height="16" rx="3" fill="#602934"/>
-<rect class="day350" x="1072" y="560" width="16" height="16" rx="3" fill="#ede1cc"/>
-<rect class="day351" x="1072" y="580" width="16" height="16" rx="3" fill="#50232a"/>
-<rect class="day352" x="1072" y="600" width="16" height="16" rx="3" fill="#d3bda1"/>
-<rect class="day353" x="1072" y="620" width="16" height="16" rx="3" fill="#d3bda1"/>
-<rect class="day354" x="1092" y="620" width="16" height="16" rx="3" fill="#d3bda1"/>
-<rect class="day358" x="1092" y="540" width="16" height="16" rx="3" fill="#d3bda1"/>
-<rect class="day359" x="1092" y="520" width="16" height="16" rx="3" fill="#ede1cc"/>
-<rect class="day360" x="1092" y="500" width="16" height="16" rx="3" fill="#ede1cc"/>
-<rect class="day361" x="1112" y="500" width="16" height="16" rx="3" fill="#ede1cc"/>
-<rect class="day362" x="1112" y="520" width="16" height="16" rx="3" fill="#602934"/>
-<rect class="day364" x="1112" y="560" width="16" height="16" rx="3" fill="#35171d"/>
-<path d="M1072 648v9H1108v-9" fill="none" stroke="#ede1cc" stroke-width="3"/><text x="68" y="723" fill="#ede1cc" text-anchor="start" font-size="36" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Longest streak · 7 days · Dec 9 – Dec 15</text>
-<text x="68" y="800" fill="#cabfba" text-anchor="start" font-size="34" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">2025-12-24 – 2026-12-23 · UTC</text>
+<rect width="720" height="1038" rx="20" fill="#FAF7F2"/>
+<rect x="3" y="3" width="714" height="1032" rx="20" fill="url(#m2-bg)" stroke="#8E1F36" stroke-opacity=".58" stroke-width="1.6"/>
+<rect x="5" y="5" width="710" height="1028" rx="19" fill="url(#m2-glow)"/>
+<path d="M32 336H688" stroke="#8E1F36" stroke-width="2"/>
+<text x="32" y="58" fill="#FFFFFF" text-anchor="start" font-size="37" font-family="Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif">Public contributions</text><rect x="31" y="86" width="321" height="108" rx="16" fill="#0B0407" stroke="#8E1F36" stroke-opacity=".58" stroke-width="1.6"/><text x="52" y="123" fill="#F3ECEE" text-anchor="start" font-size="25" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">CONTRIBUTIONS</text><text x="52" y="174" fill="#FFFFFF" text-anchor="start" font-size="48" font-family="Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif">472</text>
+<rect x="367" y="86" width="321" height="108" rx="16" fill="#0B0407" stroke="#8E1F36" stroke-opacity=".58" stroke-width="1.6"/><text x="388" y="123" fill="#F3ECEE" text-anchor="start" font-size="25" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">ACTIVE DAYS</text><text x="388" y="174" fill="#FFFFFF" text-anchor="start" font-size="48" font-family="Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif">16</text>
+<rect x="31" y="208" width="321" height="108" rx="16" fill="#0B0407" stroke="#8E1F36" stroke-opacity=".58" stroke-width="1.6"/><text x="52" y="245" fill="#F3ECEE" text-anchor="start" font-size="25" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">LONGEST STREAK</text><text x="52" y="296" fill="#FFFFFF" text-anchor="start" font-size="48" font-family="Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif">7</text>
+<rect x="367" y="208" width="321" height="108" rx="16" fill="#0B0407" stroke="#8E1F36" stroke-opacity=".58" stroke-width="1.6"/><text x="388" y="245" fill="#F3ECEE" text-anchor="start" font-size="25" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">BUSIEST DAY</text><text x="388" y="296" fill="#FFFFFF" text-anchor="start" font-size="48" font-family="Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif">108</text><text x="666" y="293" fill="#D45B72" text-anchor="end" font-size="22" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Dec 1</text>
+<path d="M664 554v84M635 376h25l-8 -8m8 8l-8 8M130 615h-28l8 -8m-8 8l8 8" stroke="#B9ADB1" stroke-width="2" fill="none" opacity=".74"/>
+<text x="106" y="380" fill="#B9ADB1" text-anchor="start" font-size="23" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Jan</text>
+<text x="216" y="380" fill="#B9ADB1" text-anchor="start" font-size="23" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Feb</text>
+<text x="304" y="380" fill="#B9ADB1" text-anchor="start" font-size="23" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Mar</text>
+<text x="392" y="380" fill="#B9ADB1" text-anchor="start" font-size="23" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Apr</text>
+<text x="480" y="380" fill="#B9ADB1" text-anchor="start" font-size="23" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">May</text>
+<text x="590" y="380" fill="#B9ADB1" text-anchor="start" font-size="23" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Jun</text>
+<text x="652" y="622" fill="#B9ADB1" text-anchor="end" font-size="23" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Jul</text>
+<text x="584" y="622" fill="#B9ADB1" text-anchor="end" font-size="23" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Aug</text>
+<text x="474" y="622" fill="#B9ADB1" text-anchor="end" font-size="23" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Sep</text>
+<text x="386" y="622" fill="#B9ADB1" text-anchor="end" font-size="23" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Oct</text>
+<text x="276" y="622" fill="#B9ADB1" text-anchor="end" font-size="23" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Nov</text>
+<text x="188" y="622" fill="#B9ADB1" text-anchor="end" font-size="23" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Dec</text><text x="73" y="438" fill="#B9ADB1" text-anchor="end" font-size="21" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Mon</text><text x="73" y="482" fill="#B9ADB1" text-anchor="end" font-size="21" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Wed</text><text x="73" y="526" fill="#B9ADB1" text-anchor="end" font-size="21" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Fri</text><text x="73" y="680" fill="#B9ADB1" text-anchor="end" font-size="21" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Mon</text><text x="73" y="724" fill="#B9ADB1" text-anchor="end" font-size="21" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Wed</text><text x="73" y="768" fill="#B9ADB1" text-anchor="end" font-size="21" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Fri</text>
+<path d="M84 476h16M84 498h16M84 520h16M84 542h16M106 542h16M106 520h16M106 498h16M106 476h16M106 454h16M106 432h16M106 410h16M128 410h16M128 432h16M128 454h16M128 476h16M128 498h16M128 520h16M128 542h16M150 542h16M150 520h16M150 498h16M150 476h16M150 454h16M150 432h16M150 410h16M172 410h16M172 432h16M172 454h16M172 476h16M172 498h16M172 520h16M172 542h16M194 542h16M194 520h16M194 498h16M194 476h16M194 454h16M194 432h16M194 410h16M216 410h16M216 432h16M216 454h16M216 476h16M216 498h16M216 520h16M216 542h16M238 542h16M238 520h16M238 498h16M238 476h16M238 454h16M238 432h16M238 410h16M260 410h16M260 432h16M260 454h16M260 476h16M260 498h16M260 520h16M260 542h16M282 542h16M282 520h16M282 498h16M282 476h16M282 454h16M282 432h16M282 410h16M304 410h16M304 432h16M304 454h16M304 476h16M304 498h16M304 520h16M304 542h16M326 542h16M326 520h16M326 498h16M326 476h16M326 454h16M326 432h16M326 410h16M348 410h16M348 432h16M348 454h16M348 476h16M348 498h16M348 520h16M348 542h16M370 542h16M370 520h16M370 498h16M370 476h16M370 454h16M370 432h16M370 410h16M392 410h16M392 432h16M392 454h16M392 476h16M392 498h16M392 520h16M392 542h16M414 542h16M414 520h16M414 498h16M414 476h16M414 454h16M414 432h16M414 410h16M436 410h16M436 432h16M436 454h16M436 476h16M436 498h16M436 520h16M436 542h16M458 542h16M458 520h16M458 498h16M458 476h16M458 454h16M458 432h16M458 410h16M480 410h16M480 432h16M480 454h16M480 476h16M480 498h16M480 520h16M480 542h16M502 542h16M502 520h16M502 498h16M502 476h16M502 454h16M502 432h16M502 410h16M524 410h16M524 432h16M524 454h16M524 476h16M524 498h16M524 520h16M524 542h16M546 542h16M546 520h16M546 498h16M546 476h16M546 454h16M546 432h16M546 410h16M568 410h16M568 432h16M568 454h16M568 476h16M568 498h16M568 520h16M568 542h16M590 542h16M590 520h16M590 498h16M590 476h16M590 454h16M590 432h16M590 410h16M612 410h16M612 432h16M612 454h16M612 476h16M612 498h16M612 520h16M612 542h16M634 542h16M634 520h16M634 498h16M634 476h16M634 454h16M634 432h16M634 410h16M656 410h16M656 432h16M656 454h16M656 476h16M656 498h16M656 520h16M656 542h16M656 784h16M656 762h16M656 740h16M656 718h16M656 696h16M656 674h16M656 652h16M634 652h16M634 674h16M634 696h16M634 718h16M634 740h16M634 762h16M634 784h16M612 784h16M612 762h16M612 740h16M612 718h16M612 696h16M612 674h16M612 652h16M590 652h16M590 674h16M590 696h16M590 718h16M590 740h16M590 762h16M590 784h16M568 784h16M568 762h16M568 740h16M568 718h16M568 696h16M568 674h16M568 652h16M546 652h16M546 674h16M546 696h16M546 718h16M546 740h16M546 762h16M546 784h16M524 784h16M524 762h16M524 740h16M524 718h16M524 696h16M524 674h16M524 652h16M502 652h16M502 674h16M502 696h16M502 718h16M502 740h16M502 762h16M502 784h16M480 784h16M480 762h16M480 740h16M480 718h16M480 696h16M480 674h16M480 652h16M458 652h16M458 674h16M458 696h16M458 718h16M458 740h16M458 762h16M458 784h16M436 784h16M436 762h16M436 740h16M436 718h16M436 696h16M436 674h16M436 652h16M414 652h16M414 674h16M414 696h16M414 718h16M414 740h16M414 762h16M414 784h16M392 784h16M392 762h16M392 740h16M392 718h16M392 696h16M392 674h16M392 652h16M370 652h16M370 674h16M370 696h16M370 718h16M370 740h16M370 762h16M370 784h16M348 784h16M348 762h16M348 740h16M348 718h16M348 696h16M348 674h16M348 652h16M326 652h16M326 674h16M326 696h16M326 718h16M326 740h16M326 762h16M326 784h16M304 784h16M304 762h16M304 740h16M304 718h16M304 696h16M304 674h16M304 652h16M282 652h16M282 674h16M282 696h16M282 718h16M282 740h16M282 762h16M282 784h16M260 784h16M260 762h16M260 740h16M260 718h16M260 696h16M260 674h16M260 652h16M238 652h16M238 674h16M238 696h16M238 718h16M238 740h16M238 762h16M238 784h16M216 784h16M216 762h16M216 740h16M216 718h16M216 696h16M216 674h16M216 652h16M194 652h16M194 674h16M194 696h16M194 718h16M194 740h16M194 762h16M194 784h16M172 784h16M172 762h16M172 740h16M172 718h16M172 696h16M172 674h16M172 652h16M150 652h16M150 674h16M150 696h16M150 718h16M150 740h16M150 762h16M150 784h16M128 784h16M128 762h16M128 740h16M128 718h16M128 696h16M128 674h16M128 652h16M106 652h16M106 674h16M106 696h16M106 718h16" stroke="#1F0911" stroke-width="16"/>
+<rect class="day287" x="348" y="710" width="16" height="16" rx="2" fill="#3A0B17"/>
+<rect class="day343" x="172" y="710" width="16" height="16" rx="2" fill="#D45B72"/>
+<rect class="day344" x="172" y="688" width="16" height="16" rx="2" fill="#D45B72"/>
+<rect class="day345" x="172" y="666" width="16" height="16" rx="2" fill="#B8334E"/>
+<rect class="day346" x="172" y="644" width="16" height="16" rx="2" fill="#8E1F36"/>
+<rect class="day350" x="150" y="710" width="16" height="16" rx="2" fill="#D45B72"/>
+<rect class="day351" x="150" y="732" width="16" height="16" rx="2" fill="#5E1225"/>
+<rect class="day352" x="150" y="754" width="16" height="16" rx="2" fill="#B8334E"/>
+<rect class="day353" x="150" y="776" width="16" height="16" rx="2" fill="#B8334E"/>
+<rect class="day354" x="128" y="776" width="16" height="16" rx="2" fill="#B8334E"/>
+<rect class="day358" x="128" y="688" width="16" height="16" rx="2" fill="#B8334E"/>
+<rect class="day359" x="128" y="666" width="16" height="16" rx="2" fill="#D45B72"/>
+<rect class="day360" x="128" y="644" width="16" height="16" rx="2" fill="#D45B72"/>
+<rect class="day361" x="106" y="644" width="16" height="16" rx="2" fill="#D45B72"/>
+<rect class="day362" x="106" y="666" width="16" height="16" rx="2" fill="#8E1F36"/>
+<rect class="day364" x="106" y="710" width="16" height="16" rx="2" fill="#D45B72"/>
+<path d="M128 802v9H166v-9" fill="none" stroke="#F3ECEE" stroke-width="3"/><text x="32" y="858" fill="#F3ECEE" text-anchor="start" font-size="23" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Longest streak · 7 days · Dec 9 – Dec 15</text><text x="32" y="904" fill="#B9ADB1" text-anchor="start" font-size="23" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Less</text><rect x="109" y="882" width="26" height="26" rx="4" fill="#1F0911" stroke="#8C7E83" stroke-opacity=".4"/><rect x="144" y="882" width="26" height="26" rx="4" fill="#3A0B17" stroke="#8C7E83" stroke-opacity=".4"/><rect x="179" y="882" width="26" height="26" rx="4" fill="#5E1225" stroke="#8C7E83" stroke-opacity=".4"/><rect x="214" y="882" width="26" height="26" rx="4" fill="#8E1F36" stroke="#8C7E83" stroke-opacity=".4"/><rect x="249" y="882" width="26" height="26" rx="4" fill="#B8334E" stroke="#8C7E83" stroke-opacity=".4"/><rect x="284" y="882" width="26" height="26" rx="4" fill="#D45B72" stroke="#8C7E83" stroke-opacity=".4"/><text x="331" y="904" fill="#B9ADB1" text-anchor="start" font-size="23" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">More</text>
+<text x="32" y="955" fill="#F3ECEE" text-anchor="start" font-size="23" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">2025-12-24 – 2026-12-23 · UTC</text>
+<text x="688" y="904" fill="#B9ADB1" text-anchor="end" font-size="20" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">GitHub · Taha-67</text>
+<text x="32" y="996" fill="#B9ADB1" text-anchor="start" font-size="22" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Updated 2026-12-23 11:35 UTC</text>
 
 </svg>
