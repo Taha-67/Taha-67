@@ -8,7 +8,7 @@ export function toolkit(inventory) {
     ['Development & testing',[...items(8),...items(12)]],
     ['Video & photography',[...items(1),...items(3)]],
     ['UI/UX, motion & 3D',[...items(5),...items(7)]],
-    ['Creative AI',items(9),'Exploring video, voice and media tools'],
+    ['Creative AI',items(9)],
     ['AI & automation',[...items(13),...items(15)]],
     ['Productivity & collaboration',items(11)],
     ['Computer science',items(10)],
