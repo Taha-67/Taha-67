@@ -65,9 +65,9 @@ function render(theme, animated, mobile) {
   const y=(row,col=0)=>top+(mobile&&col>=27?242:0)+row*(mobile?22:19.8);
   const label = (cx,cy,size,s,fill='#B9ADB1',anchor='start',font=mono) =>
     `<text x="${cx}" y="${cy}" fill="${fill}" text-anchor="${anchor}" font-size="${size}" font-family="${font}">${s}</text>`;
-  const intro = mobile?label(32,58,37,'Public contributions','#FFFFFF','start',serif):label(56,mobile?78:78,mobile?46:32,'Public contributions', '#FFFFFF','start',serif)+
-    label(56,mobile?146:126,mobile?33:20,'Each square is one day.')+
-    label(56,mobile?194:159,mobile?33:20,'Brightness tracks the count.');
+  const intro = mobile
+    ? label(32,58,37,'Public contributions','#FFFFFF','start',serif)
+    : label(56,104,38,'Public contributions','#FFFFFF','start',serif);
   const stats = metrics.map(([name,value],i)=>{
     const left = mobile ? 31+336*(i%2) : 473+350*(i%2);
     const base = mobile ? 86+122*Math.floor(i/2) : 34+110*Math.floor(i/2);
@@ -154,7 +154,7 @@ ${months.join('\n')}${weekdays}
 <path d="${grid.join('')}" stroke="#1F0911" stroke-width="16"/>
 ${active.join('\n')}
 ${marker}${legend}
-${label(mobile?32:56,mobile?955:207,mobile?23:19,year.startDate+' – '+year.endDate+' · UTC','#F3ECEE')}
+${label(mobile?32:56,mobile?955:156,mobile?23:20,year.startDate+' – '+year.endDate+' · UTC','#F3ECEE')}
 ${label(mobile?688:56,mobile?904:h-42,20,mobile?'GitHub · Taha-67':source,'#B9ADB1',mobile?'end':'start')}
 ${label(mobile?32:1144,h-42,mobile?22:20,'Updated '+stamp,'#B9ADB1',mobile?'start':'end')}
 ${animated?snake.join('\n'):''}
