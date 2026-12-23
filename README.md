@@ -132,11 +132,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Taha-67"><img src="https://img.shields.io/badge/GitHub-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&logo=github" alt="GitHub Taha-67"></a>
-  <a href="https://taha-67.github.io/Taha-67/"><img src="https://img.shields.io/badge/Portfolio-8E1F36?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=8E1F36" alt="Portfolio"></a>
-  <a href="https://taha-67.github.io/Taha-67/resume/"><img src="https://img.shields.io/badge/R%C3%A9sum%C3%A9-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=5E1225" alt="Résumé"></a>
-  <a href="https://www.instagram.com/__taha88__/"><img src="https://img.shields.io/badge/Instagram-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=5E1225" alt="Instagram @__taha88__"></a>
-  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=07md.taha07%40gmail.com"><img src="https://img.shields.io/badge/Gmail-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=5E1225" alt="Compose in Gmail to 07md.taha07@gmail.com"></a>
+  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=07md.taha07%40gmail.com"><img src="./assets/connect-gmail.svg" width="247" alt="Compose in Gmail to 07md.taha07@gmail.com"></a>
+  <a href="https://github.com/Taha-67"><img src="./assets/connect-github.svg" width="146" alt="GitHub Taha-67"></a>
+  <a href="https://www.instagram.com/__taha88__/"><img src="./assets/connect-instagram.svg" width="165" alt="Instagram @__taha88__"></a>
+  <a href="https://taha-67.github.io/Taha-67/"><img src="./assets/connect-portfolio.svg" width="143" alt="Portfolio"></a>
+  <a href="https://taha-67.github.io/Taha-67/resume/"><img src="./assets/connect-resume.svg" width="161" alt="Résumé"></a>
 </p>
 
 <p align="center">

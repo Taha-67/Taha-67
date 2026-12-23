@@ -2,6 +2,10 @@ README application marks used for identification. Original colours retained.
 All trademarks belong to their respective owners. No affiliation is implied.
 The payloads in profile-marks.json are base64 representations of the source files.
 
+https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/nav__dm__veo__large.svg
+https://raw.githubusercontent.com/pheralb/svgl/main/static/library/gmail.svg
+https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png (scaled to 128px)
+
 Blackmagic Design / DaVinci Resolve (App Store icon, app 571213070)
 https://apps.apple.com/us/app/davinci-resolve/id571213070
 https://openjfx.io/images/javafx.png
