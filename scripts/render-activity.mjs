@@ -13,8 +13,7 @@ function getFlagValue(flag) {
 
 const defaultIn = fileURLToPath(new URL('../site/data/contributions.json', import.meta.url));
 const defaultOut = fileURLToPath(new URL('../assets', import.meta.url));
-const preview = join(defaultOut, 'preview-contributions.json');
-const inputPath = resolve(getFlagValue('--in') ?? (existsSync(preview) ? preview : defaultIn));
+const inputPath = resolve(getFlagValue('--in') ?? defaultIn);
 const outputDir = resolve(getFlagValue('--out') ?? defaultOut);
 
 const snapshot = JSON.parse(readFileSync(inputPath, 'utf8'));

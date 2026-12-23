@@ -30,9 +30,7 @@ function getFlagValue(flag) {
   return idx === -1 ? undefined : args[idx + 1];
 }
 
-const preview = join(REPO_ROOT, 'assets/preview-contributions.json');
-const snapshotPath = resolve(getFlagValue('--snapshot') ??
-  (!args.includes('--dist-only') && existsSync(preview) ? preview : join(REPO_ROOT, 'site/data/contributions.json')));
+const snapshotPath = resolve(getFlagValue('--snapshot') ?? join(REPO_ROOT, 'site/data/contributions.json'));
 const assetsDir = resolve(getFlagValue('--assets') ?? join(REPO_ROOT, 'assets'));
 const assetsOnly = args.includes('--assets-only');
 const distOnly = args.includes('--dist-only');
