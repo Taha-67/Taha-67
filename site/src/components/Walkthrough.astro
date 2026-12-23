@@ -1,0 +1,70 @@
+---
+interface Props { gym?: boolean }
+const {gym=false} = Astro.props;
+const stages = gym ? [
+  ['Renew','Member record','Choose a member and renew their plan on the desktop.','JavaFX'],
+  ['Payment','Fee recorded','Record the fee locally, even during a network outage.','SQLite'],
+  ['Storage','Encrypted workspace','The native app supports encryption and key recovery. The browser demo uses fictional data.','Native app']
+] : [
+  ['Search','Command search','Ctrl + K finds #topics, @members and discussions, including short queries like C++.','Ctrl + K'],
+  ['Navigate','Open a discussion','Use the arrow keys to move through results and Enter to open a discussion.','Keyboard'],
+  ['Replies','Branching replies','A removed comment keeps its place so replies remain attached to the right branch.','Parent ID']
+];
+const key = gym ? 'workspace' : 'discussion';
+---
+<div class="flow-panel" role="group" aria-label={gym?'GymStack walkthrough':'ThreadHub walkthrough'}>
+  <div class="flow-choices" hidden>
+    {stages.map(([name],i)=><button type="button" aria-pressed={i===0?'true':'false'} aria-controls={key+i}>{name}</button>)}
+  </div>
+  {stages.map(([,title,description,tag],i)=>
+    <div class="flow-state" id={key+i}>
+      <svg viewBox="0 0 104 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        {gym ? <g>
+          <rect x="10" y="10" width="84" height="80" rx="10"/>
+          <path d="M10 30H94M24 20H42"/>
+          {[43,60,77].map((y,n)=><path class:list={{active:n===i}} d={`M24 ${y}h8m10 0h38`} stroke-width="4" stroke-linecap="round"/>)}
+        </g> : <g>
+          <path d="M15 19V72Q15 85 28 85H56M15 29Q15 49 31 49H54"/>
+          <path class="active" d={['M15 19H90','M15 19V32Q15 49 30 49H89','M15 19V72Q15 85 28 85H89'][i]} pathLength="100"/>
+          {[16,49,85].map((y,n)=><rect x={n?44:7} y={y-9} width={n?52:88} height="18" rx="8" fill={n===i?'#8e1f36':'#14060b'}/>)}
+        </g>}
+      </svg>
+      <div><small>{tag}</small><strong>{title}</strong><p>{description}</p></div>
+    </div>)}
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.flow-panel').forEach(panel=>{
+    const buttons=[...panel.querySelectorAll('button')];
+    const states=panel.querySelectorAll<HTMLElement>('.flow-state');
+    let current=0, timer=0;
+    function select(i:number) {
+      current=i;
+      buttons.forEach((button,j)=>{
+        button.setAttribute('aria-pressed',String(i===j));
+        states[j].hidden=i!==j;
+      });
+    }
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+    let visible=false;
+    function schedule(){
+      clearInterval(timer);
+      if(visible && !document.hidden && !reduce.matches && !panel.matches(':focus-within,:hover')){
+        timer=window.setInterval(()=>select((current+1)%buttons.length),3600);
+      }
+    }
+    buttons.forEach((b,i)=>{
+      b.addEventListener('click',()=>select(i));
+      b.addEventListener('focus',()=>select(i));
+      b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')select(i)});
+    });
+    panel.addEventListener('focusin',schedule);
+    panel.addEventListener('focusout',()=>requestAnimationFrame(schedule));
+    panel.addEventListener('pointerenter',()=>clearInterval(timer));
+    panel.addEventListener('pointerleave',schedule);
+    document.addEventListener('visibilitychange',schedule);
+    reduce.addEventListener('change',schedule);
+    select(0);
+    panel.querySelector<HTMLElement>('.flow-choices')!.hidden=false;
+    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(panel);
+  });
+</script>

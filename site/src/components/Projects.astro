@@ -1,15 +1,19 @@
 ---
+import Walkthrough from './Walkthrough.astro';
 import { PROJECTS, withBase } from '../data/site';
 ---
 <section class="wrap chapter projects" id="projects" data-motion-phase="07a">
   <p class="index"><span>03</span></p>
   <h2>Projects</h2>
   <article class="product gym">
+    <div class="showcase">
     <figure>
       <button class="enlarge" type="button" aria-haspopup="dialog">
       <img src={withBase('art/gymstack-dashboard.webp')} width="1280" height="701" alt="GymStack desktop dashboard with membership and revenue summaries" loading="lazy" />
       </button>
     </figure>
+    <Walkthrough gym />
+    </div>
     <div>
       <h3><img src={withBase('art/gymstack-mark.svg')} alt="" width="44" height="44" />GymStack</h3>
       <p class="tools">Java · JavaFX · SQLite · v2.0.0</p>
@@ -41,11 +45,14 @@ import { PROJECTS, withBase } from '../data/site';
     </div>
   </article>
   <article class="product forum">
+    <div class="showcase">
     <figure>
       <button class="enlarge" type="button" aria-haspopup="dialog">
       <img src={withBase('art/threadhub.webp')} width="1280" height="800" alt="ThreadHub community feed with discussions grouped by category" loading="lazy" />
       </button>
     </figure>
+    <Walkthrough />
+    </div>
     <div>
       <h3><img src={withBase('art/threadhub-mark.svg')} alt="" width="44" height="44" />ThreadHub</h3>
       <p class="tools">PHP 8.3 · PDO · MariaDB · JavaScript · v2.0.0</p>
