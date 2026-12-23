@@ -1,3 +1,4 @@
+import {workflow} from './workflow.mjs';
 import {readFileSync, writeFileSync} from 'node:fs';
 import {text,label,ink,white,rose,soft,dust,signal,group,dot,frame,beacon,scene} from './bordeaux.mjs';
 
@@ -99,11 +100,14 @@ for (const mobile of [false,true]){
        label(32,181,'6 skipped',22)+signal('M32 213H538')+
        text(32,268,25,'Two-device sync, live Wear transfer','body',ink)+
        text(32,306,25,'and spoken TalkBack remain unverified.','body',ink))):'';
+    if(!upstream){
+      save('project-'+file,name+' · '+kind,start+(mobile?654:287),
+        title+preview+group(0,start-(mobile?0:32),workflow(file==='gymstack',mobile)));
+      return;
+    }
     // Trace above the desktop steps so the panels never eclipse a moving pulse.
     const route=mobile?'M50 63V361':'M54 -27H1146';
     const symbols={
-      gymstack:['M2 34Q2 15 18 15T34 34M18 15a7 7 0 1 1 .1 0','M0 5H36V31H0ZM0 13H36M7 24h10','M2 8C2 -1 34 -1 34 8S2 17 2 8V30C2 39 34 39 34 30V8M2 19C2 28 34 28 34 19'],
-      threadhub:['M24 24a13 13 0 1 1 .1 0L36 36','M1 3H35V25H15L6 34V25H1ZM8 11H27M8 17H22','M2 2H22M7 2V29H34M7 15H29M24 10l6 5-6 5M29 24l6 5-6 5'],
       gymmane:['M1 18l11 11L34 6','M6 1V35M30 2Q30 18 6 22M0 8l6-6 6 6','M18 1l5 11 12 2-9 8 2 13-10-6-10 6 2-13-9-8 12-2Z']
     };
     const flow=group(0,upstream&&!mobile?449:start,signal(route,0,3.6)+
@@ -121,10 +125,10 @@ for (const mobile of [false,true]){
   }
   showcase('gymstack','GymStack','01   /   DESKTOP     v2.0.0','gymstack-mark.svg',
     ['Gym staff can renew memberships','and record fees without a connection.','Each gym has its own encrypted','workspace on the desktop.'],
-    'Java · JavaFX · SQLite',[['MEMBERS','Find a member'],['BILLING','Record a payment'],['LOCAL STORAGE','Save to SQLite']]);
+    'Java · JavaFX · SQLite');
   showcase('threadhub','ThreadHub','02   /   WEB     v2.0.0','threadhub-mark.svg',
     ['Search by topic or member, then','follow a thread of nested replies.','If a moderator removes a comment,','its replies stay in the discussion.'],
-    'PHP 8.3 · PDO · MariaDB · JavaScript',[['COMMAND SEARCH','Find a topic'],['DISCUSSION','Open a thread'],['NESTED REPLIES','↳ Reply in context']]);
+    'PHP 8.3 · PDO · MariaDB · JavaScript');
   showcase('gymmane','GymMane','03   /   UPSTREAM CONTRIBUTION','gymmane-icon.webp',
     ['I added optional muscle tags without','changing historical workout totals.','The maintainer acknowledged my','contribution in the v2.9.0 release.'],
     '154 targets · 419 reviewed defaults',[['ISSUE #442','Design accepted'],['PULL REQUEST #590','Changes merged'],['RELEASE CREDIT','GymMane v2.9.0']]);
