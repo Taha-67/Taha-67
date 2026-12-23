@@ -52,8 +52,8 @@
   --rule: var(--border-subtle);
   --wine: var(--crimson-1);
   --action: var(--crimson-3);
-  --crimson: #c4a159;
-  --focus: #e0c58e;
+  --crimson: #d3bda1;
+  --focus: #ede1cc;
 
   --gutter: clamp(20px, 6vw, 100px);
   --section: clamp(54px, 6.6vw, 104px);
@@ -207,7 +207,7 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
   background: linear-gradient(150deg, #652d37, #602934);
   box-shadow: inset 0 1px #fff2, 0 8px 32px #60293433;
 }
-.actions .button:hover { border-color: #e0c58e; }
+.actions .button:hover { border-color: #ede1cc; }
 .portrait {
   position: relative;
   isolation: isolate;

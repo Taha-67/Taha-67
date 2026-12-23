@@ -111,7 +111,7 @@ body:has(.mobile-drawer:not([hidden])) { overflow: hidden; }
   height: 7px;
   border-radius: 50%;
   transform: translate(-50%, -50%);
-  background: #c4a159;
+  background: #c6b092;
 }
 .orbit::after { left: 100%; width: 4px; height: 4px; }
 .technologies-strip {
