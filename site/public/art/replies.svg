@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" fill="none" role="img">
   <title>ThreadHub reply ancestry and role check</title>
   <style>
-    text { fill:#f6f1e8; font:14px "Courier New",monospace }
-    .note { font-size:12px; fill:#c7bcb1; letter-spacing:.5px }
+    text { fill:#f3ecee; font:14px "Courier New",monospace }
+    .note { font-size:12px; fill:#b9adb1; letter-spacing:.5px }
     .node { stroke:#724743; fill:#1d0e15 }
-    .icon { stroke:#f6f1e8; stroke-width:1.5; stroke-linejoin:round; stroke-linecap:round }
+    .icon { stroke:#f3ecee; stroke-width:1.5; stroke-linejoin:round; stroke-linecap:round }
     .wire { stroke:#784440; stroke-width:1.6; stroke-linejoin:round }
-    .packet { stroke:#d3bda1; stroke-width:3; stroke-dasharray:13 87; stroke-linecap:round }
+    .packet { stroke:#f3ecee; stroke-width:3; stroke-dasharray:13 87; stroke-linecap:round }
     @media (prefers-reduced-motion: no-preference) {
       @keyframes send { from { stroke-dashoffset:10 } to { stroke-dashoffset:-90 } }
-      @keyframes pulse { 0%,100% { fill:#61303a } 45% { fill:#d3bda1 } }
+      @keyframes pulse { 0%,100% { fill:#61303a } 45% { fill:#f3ecee } }
       .packet { animation:send 1.6s linear infinite }
       .gate { animation:pulse 1.6s ease-in-out infinite }
       .late { animation-delay:-.95s }

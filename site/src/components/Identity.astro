@@ -1,5 +1,6 @@
 ---
-import { PROFILE, SKILL_MARKS, withBase } from '../data/site';
+import { PROFILE, withBase } from '../data/site';
+import Brand from './Brand.astro';
 const navItems = [
   { href: '#about', label: 'About' },
   { href: '#activity', label: 'Activity' },
@@ -35,8 +36,12 @@ const navItems = [
   <a href={withBase('resume/')}>Résumé</a>
 </div>
 <section class="wrap identity" aria-labelledby="name" data-motion-phase="07a">
+  <svg class="filament" aria-hidden="true">
+    <path fill="none" stroke="#8e1f36" stroke-width="1.4" />
+    <path pathLength="100" fill="none" stroke="white" stroke-linecap="round" stroke-width="3" stroke-dasharray=".45 99.55" />
+  </svg>
   <div>
-    <h1 id="name">Mohammed <em>Taha</em></h1>
+    <h1 id="name">Mohammed <em><span>Taha</span></em></h1>
     <p>{PROFILE.title}</p>
     <div class="actions">
       <a class="button primary" href="#projects">Projects
@@ -49,6 +54,9 @@ const navItems = [
   </div>
   <div class="portrait" aria-hidden="true">
     <span class="orbit outer"></span><span class="orbit inner"></span>
+    {['Git','PHP','Flutter','DaVinci Resolve','Dart','Java'].map((name,i)=>
+      <span class="satellite" style={`--bearing:${60*i}deg;--wait:-${i*.78}s`}><span><Brand name={name}/>{name}</span></span>
+    )}
     <img src={withBase('art/mt.webp')} alt="" width="768" height="768" fetchpriority="high" />
   </div>
 </section>
@@ -56,7 +64,7 @@ const navItems = [
   <div class="ticker">
     {[0,1].map(() => <div>
       {['Java','PHP','Dart','TypeScript','DaVinci Resolve','Adobe Premiere Pro','Figma','Python','Flutter','Astro','Blender','Adobe Lightroom','Git','Playwright'].map(name =>
-        <span><i style={`--logo:url('${withBase('marks/'+SKILL_MARKS[name]+'.svg')}')`}></i>{name}</span>)}
+        <span><Brand name={name} />{name}</span>)}
     </div>)}
   </div>
 </div>

@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 320" fill="none">
   <title>Interface, logic and storage planes</title>
   <style>
-    .label { font:13px monospace; letter-spacing:1px; fill:#d8cabe }
+    .label { font:13px monospace; letter-spacing:1px; fill:#f3ecee }
     .sheet { fill:url(#ink); stroke:#913044 }
-    .trace { stroke:#c3a582; stroke-width:2; stroke-dasharray:16 84 }
+    .trace { stroke:#f3ecee; stroke-width:2; stroke-dasharray:16 84 }
     @media (prefers-reduced-motion:no-preference) {
       @keyframes transmit { to { stroke-dashoffset:-100 } }
       @keyframes read { 50% { transform: translateY(-6px) } }
@@ -39,8 +39,8 @@
     <use href="#plane" class="sheet"/>
     <path stroke="#844a44" d="M30 93l161 75 139-71" transform="translate(0 6)"/>
     <path stroke="#993044" d="M67 76l159 74M94 62l56 26M109 55l56 26M124 48l28 13"/>
-    <path stroke="#f6f1e8" stroke-width="2" d="M193 72l-30 3 7 15m64 13 31-3-8-15M235 72l-46 35"/>
-    <circle cx="80" cy="97" r="4" fill="#c3a582"/>
+    <path stroke="#f3ecee" stroke-width="2" d="M193 72l-30 3 7 15m64 13 31-3-8-15M235 72l-46 35"/>
+    <circle cx="80" cy="97" r="4" fill="#f3ecee"/>
   </g>
-  <path stroke="#c3a582" d="M15 13h12m-6-6v12M418 302h12m-6-6v12"/>
+  <path stroke="#f3ecee" d="M15 13h12m-6-6v12M418 302h12m-6-6v12"/>
 </svg>

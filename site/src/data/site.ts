@@ -132,7 +132,11 @@ export interface ContributionSnapshot {
   days: ContributionDay[];
 }
 
-export const snapshot = rawSnapshot as ContributionSnapshot;
+// Only opt-in review builds share the README preview. Pages still uses its own daily data.
+const review = import.meta.env.MODE === 'review'
+  ? Object.values(import.meta.glob('../../../assets/preview-*.json', {eager:true, import:'default'}))[0]
+  : undefined;
+export const snapshot = (review ?? rawSnapshot) as ContributionSnapshot;
 
 export function levelForCount(count: number): 0 | 1 | 2 | 3 | 4 {
   if (count <= 0) return 0;

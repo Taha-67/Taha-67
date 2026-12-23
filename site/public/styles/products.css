@@ -20,8 +20,8 @@
   border: 1px solid var(--border-strong);
   border-radius: clamp(14px,1.6vw,24px);
   background:
-    radial-gradient(ellipse at 28% 0%, #f6ecda14, transparent 65%),
-    linear-gradient(135deg,#28151a,#190d10);
+    radial-gradient(ellipse at 28% 0%, #ffe0e814, transparent 65%),
+    linear-gradient(135deg,#16080d,#080305);
   box-shadow: inset 0 1px 0 #fff2, inset 0 -1px 0 #0008, 0 20px 60px #0009;
 }
 .product figure::before {
@@ -29,15 +29,15 @@
   position: absolute;
   inset: -15%;
   z-index: -1;
-  background: radial-gradient(ellipse at 55% 45%, #35171d99, transparent 69%);
+  background: radial-gradient(ellipse at 55% 45%, #3a0b1799, transparent 69%);
 }
-.forum figure { background: radial-gradient(ellipse at 75% 12%, #35171d, transparent 80%), var(--surface-1); }
+.forum figure { background: radial-gradient(ellipse at 75% 12%, #3a0b17, transparent 80%), var(--surface-1); }
 .product figure img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 7px;
-  box-shadow: 0 0 0 1px #f4efe634, 0 12px 26px #000b, 0 0 35px #60293433;
+  box-shadow: 0 0 0 1px #f3ecee34, 0 12px 26px #000b, 0 0 35px #8e1f3633;
 }
 @media (min-width: 881px) {
   .product:has(details[open]) figure { position: sticky; top: 96px; align-self: start; }
@@ -75,7 +75,7 @@
   border-radius: 22px;
   border: 1px solid var(--rule);
   box-shadow: inset 0 1px #fff1, 0 12px 36px #0006;
-  background: radial-gradient(ellipse at top left, #35171d80, transparent 64%),var(--surface-1);
+  background: radial-gradient(ellipse at top left, #3a0b1780, transparent 64%),var(--surface-1);
 }
 .upstream h3 { font-size: clamp(1.9rem, 3.1vw, 3.2rem); margin-bottom: 24px; }
 .upstream h3 img {

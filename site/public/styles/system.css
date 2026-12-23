@@ -29,20 +29,20 @@
   color-scheme: dark;
 
   /* Obsidian Bordeaux */
-  --bg-canvas: #10090b;
-  --surface-1: #190d10;
-  --surface-2: #201015;
-  --surface-3: #28151a;
-  --border-subtle: rgba(246,236,218,0.08);
-  --border-strong: rgba(246,236,218,0.13);
-  --crimson-1: #35171d;
-  --crimson-2: #50232a;
-  --crimson-3: #602934;
-  --crimson-4: #764039;
-  --ink-primary: #f4efe6;
-  --ink-secondary: #cabfba;
-  --ink-muted: #aa9c95;
-  --ink-mono: #f4efe6;
+  --bg-canvas: #020102;
+  --surface-1: #080305;
+  --surface-2: #0e0609;
+  --surface-3: #16080d;
+  --border-subtle: rgba(255,224,232,0.08);
+  --border-strong: rgba(255,224,232,0.13);
+  --crimson-1: #3a0b17;
+  --crimson-2: #5e1225;
+  --crimson-3: #8e1f36;
+  --crimson-4: #b8334e;
+  --ink-primary: #f3ecee;
+  --ink-secondary: #b9adb1;
+  --ink-muted: #b9adb1;
+  --ink-mono: #f3ecee;
 
   /* Semantic colors */
   --paper: var(--ink-primary);
@@ -52,8 +52,8 @@
   --rule: var(--border-subtle);
   --wine: var(--crimson-1);
   --action: var(--crimson-3);
-  --crimson: #d3bda1;
-  --focus: #ede1cc;
+  --crimson: #f3ecee;
+  --focus: #ffffff;
 
   --gutter: clamp(20px, 6vw, 100px);
   --section: clamp(54px, 6.6vw, 104px);
@@ -85,8 +85,8 @@ h2 { font-size: clamp(2rem, 5.5vw, 5rem); text-wrap: balance; }
   isolation: isolate;
   overflow-x: clip;
   background:
-    radial-gradient(ellipse 70% 680px at 80% 300px,#33161f,transparent),
-    linear-gradient(163deg,#170d10,#281219 21%,#140b0e 39%,#271219 60%,#150b0f 80%,#281318);
+    radial-gradient(ellipse 82% 820px at 72% 300px,#220811,#0c0407 52%,#02010200),
+    repeating-linear-gradient(165deg,#020102,#14060b 550px,#220811 960px,#0c0407 1560px,#020102 2200px);
 }
 .portfolio .index {
   gap: 16px;
@@ -142,7 +142,7 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
   border-bottom: 1px solid var(--rule);
   width: 100%;
   padding-inline: max(var(--gutter), (100% - 1220px) / 2);
-  background: rgba(19,9,12,.84);
+  background: rgba(8,3,5,.82);
   backdrop-filter: blur(22px);
 }
 .mast a, .button { text-decoration: none; }
@@ -204,16 +204,16 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
   box-shadow: inset 0 1px #fff1, 0 8px 28px #0004;
 }
 .actions .primary {
-  background: linear-gradient(150deg, #652d37, #602934);
-  box-shadow: inset 0 1px #fff2, 0 8px 32px #60293433;
+  background: linear-gradient(150deg, #a62641, #8e1f36);
+  box-shadow: inset 0 1px #fff2, 0 8px 32px #8e1f3633;
 }
-.actions .button:hover { border-color: #ede1cc; }
+.actions .button:hover { border-color: #ffffff; }
 .portrait {
   position: relative;
   isolation: isolate;
   display: grid;
   place-items: center;
-  width: min(92%, 484px);
+  width: min(80%, 430px);
   justify-self: center;
   aspect-ratio: 1;
 }
@@ -226,17 +226,12 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
   inset: -38%;
   z-index: -2;
   background:
-    linear-gradient(#f6ecda09 1px, transparent 1px) center / 40px 40px,
-    linear-gradient(90deg,#f6ecda09 1px, transparent 1px) center / 40px 40px,
-    radial-gradient(closest-side, #60293466, #35171daa 54%, transparent);
+    radial-gradient(closest-side,#8e1f36ad,#3a0b1700),
+    radial-gradient(closest-side,#b8334e42,#8e1f3600);
   mask-image: radial-gradient(closest-side, #000 44%, transparent);
 }
-.portrait::after {
-  inset: 0;
-  z-index: -1;
-  background: url('../art/orbit.svg') center / contain no-repeat;
-}
-.portrait img { display: block; width: 80%; height: auto; border-radius: 50%; }
+
+.portrait > img { display: block; width: 73%; height: auto; border-radius: 50%; }
 
 /* Printable Résumé page */
 .resume-page {
@@ -321,7 +316,7 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
   }
   .identity { grid-template-columns: 1fr; text-align: center; padding-block: 39px 48px; }
   .identity h1 { font-size: min(14.8vw, 92px); }
-  .identity .portrait { grid-row: 1; width: min(72vw, 300px); margin: 0 auto 38px; }
+  .identity .portrait { grid-row: 1; width: min(65vw, 280px); margin: 8px auto 52px; }
   .identity p { max-width: 22ch; margin: 20px auto 26px; text-wrap: balance; }
   .actions .button { min-height: 49px; padding-inline: clamp(15px, 5vw, 24px); gap: 10px; }
   .actions { justify-content: center; gap: 10px; flex-wrap: wrap; }
@@ -354,7 +349,7 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
   .resume-skills { gap: 6px 20px; }
   .resume-head img { border-color: #ccc; width: 56px; height: 56px; }
   .resume-section { padding-top: 12px; border-top-color: #ccc; break-inside: avoid; }
-  .resume-section h2 { margin-bottom: 9px; color: #602934 !important; }
+  .resume-section h2 { margin-bottom: 9px; color: #8e1f36 !important; }
   .resume-head p, .resume-item .meta, .resume-item p, .resume-section li { color: #333 !important; }
   .resume-skills strong { color: #111 !important; }
   a { color: #111 !important; text-decoration: underline; }

@@ -95,7 +95,7 @@ const peak = snapshot.ranges['1Y'].busiestDay;
     <span>More</span>
   </span>
   <span class="freshness">
-    Snapshot: {fetchedDate} (UTC)
+    <a href="https://github.com/Taha-67">GitHub</a> · {fetchedDate} {snapshot.fetchedAt?.slice(11,16)} UTC
     {snapshot.stale && <span class="stale-badge">Stale cache</span>}
   </span>
 </div>

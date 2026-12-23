@@ -23,6 +23,6 @@
     <use href="#wave" y="14" opacity="0.3"/>
     <use href="#wave" y="16" opacity="0.2"/>
   </g>
-  <use href="#wave" class="read" stroke="#f6f1e8" stroke-width="1.5" stroke-dasharray="9 91" stroke-linecap="round"/>
-  <circle cx="151" cy="16" r="3" fill="#c3a582"/>
+  <use href="#wave" class="read" stroke="#f3ecee" stroke-width="1.5" stroke-dasharray="9 91" stroke-linecap="round"/>
+  <circle cx="151" cy="16" r="3" fill="#f3ecee"/>
 </svg>
