@@ -160,9 +160,10 @@ function checkProfilePictures(readme) {
             !spec.animated && '(prefers-reduced-motion: reduce)',
             '(prefers-color-scheme: ' + spec.theme + ')'].filter(Boolean).join(' and ');
           // Review branches use their own snapshot until the approved workflow is published.
-          const url = (readme.includes('src="./assets/activity-dark-static.svg"') ? './assets/' :
+          const url = (readme.includes('src="./assets/activity-dark-static.svg') ? './assets/' :
             'https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/') + file;
-          if (!picture.includes(`media="${media}" srcset="${url}"`)) fail(file + ': missing activity source.');
+          const escaped = url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          if (!new RegExp(`media="${media.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}" srcset="${escaped}(?:\\?v=[A-Za-z0-9._-]+)?"`).test(picture)) fail(file + ': missing activity source.');
           if (!existsCaseSensitive(assetsDir, file)) fail('Missing ' + file);
           else validateSvgBasic(file, readFileSync(join(assetsDir, file), 'utf8'));
         }
@@ -171,8 +172,8 @@ function checkProfilePictures(readme) {
     }
     for (const suffix of ['', '-mobile']) {
       const file = name + suffix + '.svg';
-      const attr = suffix ? 'media="(max-width: 600px)" srcset' : 'src';
-      if (!picture.includes(`${attr}="./assets/${file}"`)) fail(file + ': missing responsive source.');
+      const attr = suffix ? 'media="\\(max-width: 600px\\)" srcset' : 'src';
+      if (!new RegExp(`${attr}="\\./assets/${file.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:\\?v=[A-Za-z0-9._-]+)?"`).test(picture)) fail(file + ': missing responsive source.');
       if (!existsCaseSensitive(assetsDir, file)) {
         fail('Missing ' + file);
         continue;

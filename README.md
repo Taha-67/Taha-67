@@ -83,15 +83,15 @@
 
 <p align="center">
   <a href="https://taha-67.github.io/Taha-67/#activity"><picture>
-    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/activity-dark-static-mobile.svg">
-    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./assets/activity-light-static-mobile.svg">
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/activity-dark-mobile.svg">
-    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/activity-light-mobile.svg">
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/activity-dark-static.svg">
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./assets/activity-light-static.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/activity-light.svg">
-    <img src="./assets/activity-dark-static.svg" width="100%" alt="One year of public contributions, active days, longest streak and busiest day. Open the interactive calendar to inspect individual dates.">
+    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/activity-dark-static-mobile.svg?v=e3a9916">
+    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./assets/activity-light-static-mobile.svg?v=e3a9916">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/activity-dark-mobile.svg?v=e3a9916">
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/activity-light-mobile.svg?v=e3a9916">
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/activity-dark-static.svg?v=e3a9916">
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./assets/activity-light-static.svg?v=e3a9916">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg?v=e3a9916">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/activity-light.svg?v=e3a9916">
+    <img src="./assets/activity-dark-static.svg?v=e3a9916" width="100%" alt="One year of public contributions, active days, longest streak and busiest day. Open the interactive calendar to inspect individual dates.">
   </picture></a>
 </p>
 
@@ -105,8 +105,8 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px)" srcset="./assets/tech-constellation-mobile.svg">
-    <img src="./assets/tech-constellation.svg" width="100%" alt="Development and creative toolkit covering programming, web and software development, databases, creative media, AI, developer tools and computer science. Full list in the text version below.">
+    <source media="(max-width: 600px)" srcset="./assets/tech-constellation-mobile.svg?v=4cb4d24">
+    <img src="./assets/tech-constellation.svg?v=4cb4d24" width="100%" alt="Development and creative toolkit covering programming, web and software development, databases, creative media, AI, developer tools and computer science. Full list in the text version below.">
   </picture>
 </p>
 
