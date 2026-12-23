@@ -102,7 +102,7 @@ function checkActivitySvgs(snapshot) {
     year.busiestDay?.count ?? 0,
   ];
 
-  for (const spec of ACTIVITY_FILES) {
+  for (const spec of ACTIVITY_FILES.flatMap(s => [s, {...s, name:s.name.replace('.svg','-mobile.svg')}])) {
     if (!existsCaseSensitive(assetsDir, spec.name)) {
       fail(`Missing activity SVG (case-sensitive): ${join(assetsDir, spec.name)}`);
       continue;
@@ -157,7 +157,9 @@ function checkProfilePictures(readme) {
           const media = [file === mobile && '(max-width: 600px)',
             !spec.animated && '(prefers-reduced-motion: reduce)',
             '(prefers-color-scheme: ' + spec.theme + ')'].filter(Boolean).join(' and ');
-          const url = 'https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/' + file;
+          // Review branches use their own snapshot until the approved workflow is published.
+          const url = (readme.includes('src="./assets/activity-dark-static.svg"') ? './assets/' :
+            'https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/') + file;
           if (!picture.includes(`media="${media}" srcset="${url}"`)) fail(file + ': missing activity source.');
           if (!existsCaseSensitive(assetsDir, file)) fail('Missing ' + file);
           else validateSvgBasic(file, readFileSync(join(assetsDir, file), 'utf8'));

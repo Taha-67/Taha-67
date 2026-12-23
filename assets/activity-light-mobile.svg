@@ -1,436 +1,510 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 844" width="1200" height="844" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1190" width="1200" height="1190" role="img" aria-labelledby="title">
 <title id="title">Public activity · 379 contributions from 2025-12-20 to 2026-12-19</title>
 <desc>13 active days. Longest streak: 7 days. Busiest day: 108 contributions.</desc>
-<defs><radialGradient id="wine" cx=".85" cy="0" r=".76"><stop stop-color="#30141b"/><stop offset=".6" stop-color="#1c0e12"/><stop offset="1" stop-color="#180c11"/></radialGradient></defs>
+<defs><radialGradient id="h-bg" cx="72%" cy="34%" r="82%">
+      <stop offset="0" stop-color="#220811"/>
+      <stop offset=".52" stop-color="#0C0407"/>
+      <stop offset="1" stop-color="#020102"/>
+    </radialGradient>
+<radialGradient id="h-glow-a" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#8E1F36" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#3A0B17" stop-opacity="0"/>
+    </radialGradient>
+<radialGradient id="h-glow-b" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#B8334E" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#8E1F36" stop-opacity="0"/>
+    </radialGradient>
+<linearGradient id="h-trace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".35" stop-color="#D45B72"/>
+      <stop offset=".75" stop-color="#8E1F36"/>
+      <stop offset="1" stop-color="#8E1F36" stop-opacity="0"/>
+    </linearGradient>
+<filter id="h-bloom" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+<linearGradient id="ft-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050203"/><stop offset="1" stop-color="#14060B"/>
+    </linearGradient>
+<radialGradient id="ft-glow" cx="50%" cy="100%" r="72%">
+      <stop offset="0" stop-color="#8E1F36" stop-opacity=".65"/><stop offset="1" stop-color="#3A0B17" stop-opacity="0"/>
+    </radialGradient>
+<linearGradient id="m2-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12050A"/><stop offset=".55" stop-color="#070305"/><stop offset="1" stop-color="#020102"/>
+    </linearGradient>
+<radialGradient id="m2-glow" cx="82%" cy="28%" r="58%">
+      <stop offset="0" stop-color="#8E1F36" stop-opacity=".52"/><stop offset="1" stop-color="#3A0B17" stop-opacity="0"/>
+    </radialGradient>
+<linearGradient id="tc-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12050A"/><stop offset="1" stop-color="#040203"/>
+    </linearGradient>
+<radialGradient id="pulse"><stop stop-color="#FFFFFF"/><stop offset=".25" stop-color="#D45B72"/><stop offset="1" stop-color="#8E1F36" stop-opacity="0"/></radialGradient></defs>
 <style>
+.serif,.italic{font-family:Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;letter-spacing:-.035em}
+.italic{font-style:italic}
+.body{font-family:"Space Grotesk",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.035em}
+.trace{fill:none;stroke-dasharray:185 815;stroke-linecap:round;animation:perimeter var(--cycle) linear var(--lag) infinite}
+.tip{stroke-dasharray:23 977;stroke-dashoffset:-162}
+@keyframes perimeter{to{stroke-dashoffset:-1000}}
+@keyframes tip{from{stroke-dashoffset:-162}to{stroke-dashoffset:-1162}}
+.tip{animation-name:tip}
+@keyframes run{to{offset-distance:100%}}
+@keyframes drift{0%,100%{opacity:0}43%,68%{opacity:1}100%{transform:translate(var(--dx),var(--dy))}}
+@keyframes glow{to{transform:translate(-70px,34px);opacity:.52}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{to{transform:translate(12px,-11px)}}
+@keyframes stage{0%,26%{opacity:1}34%,97%{opacity:.12}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.moving{display:none}}
+</style><style>
 .segment{opacity:0}
 @media (prefers-reduced-motion:no-preference){
 @keyframes travel{
-0.00000%{transform:translate(80px,488px);opacity:0}
-0.26316%{transform:translate(80px,508px);opacity:1}
-0.52632%{transform:translate(80px,528px);opacity:1}
-0.78947%{transform:translate(80px,548px);opacity:1}
-1.05263%{transform:translate(80px,568px);opacity:1}
-1.31579%{transform:translate(80px,588px);opacity:1}
-1.57895%{transform:translate(80px,608px);opacity:1}
-1.84211%{transform:translate(80px,628px);opacity:1}
-2.10526%{transform:translate(100px,628px);opacity:1}
-2.36842%{transform:translate(100px,608px);opacity:1}
-2.63158%{transform:translate(100px,588px);opacity:1}
-2.89474%{transform:translate(100px,568px);opacity:1}
-3.15789%{transform:translate(100px,548px);opacity:1}
-3.42105%{transform:translate(100px,528px);opacity:1}
-3.68421%{transform:translate(100px,508px);opacity:1}
-3.94737%{transform:translate(120px,508px);opacity:1}
-4.21053%{transform:translate(120px,528px);opacity:1}
-4.47368%{transform:translate(120px,548px);opacity:1}
-4.73684%{transform:translate(120px,568px);opacity:1}
-5.00000%{transform:translate(120px,588px);opacity:1}
-5.26316%{transform:translate(120px,608px);opacity:1}
-5.52632%{transform:translate(120px,628px);opacity:1}
-5.78947%{transform:translate(140px,628px);opacity:1}
-6.05263%{transform:translate(140px,608px);opacity:1}
-6.31579%{transform:translate(140px,588px);opacity:1}
-6.57895%{transform:translate(140px,568px);opacity:1}
-6.84211%{transform:translate(140px,548px);opacity:1}
-7.10526%{transform:translate(140px,528px);opacity:1}
-7.36842%{transform:translate(140px,508px);opacity:1}
-7.63158%{transform:translate(160px,508px);opacity:1}
-7.89474%{transform:translate(160px,528px);opacity:1}
-8.15789%{transform:translate(160px,548px);opacity:1}
-8.42105%{transform:translate(160px,568px);opacity:1}
-8.68421%{transform:translate(160px,588px);opacity:1}
-8.94737%{transform:translate(160px,608px);opacity:1}
-9.21053%{transform:translate(160px,628px);opacity:1}
-9.47368%{transform:translate(180px,628px);opacity:1}
-9.73684%{transform:translate(180px,608px);opacity:1}
-10.00000%{transform:translate(180px,588px);opacity:1}
-10.26316%{transform:translate(180px,568px);opacity:1}
-10.52632%{transform:translate(180px,548px);opacity:1}
-10.78947%{transform:translate(180px,528px);opacity:1}
-11.05263%{transform:translate(180px,508px);opacity:1}
-11.31579%{transform:translate(200px,508px);opacity:1}
-11.57895%{transform:translate(200px,528px);opacity:1}
-11.84211%{transform:translate(200px,548px);opacity:1}
-12.10526%{transform:translate(200px,568px);opacity:1}
-12.36842%{transform:translate(200px,588px);opacity:1}
-12.63158%{transform:translate(200px,608px);opacity:1}
-12.89474%{transform:translate(200px,628px);opacity:1}
-13.15789%{transform:translate(220px,628px);opacity:1}
-13.42105%{transform:translate(220px,608px);opacity:1}
-13.68421%{transform:translate(220px,588px);opacity:1}
-13.94737%{transform:translate(220px,568px);opacity:1}
-14.21053%{transform:translate(220px,548px);opacity:1}
-14.47368%{transform:translate(220px,528px);opacity:1}
-14.73684%{transform:translate(220px,508px);opacity:1}
-15.00000%{transform:translate(240px,508px);opacity:1}
-15.26316%{transform:translate(240px,528px);opacity:1}
-15.52632%{transform:translate(240px,548px);opacity:1}
-15.78947%{transform:translate(240px,568px);opacity:1}
-16.05263%{transform:translate(240px,588px);opacity:1}
-16.31579%{transform:translate(240px,608px);opacity:1}
-16.57895%{transform:translate(240px,628px);opacity:1}
-16.84211%{transform:translate(260px,628px);opacity:1}
-17.10526%{transform:translate(260px,608px);opacity:1}
-17.36842%{transform:translate(260px,588px);opacity:1}
-17.63158%{transform:translate(260px,568px);opacity:1}
-17.89474%{transform:translate(260px,548px);opacity:1}
-18.15789%{transform:translate(260px,528px);opacity:1}
-18.42105%{transform:translate(260px,508px);opacity:1}
-18.68421%{transform:translate(280px,508px);opacity:1}
-18.94737%{transform:translate(280px,528px);opacity:1}
-19.21053%{transform:translate(280px,548px);opacity:1}
-19.47368%{transform:translate(280px,568px);opacity:1}
-19.73684%{transform:translate(280px,588px);opacity:1}
-20.00000%{transform:translate(280px,608px);opacity:1}
-20.26316%{transform:translate(280px,628px);opacity:1}
-20.52632%{transform:translate(300px,628px);opacity:1}
-20.78947%{transform:translate(300px,608px);opacity:1}
-21.05263%{transform:translate(300px,588px);opacity:1}
-21.31579%{transform:translate(300px,568px);opacity:1}
-21.57895%{transform:translate(300px,548px);opacity:1}
-21.84211%{transform:translate(300px,528px);opacity:1}
-22.10526%{transform:translate(300px,508px);opacity:1}
-22.36842%{transform:translate(320px,508px);opacity:1}
-22.63158%{transform:translate(320px,528px);opacity:1}
-22.89474%{transform:translate(320px,548px);opacity:1}
-23.15789%{transform:translate(320px,568px);opacity:1}
-23.42105%{transform:translate(320px,588px);opacity:1}
-23.68421%{transform:translate(320px,608px);opacity:1}
-23.94737%{transform:translate(320px,628px);opacity:1}
-24.21053%{transform:translate(340px,628px);opacity:1}
-24.47368%{transform:translate(340px,608px);opacity:1}
-24.73684%{transform:translate(340px,588px);opacity:1}
-25.00000%{transform:translate(340px,568px);opacity:1}
-25.26316%{transform:translate(340px,548px);opacity:1}
-25.52632%{transform:translate(340px,528px);opacity:1}
-25.78947%{transform:translate(340px,508px);opacity:1}
-26.05263%{transform:translate(360px,508px);opacity:1}
-26.31579%{transform:translate(360px,528px);opacity:1}
-26.57895%{transform:translate(360px,548px);opacity:1}
-26.84211%{transform:translate(360px,568px);opacity:1}
-27.10526%{transform:translate(360px,588px);opacity:1}
-27.36842%{transform:translate(360px,608px);opacity:1}
-27.63158%{transform:translate(360px,628px);opacity:1}
-27.89474%{transform:translate(380px,628px);opacity:1}
-28.15789%{transform:translate(380px,608px);opacity:1}
-28.42105%{transform:translate(380px,588px);opacity:1}
-28.68421%{transform:translate(380px,568px);opacity:1}
-28.94737%{transform:translate(380px,548px);opacity:1}
-29.21053%{transform:translate(380px,528px);opacity:1}
-29.47368%{transform:translate(380px,508px);opacity:1}
-29.73684%{transform:translate(400px,508px);opacity:1}
-30.00000%{transform:translate(400px,528px);opacity:1}
-30.26316%{transform:translate(400px,548px);opacity:1}
-30.52632%{transform:translate(400px,568px);opacity:1}
-30.78947%{transform:translate(400px,588px);opacity:1}
-31.05263%{transform:translate(400px,608px);opacity:1}
-31.31579%{transform:translate(400px,628px);opacity:1}
-31.57895%{transform:translate(420px,628px);opacity:1}
-31.84211%{transform:translate(420px,608px);opacity:1}
-32.10526%{transform:translate(420px,588px);opacity:1}
-32.36842%{transform:translate(420px,568px);opacity:1}
-32.63158%{transform:translate(420px,548px);opacity:1}
-32.89474%{transform:translate(420px,528px);opacity:1}
-33.15789%{transform:translate(420px,508px);opacity:1}
-33.42105%{transform:translate(440px,508px);opacity:1}
-33.68421%{transform:translate(440px,528px);opacity:1}
-33.94737%{transform:translate(440px,548px);opacity:1}
-34.21053%{transform:translate(440px,568px);opacity:1}
-34.47368%{transform:translate(440px,588px);opacity:1}
-34.73684%{transform:translate(440px,608px);opacity:1}
-35.00000%{transform:translate(440px,628px);opacity:1}
-35.26316%{transform:translate(460px,628px);opacity:1}
-35.52632%{transform:translate(460px,608px);opacity:1}
-35.78947%{transform:translate(460px,588px);opacity:1}
-36.05263%{transform:translate(460px,568px);opacity:1}
-36.31579%{transform:translate(460px,548px);opacity:1}
-36.57895%{transform:translate(460px,528px);opacity:1}
-36.84211%{transform:translate(460px,508px);opacity:1}
-37.10526%{transform:translate(480px,508px);opacity:1}
-37.36842%{transform:translate(480px,528px);opacity:1}
-37.63158%{transform:translate(480px,548px);opacity:1}
-37.89474%{transform:translate(480px,568px);opacity:1}
-38.15789%{transform:translate(480px,588px);opacity:1}
-38.42105%{transform:translate(480px,608px);opacity:1}
-38.68421%{transform:translate(480px,628px);opacity:1}
-38.94737%{transform:translate(500px,628px);opacity:1}
-39.21053%{transform:translate(500px,608px);opacity:1}
-39.47368%{transform:translate(500px,588px);opacity:1}
-39.73684%{transform:translate(500px,568px);opacity:1}
-40.00000%{transform:translate(500px,548px);opacity:1}
-40.26316%{transform:translate(500px,528px);opacity:1}
-40.52632%{transform:translate(500px,508px);opacity:1}
-40.78947%{transform:translate(520px,508px);opacity:1}
-41.05263%{transform:translate(520px,528px);opacity:1}
-41.31579%{transform:translate(520px,548px);opacity:1}
-41.57895%{transform:translate(520px,568px);opacity:1}
-41.84211%{transform:translate(520px,588px);opacity:1}
-42.10526%{transform:translate(520px,608px);opacity:1}
-42.36842%{transform:translate(520px,628px);opacity:1}
-42.63158%{transform:translate(540px,628px);opacity:1}
-42.89474%{transform:translate(540px,608px);opacity:1}
-43.15789%{transform:translate(540px,588px);opacity:1}
-43.42105%{transform:translate(540px,568px);opacity:1}
-43.68421%{transform:translate(540px,548px);opacity:1}
-43.94737%{transform:translate(540px,528px);opacity:1}
-44.21053%{transform:translate(540px,508px);opacity:1}
-44.47368%{transform:translate(560px,508px);opacity:1}
-44.73684%{transform:translate(560px,528px);opacity:1}
-45.00000%{transform:translate(560px,548px);opacity:1}
-45.26316%{transform:translate(560px,568px);opacity:1}
-45.52632%{transform:translate(560px,588px);opacity:1}
-45.78947%{transform:translate(560px,608px);opacity:1}
-46.05263%{transform:translate(560px,628px);opacity:1}
-46.31579%{transform:translate(580px,628px);opacity:1}
-46.57895%{transform:translate(580px,608px);opacity:1}
-46.84211%{transform:translate(580px,588px);opacity:1}
-47.10526%{transform:translate(580px,568px);opacity:1}
-47.36842%{transform:translate(580px,548px);opacity:1}
-47.63158%{transform:translate(580px,528px);opacity:1}
-47.89474%{transform:translate(580px,508px);opacity:1}
-48.15789%{transform:translate(600px,508px);opacity:1}
-48.42105%{transform:translate(600px,528px);opacity:1}
-48.68421%{transform:translate(600px,548px);opacity:1}
-48.94737%{transform:translate(600px,568px);opacity:1}
-49.21053%{transform:translate(600px,588px);opacity:1}
-49.47368%{transform:translate(600px,608px);opacity:1}
-49.73684%{transform:translate(600px,628px);opacity:1}
-50.00000%{transform:translate(620px,628px);opacity:1}
-50.26316%{transform:translate(620px,608px);opacity:1}
-50.52632%{transform:translate(620px,588px);opacity:1}
-50.78947%{transform:translate(620px,568px);opacity:1}
-51.05263%{transform:translate(620px,548px);opacity:1}
-51.31579%{transform:translate(620px,528px);opacity:1}
-51.57895%{transform:translate(620px,508px);opacity:1}
-51.84211%{transform:translate(640px,508px);opacity:1}
-52.10526%{transform:translate(640px,528px);opacity:1}
-52.36842%{transform:translate(640px,548px);opacity:1}
-52.63158%{transform:translate(640px,568px);opacity:1}
-52.89474%{transform:translate(640px,588px);opacity:1}
-53.15789%{transform:translate(640px,608px);opacity:1}
-53.42105%{transform:translate(640px,628px);opacity:1}
-53.68421%{transform:translate(660px,628px);opacity:1}
-53.94737%{transform:translate(660px,608px);opacity:1}
-54.21053%{transform:translate(660px,588px);opacity:1}
-54.47368%{transform:translate(660px,568px);opacity:1}
-54.73684%{transform:translate(660px,548px);opacity:1}
-55.00000%{transform:translate(660px,528px);opacity:1}
-55.26316%{transform:translate(660px,508px);opacity:1}
-55.52632%{transform:translate(680px,508px);opacity:1}
-55.78947%{transform:translate(680px,528px);opacity:1}
-56.05263%{transform:translate(680px,548px);opacity:1}
-56.31579%{transform:translate(680px,568px);opacity:1}
-56.57895%{transform:translate(680px,588px);opacity:1}
-56.84211%{transform:translate(680px,608px);opacity:1}
-57.10526%{transform:translate(680px,628px);opacity:1}
-57.36842%{transform:translate(700px,628px);opacity:1}
-57.63158%{transform:translate(700px,608px);opacity:1}
-57.89474%{transform:translate(700px,588px);opacity:1}
-58.15789%{transform:translate(700px,568px);opacity:1}
-58.42105%{transform:translate(700px,548px);opacity:1}
-58.68421%{transform:translate(700px,528px);opacity:1}
-58.94737%{transform:translate(700px,508px);opacity:1}
-59.21053%{transform:translate(720px,508px);opacity:1}
-59.47368%{transform:translate(720px,528px);opacity:1}
-59.73684%{transform:translate(720px,548px);opacity:1}
-60.00000%{transform:translate(720px,568px);opacity:1}
-60.26316%{transform:translate(720px,588px);opacity:1}
-60.52632%{transform:translate(720px,608px);opacity:1}
-60.78947%{transform:translate(720px,628px);opacity:1}
-61.05263%{transform:translate(740px,628px);opacity:1}
-61.31579%{transform:translate(740px,608px);opacity:1}
-61.57895%{transform:translate(740px,588px);opacity:1}
-61.84211%{transform:translate(740px,568px);opacity:1}
-62.10526%{transform:translate(740px,548px);opacity:1}
-62.36842%{transform:translate(740px,528px);opacity:1}
-62.63158%{transform:translate(740px,508px);opacity:1}
-62.89474%{transform:translate(760px,508px);opacity:1}
-63.15789%{transform:translate(760px,528px);opacity:1}
-63.42105%{transform:translate(760px,548px);opacity:1}
-63.68421%{transform:translate(760px,568px);opacity:1}
-63.94737%{transform:translate(760px,588px);opacity:1}
-64.21053%{transform:translate(760px,608px);opacity:1}
-64.47368%{transform:translate(760px,628px);opacity:1}
-64.73684%{transform:translate(780px,628px);opacity:1}
-65.00000%{transform:translate(780px,608px);opacity:1}
-65.26316%{transform:translate(780px,588px);opacity:1}
-65.52632%{transform:translate(780px,568px);opacity:1}
-65.78947%{transform:translate(780px,548px);opacity:1}
-66.05263%{transform:translate(780px,528px);opacity:1}
-66.31579%{transform:translate(780px,508px);opacity:1}
-66.57895%{transform:translate(800px,508px);opacity:1}
-66.84211%{transform:translate(800px,528px);opacity:1}
-67.10526%{transform:translate(800px,548px);opacity:1}
-67.36842%{transform:translate(800px,568px);opacity:1}
-67.63158%{transform:translate(800px,588px);opacity:1}
-67.89474%{transform:translate(800px,608px);opacity:1}
-68.15789%{transform:translate(800px,628px);opacity:1}
-68.42105%{transform:translate(820px,628px);opacity:1}
-68.68421%{transform:translate(820px,608px);opacity:1}
-68.94737%{transform:translate(820px,588px);opacity:1}
-69.21053%{transform:translate(820px,568px);opacity:1}
-69.47368%{transform:translate(820px,548px);opacity:1}
-69.73684%{transform:translate(820px,528px);opacity:1}
-70.00000%{transform:translate(820px,508px);opacity:1}
-70.26316%{transform:translate(840px,508px);opacity:1}
-70.52632%{transform:translate(840px,528px);opacity:1}
-70.78947%{transform:translate(840px,548px);opacity:1}
-71.05263%{transform:translate(840px,568px);opacity:1}
-71.31579%{transform:translate(840px,588px);opacity:1}
-71.57895%{transform:translate(840px,608px);opacity:1}
-71.84211%{transform:translate(840px,628px);opacity:1}
-72.10526%{transform:translate(860px,628px);opacity:1}
-72.36842%{transform:translate(860px,608px);opacity:1}
-72.63158%{transform:translate(860px,588px);opacity:1}
-72.89474%{transform:translate(860px,568px);opacity:1}
-73.15789%{transform:translate(860px,548px);opacity:1}
-73.42105%{transform:translate(860px,528px);opacity:1}
-73.68421%{transform:translate(860px,508px);opacity:1}
-73.94737%{transform:translate(880px,508px);opacity:1}
-74.21053%{transform:translate(880px,528px);opacity:1}
-74.47368%{transform:translate(880px,548px);opacity:1}
-74.73684%{transform:translate(880px,568px);opacity:1}
-75.00000%{transform:translate(880px,588px);opacity:1}
-75.26316%{transform:translate(880px,608px);opacity:1}
-75.52632%{transform:translate(880px,628px);opacity:1}
-75.78947%{transform:translate(900px,628px);opacity:1}
-76.05263%{transform:translate(900px,608px);opacity:1}
-76.31579%{transform:translate(900px,588px);opacity:1}
-76.57895%{transform:translate(900px,568px);opacity:1}
-76.84211%{transform:translate(900px,548px);opacity:1}
-77.10526%{transform:translate(900px,528px);opacity:1}
-77.36842%{transform:translate(900px,508px);opacity:1}
-77.63158%{transform:translate(920px,508px);opacity:1}
-77.89474%{transform:translate(920px,528px);opacity:1}
-78.15789%{transform:translate(920px,548px);opacity:1}
-78.42105%{transform:translate(920px,568px);opacity:1}
-78.68421%{transform:translate(920px,588px);opacity:1}
-78.94737%{transform:translate(920px,608px);opacity:1}
-79.21053%{transform:translate(920px,628px);opacity:1}
-79.47368%{transform:translate(940px,628px);opacity:1}
-79.73684%{transform:translate(940px,608px);opacity:1}
-80.00000%{transform:translate(940px,588px);opacity:1}
-80.26316%{transform:translate(940px,568px);opacity:1}
-80.52632%{transform:translate(940px,548px);opacity:1}
-80.78947%{transform:translate(940px,528px);opacity:1}
-81.05263%{transform:translate(940px,508px);opacity:1}
-81.31579%{transform:translate(960px,508px);opacity:1}
-81.57895%{transform:translate(960px,528px);opacity:1}
-81.84211%{transform:translate(960px,548px);opacity:1}
-82.10526%{transform:translate(960px,568px);opacity:1}
-82.36842%{transform:translate(960px,588px);opacity:1}
-82.63158%{transform:translate(960px,608px);opacity:1}
-82.89474%{transform:translate(960px,628px);opacity:1}
-83.15789%{transform:translate(980px,628px);opacity:1}
-83.42105%{transform:translate(980px,608px);opacity:1}
-83.68421%{transform:translate(980px,588px);opacity:1}
-83.94737%{transform:translate(980px,568px);opacity:1}
-84.21053%{transform:translate(980px,548px);opacity:1}
-84.47368%{transform:translate(980px,528px);opacity:1}
-84.73684%{transform:translate(980px,508px);opacity:1}
-85.00000%{transform:translate(1000px,508px);opacity:1}
-85.26316%{transform:translate(1000px,528px);opacity:1}
-85.52632%{transform:translate(1000px,548px);opacity:1}
-85.78947%{transform:translate(1000px,568px);opacity:1}
-86.05263%{transform:translate(1000px,588px);opacity:1}
-86.31579%{transform:translate(1000px,608px);opacity:1}
-86.57895%{transform:translate(1000px,628px);opacity:1}
-86.84211%{transform:translate(1020px,628px);opacity:1}
-87.10526%{transform:translate(1020px,608px);opacity:1}
-87.36842%{transform:translate(1020px,588px);opacity:1}
-87.63158%{transform:translate(1020px,568px);opacity:1}
-87.89474%{transform:translate(1020px,548px);opacity:1}
-88.15789%{transform:translate(1020px,528px);opacity:1}
-88.42105%{transform:translate(1020px,508px);opacity:1}
-88.68421%{transform:translate(1040px,508px);opacity:1}
-88.94737%{transform:translate(1040px,528px);opacity:1}
-89.21053%{transform:translate(1040px,548px);opacity:1}
-89.47368%{transform:translate(1040px,568px);opacity:1}
-89.73684%{transform:translate(1040px,588px);opacity:1}
-90.00000%{transform:translate(1040px,608px);opacity:1}
-90.26316%{transform:translate(1040px,628px);opacity:1}
-90.52632%{transform:translate(1060px,628px);opacity:1}
-90.78947%{transform:translate(1060px,608px);opacity:1}
-91.05263%{transform:translate(1060px,588px);opacity:1}
-91.31579%{transform:translate(1060px,568px);opacity:1}
-91.57895%{transform:translate(1060px,548px);opacity:1}
-91.84211%{transform:translate(1060px,528px);opacity:1}
-92.10526%{transform:translate(1060px,508px);opacity:1}
-92.36842%{transform:translate(1080px,508px);opacity:1}
-92.63158%{transform:translate(1080px,528px);opacity:1}
-92.89474%{transform:translate(1080px,548px);opacity:1}
-93.15789%{transform:translate(1080px,568px);opacity:1}
-93.42105%{transform:translate(1080px,588px);opacity:1}
-93.68421%{transform:translate(1080px,608px);opacity:1}
-93.94737%{transform:translate(1080px,628px);opacity:1}
-94.21053%{transform:translate(1100px,628px);opacity:1}
-94.47368%{transform:translate(1100px,608px);opacity:1}
-94.73684%{transform:translate(1100px,588px);opacity:1}
-95.00000%{transform:translate(1100px,568px);opacity:1}
-95.26316%{transform:translate(1100px,548px);opacity:1}
-95.52632%{transform:translate(1100px,528px);opacity:1}
-95.78947%{transform:translate(1100px,508px);opacity:1}
-96.05263%{transform:translate(1120px,508px);opacity:1}
-96.31579%{transform:translate(1120px,528px);opacity:1}
-96.57895%{transform:translate(1120px,548px);opacity:1}
-96.84211%{transform:translate(1120px,568px);opacity:1}
-97.10526%{transform:translate(1120px,588px);opacity:1}
-97.36842%{transform:translate(1120px,608px);opacity:1}
-97.63158%{transform:translate(1120px,628px);opacity:1}
-97.89474%{transform:translate(1140px,628px);opacity:0}
-100%{opacity:0;transform:translate(1140px,628px)}}
+0.00000%{transform:translate(112px,710.2px);opacity:0}
+0.26316%{transform:translate(112px,730px);opacity:1}
+0.52632%{transform:translate(112px,749.8px);opacity:1}
+0.78947%{transform:translate(112px,769.6px);opacity:1}
+1.05263%{transform:translate(112px,789.4px);opacity:1}
+1.31579%{transform:translate(112px,809.2px);opacity:1}
+1.57895%{transform:translate(112px,829px);opacity:1}
+1.84211%{transform:translate(112px,848.8px);opacity:1}
+2.10526%{transform:translate(131.8px,848.8px);opacity:1}
+2.36842%{transform:translate(131.8px,829px);opacity:1}
+2.63158%{transform:translate(131.8px,809.2px);opacity:1}
+2.89474%{transform:translate(131.8px,789.4px);opacity:1}
+3.15789%{transform:translate(131.8px,769.6px);opacity:1}
+3.42105%{transform:translate(131.8px,749.8px);opacity:1}
+3.68421%{transform:translate(131.8px,730px);opacity:1}
+3.94737%{transform:translate(151.6px,730px);opacity:1}
+4.21053%{transform:translate(151.6px,749.8px);opacity:1}
+4.47368%{transform:translate(151.6px,769.6px);opacity:1}
+4.73684%{transform:translate(151.6px,789.4px);opacity:1}
+5.00000%{transform:translate(151.6px,809.2px);opacity:1}
+5.26316%{transform:translate(151.6px,829px);opacity:1}
+5.52632%{transform:translate(151.6px,848.8px);opacity:1}
+5.78947%{transform:translate(171.4px,848.8px);opacity:1}
+6.05263%{transform:translate(171.4px,829px);opacity:1}
+6.31579%{transform:translate(171.4px,809.2px);opacity:1}
+6.57895%{transform:translate(171.4px,789.4px);opacity:1}
+6.84211%{transform:translate(171.4px,769.6px);opacity:1}
+7.10526%{transform:translate(171.4px,749.8px);opacity:1}
+7.36842%{transform:translate(171.4px,730px);opacity:1}
+7.63158%{transform:translate(191.2px,730px);opacity:1}
+7.89474%{transform:translate(191.2px,749.8px);opacity:1}
+8.15789%{transform:translate(191.2px,769.6px);opacity:1}
+8.42105%{transform:translate(191.2px,789.4px);opacity:1}
+8.68421%{transform:translate(191.2px,809.2px);opacity:1}
+8.94737%{transform:translate(191.2px,829px);opacity:1}
+9.21053%{transform:translate(191.2px,848.8px);opacity:1}
+9.47368%{transform:translate(211px,848.8px);opacity:1}
+9.73684%{transform:translate(211px,829px);opacity:1}
+10.00000%{transform:translate(211px,809.2px);opacity:1}
+10.26316%{transform:translate(211px,789.4px);opacity:1}
+10.52632%{transform:translate(211px,769.6px);opacity:1}
+10.78947%{transform:translate(211px,749.8px);opacity:1}
+11.05263%{transform:translate(211px,730px);opacity:1}
+11.31579%{transform:translate(230.8px,730px);opacity:1}
+11.57895%{transform:translate(230.8px,749.8px);opacity:1}
+11.84211%{transform:translate(230.8px,769.6px);opacity:1}
+12.10526%{transform:translate(230.8px,789.4px);opacity:1}
+12.36842%{transform:translate(230.8px,809.2px);opacity:1}
+12.63158%{transform:translate(230.8px,829px);opacity:1}
+12.89474%{transform:translate(230.8px,848.8px);opacity:1}
+13.15789%{transform:translate(250.6px,848.8px);opacity:1}
+13.42105%{transform:translate(250.6px,829px);opacity:1}
+13.68421%{transform:translate(250.6px,809.2px);opacity:1}
+13.94737%{transform:translate(250.6px,789.4px);opacity:1}
+14.21053%{transform:translate(250.6px,769.6px);opacity:1}
+14.47368%{transform:translate(250.6px,749.8px);opacity:1}
+14.73684%{transform:translate(250.6px,730px);opacity:1}
+15.00000%{transform:translate(270.4px,730px);opacity:1}
+15.26316%{transform:translate(270.4px,749.8px);opacity:1}
+15.52632%{transform:translate(270.4px,769.6px);opacity:1}
+15.78947%{transform:translate(270.4px,789.4px);opacity:1}
+16.05263%{transform:translate(270.4px,809.2px);opacity:1}
+16.31579%{transform:translate(270.4px,829px);opacity:1}
+16.57895%{transform:translate(270.4px,848.8px);opacity:1}
+16.84211%{transform:translate(290.20000000000005px,848.8px);opacity:1}
+17.10526%{transform:translate(290.20000000000005px,829px);opacity:1}
+17.36842%{transform:translate(290.20000000000005px,809.2px);opacity:1}
+17.63158%{transform:translate(290.20000000000005px,789.4px);opacity:1}
+17.89474%{transform:translate(290.20000000000005px,769.6px);opacity:1}
+18.15789%{transform:translate(290.20000000000005px,749.8px);opacity:1}
+18.42105%{transform:translate(290.20000000000005px,730px);opacity:1}
+18.68421%{transform:translate(310px,730px);opacity:1}
+18.94737%{transform:translate(310px,749.8px);opacity:1}
+19.21053%{transform:translate(310px,769.6px);opacity:1}
+19.47368%{transform:translate(310px,789.4px);opacity:1}
+19.73684%{transform:translate(310px,809.2px);opacity:1}
+20.00000%{transform:translate(310px,829px);opacity:1}
+20.26316%{transform:translate(310px,848.8px);opacity:1}
+20.52632%{transform:translate(329.8px,848.8px);opacity:1}
+20.78947%{transform:translate(329.8px,829px);opacity:1}
+21.05263%{transform:translate(329.8px,809.2px);opacity:1}
+21.31579%{transform:translate(329.8px,789.4px);opacity:1}
+21.57895%{transform:translate(329.8px,769.6px);opacity:1}
+21.84211%{transform:translate(329.8px,749.8px);opacity:1}
+22.10526%{transform:translate(329.8px,730px);opacity:1}
+22.36842%{transform:translate(349.6px,730px);opacity:1}
+22.63158%{transform:translate(349.6px,749.8px);opacity:1}
+22.89474%{transform:translate(349.6px,769.6px);opacity:1}
+23.15789%{transform:translate(349.6px,789.4px);opacity:1}
+23.42105%{transform:translate(349.6px,809.2px);opacity:1}
+23.68421%{transform:translate(349.6px,829px);opacity:1}
+23.94737%{transform:translate(349.6px,848.8px);opacity:1}
+24.21053%{transform:translate(369.40000000000003px,848.8px);opacity:1}
+24.47368%{transform:translate(369.40000000000003px,829px);opacity:1}
+24.73684%{transform:translate(369.40000000000003px,809.2px);opacity:1}
+25.00000%{transform:translate(369.40000000000003px,789.4px);opacity:1}
+25.26316%{transform:translate(369.40000000000003px,769.6px);opacity:1}
+25.52632%{transform:translate(369.40000000000003px,749.8px);opacity:1}
+25.78947%{transform:translate(369.40000000000003px,730px);opacity:1}
+26.05263%{transform:translate(389.2px,730px);opacity:1}
+26.31579%{transform:translate(389.2px,749.8px);opacity:1}
+26.57895%{transform:translate(389.2px,769.6px);opacity:1}
+26.84211%{transform:translate(389.2px,789.4px);opacity:1}
+27.10526%{transform:translate(389.2px,809.2px);opacity:1}
+27.36842%{transform:translate(389.2px,829px);opacity:1}
+27.63158%{transform:translate(389.2px,848.8px);opacity:1}
+27.89474%{transform:translate(409px,848.8px);opacity:1}
+28.15789%{transform:translate(409px,829px);opacity:1}
+28.42105%{transform:translate(409px,809.2px);opacity:1}
+28.68421%{transform:translate(409px,789.4px);opacity:1}
+28.94737%{transform:translate(409px,769.6px);opacity:1}
+29.21053%{transform:translate(409px,749.8px);opacity:1}
+29.47368%{transform:translate(409px,730px);opacity:1}
+29.73684%{transform:translate(428.8px,730px);opacity:1}
+30.00000%{transform:translate(428.8px,749.8px);opacity:1}
+30.26316%{transform:translate(428.8px,769.6px);opacity:1}
+30.52632%{transform:translate(428.8px,789.4px);opacity:1}
+30.78947%{transform:translate(428.8px,809.2px);opacity:1}
+31.05263%{transform:translate(428.8px,829px);opacity:1}
+31.31579%{transform:translate(428.8px,848.8px);opacity:1}
+31.57895%{transform:translate(448.6px,848.8px);opacity:1}
+31.84211%{transform:translate(448.6px,829px);opacity:1}
+32.10526%{transform:translate(448.6px,809.2px);opacity:1}
+32.36842%{transform:translate(448.6px,789.4px);opacity:1}
+32.63158%{transform:translate(448.6px,769.6px);opacity:1}
+32.89474%{transform:translate(448.6px,749.8px);opacity:1}
+33.15789%{transform:translate(448.6px,730px);opacity:1}
+33.42105%{transform:translate(468.40000000000003px,730px);opacity:1}
+33.68421%{transform:translate(468.40000000000003px,749.8px);opacity:1}
+33.94737%{transform:translate(468.40000000000003px,769.6px);opacity:1}
+34.21053%{transform:translate(468.40000000000003px,789.4px);opacity:1}
+34.47368%{transform:translate(468.40000000000003px,809.2px);opacity:1}
+34.73684%{transform:translate(468.40000000000003px,829px);opacity:1}
+35.00000%{transform:translate(468.40000000000003px,848.8px);opacity:1}
+35.26316%{transform:translate(488.2px,848.8px);opacity:1}
+35.52632%{transform:translate(488.2px,829px);opacity:1}
+35.78947%{transform:translate(488.2px,809.2px);opacity:1}
+36.05263%{transform:translate(488.2px,789.4px);opacity:1}
+36.31579%{transform:translate(488.2px,769.6px);opacity:1}
+36.57895%{transform:translate(488.2px,749.8px);opacity:1}
+36.84211%{transform:translate(488.2px,730px);opacity:1}
+37.10526%{transform:translate(508px,730px);opacity:1}
+37.36842%{transform:translate(508px,749.8px);opacity:1}
+37.63158%{transform:translate(508px,769.6px);opacity:1}
+37.89474%{transform:translate(508px,789.4px);opacity:1}
+38.15789%{transform:translate(508px,809.2px);opacity:1}
+38.42105%{transform:translate(508px,829px);opacity:1}
+38.68421%{transform:translate(508px,848.8px);opacity:1}
+38.94737%{transform:translate(527.8px,848.8px);opacity:1}
+39.21053%{transform:translate(527.8px,829px);opacity:1}
+39.47368%{transform:translate(527.8px,809.2px);opacity:1}
+39.73684%{transform:translate(527.8px,789.4px);opacity:1}
+40.00000%{transform:translate(527.8px,769.6px);opacity:1}
+40.26316%{transform:translate(527.8px,749.8px);opacity:1}
+40.52632%{transform:translate(527.8px,730px);opacity:1}
+40.78947%{transform:translate(547.6px,730px);opacity:1}
+41.05263%{transform:translate(547.6px,749.8px);opacity:1}
+41.31579%{transform:translate(547.6px,769.6px);opacity:1}
+41.57895%{transform:translate(547.6px,789.4px);opacity:1}
+41.84211%{transform:translate(547.6px,809.2px);opacity:1}
+42.10526%{transform:translate(547.6px,829px);opacity:1}
+42.36842%{transform:translate(547.6px,848.8px);opacity:1}
+42.63158%{transform:translate(567.4000000000001px,848.8px);opacity:1}
+42.89474%{transform:translate(567.4000000000001px,829px);opacity:1}
+43.15789%{transform:translate(567.4000000000001px,809.2px);opacity:1}
+43.42105%{transform:translate(567.4000000000001px,789.4px);opacity:1}
+43.68421%{transform:translate(567.4000000000001px,769.6px);opacity:1}
+43.94737%{transform:translate(567.4000000000001px,749.8px);opacity:1}
+44.21053%{transform:translate(567.4000000000001px,730px);opacity:1}
+44.47368%{transform:translate(587.2px,730px);opacity:1}
+44.73684%{transform:translate(587.2px,749.8px);opacity:1}
+45.00000%{transform:translate(587.2px,769.6px);opacity:1}
+45.26316%{transform:translate(587.2px,789.4px);opacity:1}
+45.52632%{transform:translate(587.2px,809.2px);opacity:1}
+45.78947%{transform:translate(587.2px,829px);opacity:1}
+46.05263%{transform:translate(587.2px,848.8px);opacity:1}
+46.31579%{transform:translate(607px,848.8px);opacity:1}
+46.57895%{transform:translate(607px,829px);opacity:1}
+46.84211%{transform:translate(607px,809.2px);opacity:1}
+47.10526%{transform:translate(607px,789.4px);opacity:1}
+47.36842%{transform:translate(607px,769.6px);opacity:1}
+47.63158%{transform:translate(607px,749.8px);opacity:1}
+47.89474%{transform:translate(607px,730px);opacity:1}
+48.15789%{transform:translate(626.8000000000001px,730px);opacity:1}
+48.42105%{transform:translate(626.8000000000001px,749.8px);opacity:1}
+48.68421%{transform:translate(626.8000000000001px,769.6px);opacity:1}
+48.94737%{transform:translate(626.8000000000001px,789.4px);opacity:1}
+49.21053%{transform:translate(626.8000000000001px,809.2px);opacity:1}
+49.47368%{transform:translate(626.8000000000001px,829px);opacity:1}
+49.73684%{transform:translate(626.8000000000001px,848.8px);opacity:1}
+50.00000%{transform:translate(646.6px,848.8px);opacity:1}
+50.26316%{transform:translate(646.6px,829px);opacity:1}
+50.52632%{transform:translate(646.6px,809.2px);opacity:1}
+50.78947%{transform:translate(646.6px,789.4px);opacity:1}
+51.05263%{transform:translate(646.6px,769.6px);opacity:1}
+51.31579%{transform:translate(646.6px,749.8px);opacity:1}
+51.57895%{transform:translate(646.6px,730px);opacity:1}
+51.84211%{transform:translate(666.4px,730px);opacity:1}
+52.10526%{transform:translate(666.4px,749.8px);opacity:1}
+52.36842%{transform:translate(666.4px,769.6px);opacity:1}
+52.63158%{transform:translate(666.4px,789.4px);opacity:1}
+52.89474%{transform:translate(666.4px,809.2px);opacity:1}
+53.15789%{transform:translate(666.4px,829px);opacity:1}
+53.42105%{transform:translate(666.4px,848.8px);opacity:1}
+53.68421%{transform:translate(686.2px,848.8px);opacity:1}
+53.94737%{transform:translate(686.2px,829px);opacity:1}
+54.21053%{transform:translate(686.2px,809.2px);opacity:1}
+54.47368%{transform:translate(686.2px,789.4px);opacity:1}
+54.73684%{transform:translate(686.2px,769.6px);opacity:1}
+55.00000%{transform:translate(686.2px,749.8px);opacity:1}
+55.26316%{transform:translate(686.2px,730px);opacity:1}
+55.52632%{transform:translate(706px,730px);opacity:1}
+55.78947%{transform:translate(706px,749.8px);opacity:1}
+56.05263%{transform:translate(706px,769.6px);opacity:1}
+56.31579%{transform:translate(706px,789.4px);opacity:1}
+56.57895%{transform:translate(706px,809.2px);opacity:1}
+56.84211%{transform:translate(706px,829px);opacity:1}
+57.10526%{transform:translate(706px,848.8px);opacity:1}
+57.36842%{transform:translate(725.8000000000001px,848.8px);opacity:1}
+57.63158%{transform:translate(725.8000000000001px,829px);opacity:1}
+57.89474%{transform:translate(725.8000000000001px,809.2px);opacity:1}
+58.15789%{transform:translate(725.8000000000001px,789.4px);opacity:1}
+58.42105%{transform:translate(725.8000000000001px,769.6px);opacity:1}
+58.68421%{transform:translate(725.8000000000001px,749.8px);opacity:1}
+58.94737%{transform:translate(725.8000000000001px,730px);opacity:1}
+59.21053%{transform:translate(745.6px,730px);opacity:1}
+59.47368%{transform:translate(745.6px,749.8px);opacity:1}
+59.73684%{transform:translate(745.6px,769.6px);opacity:1}
+60.00000%{transform:translate(745.6px,789.4px);opacity:1}
+60.26316%{transform:translate(745.6px,809.2px);opacity:1}
+60.52632%{transform:translate(745.6px,829px);opacity:1}
+60.78947%{transform:translate(745.6px,848.8px);opacity:1}
+61.05263%{transform:translate(765.4px,848.8px);opacity:1}
+61.31579%{transform:translate(765.4px,829px);opacity:1}
+61.57895%{transform:translate(765.4px,809.2px);opacity:1}
+61.84211%{transform:translate(765.4px,789.4px);opacity:1}
+62.10526%{transform:translate(765.4px,769.6px);opacity:1}
+62.36842%{transform:translate(765.4px,749.8px);opacity:1}
+62.63158%{transform:translate(765.4px,730px);opacity:1}
+62.89474%{transform:translate(785.2px,730px);opacity:1}
+63.15789%{transform:translate(785.2px,749.8px);opacity:1}
+63.42105%{transform:translate(785.2px,769.6px);opacity:1}
+63.68421%{transform:translate(785.2px,789.4px);opacity:1}
+63.94737%{transform:translate(785.2px,809.2px);opacity:1}
+64.21053%{transform:translate(785.2px,829px);opacity:1}
+64.47368%{transform:translate(785.2px,848.8px);opacity:1}
+64.73684%{transform:translate(805px,848.8px);opacity:1}
+65.00000%{transform:translate(805px,829px);opacity:1}
+65.26316%{transform:translate(805px,809.2px);opacity:1}
+65.52632%{transform:translate(805px,789.4px);opacity:1}
+65.78947%{transform:translate(805px,769.6px);opacity:1}
+66.05263%{transform:translate(805px,749.8px);opacity:1}
+66.31579%{transform:translate(805px,730px);opacity:1}
+66.57895%{transform:translate(824.8000000000001px,730px);opacity:1}
+66.84211%{transform:translate(824.8000000000001px,749.8px);opacity:1}
+67.10526%{transform:translate(824.8000000000001px,769.6px);opacity:1}
+67.36842%{transform:translate(824.8000000000001px,789.4px);opacity:1}
+67.63158%{transform:translate(824.8000000000001px,809.2px);opacity:1}
+67.89474%{transform:translate(824.8000000000001px,829px);opacity:1}
+68.15789%{transform:translate(824.8000000000001px,848.8px);opacity:1}
+68.42105%{transform:translate(844.6px,848.8px);opacity:1}
+68.68421%{transform:translate(844.6px,829px);opacity:1}
+68.94737%{transform:translate(844.6px,809.2px);opacity:1}
+69.21053%{transform:translate(844.6px,789.4px);opacity:1}
+69.47368%{transform:translate(844.6px,769.6px);opacity:1}
+69.73684%{transform:translate(844.6px,749.8px);opacity:1}
+70.00000%{transform:translate(844.6px,730px);opacity:1}
+70.26316%{transform:translate(864.4px,730px);opacity:1}
+70.52632%{transform:translate(864.4px,749.8px);opacity:1}
+70.78947%{transform:translate(864.4px,769.6px);opacity:1}
+71.05263%{transform:translate(864.4px,789.4px);opacity:1}
+71.31579%{transform:translate(864.4px,809.2px);opacity:1}
+71.57895%{transform:translate(864.4px,829px);opacity:1}
+71.84211%{transform:translate(864.4px,848.8px);opacity:1}
+72.10526%{transform:translate(884.2px,848.8px);opacity:1}
+72.36842%{transform:translate(884.2px,829px);opacity:1}
+72.63158%{transform:translate(884.2px,809.2px);opacity:1}
+72.89474%{transform:translate(884.2px,789.4px);opacity:1}
+73.15789%{transform:translate(884.2px,769.6px);opacity:1}
+73.42105%{transform:translate(884.2px,749.8px);opacity:1}
+73.68421%{transform:translate(884.2px,730px);opacity:1}
+73.94737%{transform:translate(904px,730px);opacity:1}
+74.21053%{transform:translate(904px,749.8px);opacity:1}
+74.47368%{transform:translate(904px,769.6px);opacity:1}
+74.73684%{transform:translate(904px,789.4px);opacity:1}
+75.00000%{transform:translate(904px,809.2px);opacity:1}
+75.26316%{transform:translate(904px,829px);opacity:1}
+75.52632%{transform:translate(904px,848.8px);opacity:1}
+75.78947%{transform:translate(923.8000000000001px,848.8px);opacity:1}
+76.05263%{transform:translate(923.8000000000001px,829px);opacity:1}
+76.31579%{transform:translate(923.8000000000001px,809.2px);opacity:1}
+76.57895%{transform:translate(923.8000000000001px,789.4px);opacity:1}
+76.84211%{transform:translate(923.8000000000001px,769.6px);opacity:1}
+77.10526%{transform:translate(923.8000000000001px,749.8px);opacity:1}
+77.36842%{transform:translate(923.8000000000001px,730px);opacity:1}
+77.63158%{transform:translate(943.6px,730px);opacity:1}
+77.89474%{transform:translate(943.6px,749.8px);opacity:1}
+78.15789%{transform:translate(943.6px,769.6px);opacity:1}
+78.42105%{transform:translate(943.6px,789.4px);opacity:1}
+78.68421%{transform:translate(943.6px,809.2px);opacity:1}
+78.94737%{transform:translate(943.6px,829px);opacity:1}
+79.21053%{transform:translate(943.6px,848.8px);opacity:1}
+79.47368%{transform:translate(963.4px,848.8px);opacity:1}
+79.73684%{transform:translate(963.4px,829px);opacity:1}
+80.00000%{transform:translate(963.4px,809.2px);opacity:1}
+80.26316%{transform:translate(963.4px,789.4px);opacity:1}
+80.52632%{transform:translate(963.4px,769.6px);opacity:1}
+80.78947%{transform:translate(963.4px,749.8px);opacity:1}
+81.05263%{transform:translate(963.4px,730px);opacity:1}
+81.31579%{transform:translate(983.2px,730px);opacity:1}
+81.57895%{transform:translate(983.2px,749.8px);opacity:1}
+81.84211%{transform:translate(983.2px,769.6px);opacity:1}
+82.10526%{transform:translate(983.2px,789.4px);opacity:1}
+82.36842%{transform:translate(983.2px,809.2px);opacity:1}
+82.63158%{transform:translate(983.2px,829px);opacity:1}
+82.89474%{transform:translate(983.2px,848.8px);opacity:1}
+83.15789%{transform:translate(1003px,848.8px);opacity:1}
+83.42105%{transform:translate(1003px,829px);opacity:1}
+83.68421%{transform:translate(1003px,809.2px);opacity:1}
+83.94737%{transform:translate(1003px,789.4px);opacity:1}
+84.21053%{transform:translate(1003px,769.6px);opacity:1}
+84.47368%{transform:translate(1003px,749.8px);opacity:1}
+84.73684%{transform:translate(1003px,730px);opacity:1}
+85.00000%{transform:translate(1022.8000000000001px,730px);opacity:1}
+85.26316%{transform:translate(1022.8000000000001px,749.8px);opacity:1}
+85.52632%{transform:translate(1022.8000000000001px,769.6px);opacity:1}
+85.78947%{transform:translate(1022.8000000000001px,789.4px);opacity:1}
+86.05263%{transform:translate(1022.8000000000001px,809.2px);opacity:1}
+86.31579%{transform:translate(1022.8000000000001px,829px);opacity:1}
+86.57895%{transform:translate(1022.8000000000001px,848.8px);opacity:1}
+86.84211%{transform:translate(1042.6px,848.8px);opacity:1}
+87.10526%{transform:translate(1042.6px,829px);opacity:1}
+87.36842%{transform:translate(1042.6px,809.2px);opacity:1}
+87.63158%{transform:translate(1042.6px,789.4px);opacity:1}
+87.89474%{transform:translate(1042.6px,769.6px);opacity:1}
+88.15789%{transform:translate(1042.6px,749.8px);opacity:1}
+88.42105%{transform:translate(1042.6px,730px);opacity:1}
+88.68421%{transform:translate(1062.4px,730px);opacity:1}
+88.94737%{transform:translate(1062.4px,749.8px);opacity:1}
+89.21053%{transform:translate(1062.4px,769.6px);opacity:1}
+89.47368%{transform:translate(1062.4px,789.4px);opacity:1}
+89.73684%{transform:translate(1062.4px,809.2px);opacity:1}
+90.00000%{transform:translate(1062.4px,829px);opacity:1}
+90.26316%{transform:translate(1062.4px,848.8px);opacity:1}
+90.52632%{transform:translate(1082.2px,848.8px);opacity:1}
+90.78947%{transform:translate(1082.2px,829px);opacity:1}
+91.05263%{transform:translate(1082.2px,809.2px);opacity:1}
+91.31579%{transform:translate(1082.2px,789.4px);opacity:1}
+91.57895%{transform:translate(1082.2px,769.6px);opacity:1}
+91.84211%{transform:translate(1082.2px,749.8px);opacity:1}
+92.10526%{transform:translate(1082.2px,730px);opacity:1}
+92.36842%{transform:translate(1102px,730px);opacity:1}
+92.63158%{transform:translate(1102px,749.8px);opacity:1}
+92.89474%{transform:translate(1102px,769.6px);opacity:1}
+93.15789%{transform:translate(1102px,789.4px);opacity:1}
+93.42105%{transform:translate(1102px,809.2px);opacity:1}
+93.68421%{transform:translate(1102px,829px);opacity:1}
+93.94737%{transform:translate(1102px,848.8px);opacity:1}
+94.21053%{transform:translate(1121.8000000000002px,848.8px);opacity:1}
+94.47368%{transform:translate(1121.8000000000002px,829px);opacity:1}
+94.73684%{transform:translate(1121.8000000000002px,809.2px);opacity:1}
+95.00000%{transform:translate(1121.8000000000002px,789.4px);opacity:1}
+95.26316%{transform:translate(1121.8000000000002px,769.6px);opacity:1}
+95.52632%{transform:translate(1121.8000000000002px,749.8px);opacity:1}
+95.78947%{transform:translate(1121.8000000000002px,730px);opacity:1}
+96.05263%{transform:translate(1141.6000000000001px,730px);opacity:1}
+96.31579%{transform:translate(1141.6000000000001px,749.8px);opacity:1}
+96.57895%{transform:translate(1141.6000000000001px,769.6px);opacity:1}
+96.84211%{transform:translate(1141.6000000000001px,789.4px);opacity:1}
+97.10526%{transform:translate(1141.6000000000001px,809.2px);opacity:1}
+97.36842%{transform:translate(1141.6000000000001px,829px);opacity:1}
+97.63158%{transform:translate(1141.6000000000001px,848.8px);opacity:1}
+97.89474%{transform:translate(1161.4px,848.8px);opacity:0}
+100%{opacity:0;transform:translate(1161.4px,848.8px)}}
 .segment{animation:travel 20900ms linear infinite}
-@keyframes eat291{0%,78.42105%{opacity:1}78.68421%,100%{opacity:0}} .day291{animation:eat291 20900ms linear infinite}
-@keyframes eat344{0%,92.36842%{opacity:1}92.63158%,100%{opacity:0}} .day344{animation:eat344 20900ms linear infinite}
-@keyframes eat345{0%,92.63158%{opacity:1}92.89474%,100%{opacity:0}} .day345{animation:eat345 20900ms linear infinite}
-@keyframes eat346{0%,92.89474%{opacity:1}93.15789%,100%{opacity:0}} .day346{animation:eat346 20900ms linear infinite}
-@keyframes eat347{0%,93.15789%{opacity:1}93.42105%,100%{opacity:0}} .day347{animation:eat347 20900ms linear infinite}
-@keyframes eat351{0%,94.21053%{opacity:1}94.47368%,100%{opacity:0}} .day351{animation:eat351 20900ms linear infinite}
-@keyframes eat352{0%,94.47368%{opacity:1}94.73684%,100%{opacity:0}} .day352{animation:eat352 20900ms linear infinite}
-@keyframes eat353{0%,94.73684%{opacity:1}95.00000%,100%{opacity:0}} .day353{animation:eat353 20900ms linear infinite}
-@keyframes eat354{0%,95.00000%{opacity:1}95.26316%,100%{opacity:0}} .day354{animation:eat354 20900ms linear infinite}
-@keyframes eat358{0%,96.05263%{opacity:1}96.31579%,100%{opacity:0}} .day358{animation:eat358 20900ms linear infinite}
-@keyframes eat359{0%,96.31579%{opacity:1}96.57895%,100%{opacity:0}} .day359{animation:eat359 20900ms linear infinite}
-@keyframes eat360{0%,96.57895%{opacity:1}96.84211%,100%{opacity:0}} .day360{animation:eat360 20900ms linear infinite}
-@keyframes eat364{0%,97.63158%{opacity:1}97.89474%,100%{opacity:0}} .day364{animation:eat364 20900ms linear infinite}
+@keyframes eat291{0%,78.42105%{opacity:1}78.68421%,98.68421%{opacity:0}100%{opacity:1}} .day291{animation:eat291 20900ms linear infinite}
+@keyframes eat344{0%,92.36842%{opacity:1}92.63158%,98.68421%{opacity:0}100%{opacity:1}} .day344{animation:eat344 20900ms linear infinite}
+@keyframes eat345{0%,92.63158%{opacity:1}92.89474%,98.68421%{opacity:0}100%{opacity:1}} .day345{animation:eat345 20900ms linear infinite}
+@keyframes eat346{0%,92.89474%{opacity:1}93.15789%,98.68421%{opacity:0}100%{opacity:1}} .day346{animation:eat346 20900ms linear infinite}
+@keyframes eat347{0%,93.15789%{opacity:1}93.42105%,98.68421%{opacity:0}100%{opacity:1}} .day347{animation:eat347 20900ms linear infinite}
+@keyframes eat351{0%,94.21053%{opacity:1}94.47368%,98.68421%{opacity:0}100%{opacity:1}} .day351{animation:eat351 20900ms linear infinite}
+@keyframes eat352{0%,94.47368%{opacity:1}94.73684%,98.68421%{opacity:0}100%{opacity:1}} .day352{animation:eat352 20900ms linear infinite}
+@keyframes eat353{0%,94.73684%{opacity:1}95.00000%,98.68421%{opacity:0}100%{opacity:1}} .day353{animation:eat353 20900ms linear infinite}
+@keyframes eat354{0%,95.00000%{opacity:1}95.26316%,98.68421%{opacity:0}100%{opacity:1}} .day354{animation:eat354 20900ms linear infinite}
+@keyframes eat358{0%,96.05263%{opacity:1}96.31579%,98.68421%{opacity:0}100%{opacity:1}} .day358{animation:eat358 20900ms linear infinite}
+@keyframes eat359{0%,96.31579%{opacity:1}96.57895%,98.68421%{opacity:0}100%{opacity:1}} .day359{animation:eat359 20900ms linear infinite}
+@keyframes eat360{0%,96.57895%{opacity:1}96.84211%,98.68421%{opacity:0}100%{opacity:1}} .day360{animation:eat360 20900ms linear infinite}
+@keyframes eat364{0%,97.63158%{opacity:1}97.89474%,98.68421%{opacity:0}100%{opacity:1}} .day364{animation:eat364 20900ms linear infinite}
 }</style>
-<rect width="1200" height="844" rx="20" fill="#FAF7F2"/>
-<rect x="2" y="2" width="1196" height="840" rx="18" stroke="#50232a" stroke-width="2" fill="url(#wine)"/>
-<text x="65" y="72" fill="#ede1cc" text-anchor="start" font-size="37" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">CONTRIBUTIONS</text><text x="65" y="183" fill="#f4efe6" text-anchor="start" font-size="98" font-family="Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif">379</text>
-<text x="640" y="72" fill="#ede1cc" text-anchor="start" font-size="37" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">ACTIVE DAYS</text><text x="640" y="183" fill="#f4efe6" text-anchor="start" font-size="98" font-family="Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif">13</text>
-<text x="65" y="258" fill="#ede1cc" text-anchor="start" font-size="37" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">LONGEST STREAK</text><text x="65" y="369" fill="#f4efe6" text-anchor="start" font-size="98" font-family="Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif">7</text>
-<text x="640" y="258" fill="#ede1cc" text-anchor="start" font-size="37" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">BUSIEST DAY</text><text x="640" y="369" fill="#f4efe6" text-anchor="start" font-size="98" font-family="Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif">108</text>
-<path d="M66 410H1134" stroke="rgba(246,236,218,0.13)" stroke-width="2"/>
-<text x="112" y="476" fill="#cabfba" text-anchor="start" font-size="33" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Jan</text>
-<text x="292" y="476" fill="#cabfba" text-anchor="start" font-size="33" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Mar</text>
-<text x="452" y="476" fill="#cabfba" text-anchor="start" font-size="33" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">May</text>
-<text x="632" y="476" fill="#cabfba" text-anchor="start" font-size="33" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Jul</text>
-<text x="812" y="476" fill="#cabfba" text-anchor="start" font-size="33" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Sep</text>
-<text x="992" y="476" fill="#cabfba" text-anchor="start" font-size="33" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Nov</text>
-<path d="M72 628h16M92 628h16M92 608h16M92 588h16M92 568h16M92 548h16M92 528h16M92 508h16M112 508h16M112 528h16M112 548h16M112 568h16M112 588h16M112 608h16M112 628h16M132 628h16M132 608h16M132 588h16M132 568h16M132 548h16M132 528h16M132 508h16M152 508h16M152 528h16M152 548h16M152 568h16M152 588h16M152 608h16M152 628h16M172 628h16M172 608h16M172 588h16M172 568h16M172 548h16M172 528h16M172 508h16M192 508h16M192 528h16M192 548h16M192 568h16M192 588h16M192 608h16M192 628h16M212 628h16M212 608h16M212 588h16M212 568h16M212 548h16M212 528h16M212 508h16M232 508h16M232 528h16M232 548h16M232 568h16M232 588h16M232 608h16M232 628h16M252 628h16M252 608h16M252 588h16M252 568h16M252 548h16M252 528h16M252 508h16M272 508h16M272 528h16M272 548h16M272 568h16M272 588h16M272 608h16M272 628h16M292 628h16M292 608h16M292 588h16M292 568h16M292 548h16M292 528h16M292 508h16M312 508h16M312 528h16M312 548h16M312 568h16M312 588h16M312 608h16M312 628h16M332 628h16M332 608h16M332 588h16M332 568h16M332 548h16M332 528h16M332 508h16M352 508h16M352 528h16M352 548h16M352 568h16M352 588h16M352 608h16M352 628h16M372 628h16M372 608h16M372 588h16M372 568h16M372 548h16M372 528h16M372 508h16M392 508h16M392 528h16M392 548h16M392 568h16M392 588h16M392 608h16M392 628h16M412 628h16M412 608h16M412 588h16M412 568h16M412 548h16M412 528h16M412 508h16M432 508h16M432 528h16M432 548h16M432 568h16M432 588h16M432 608h16M432 628h16M452 628h16M452 608h16M452 588h16M452 568h16M452 548h16M452 528h16M452 508h16M472 508h16M472 528h16M472 548h16M472 568h16M472 588h16M472 608h16M472 628h16M492 628h16M492 608h16M492 588h16M492 568h16M492 548h16M492 528h16M492 508h16M512 508h16M512 528h16M512 548h16M512 568h16M512 588h16M512 608h16M512 628h16M532 628h16M532 608h16M532 588h16M532 568h16M532 548h16M532 528h16M532 508h16M552 508h16M552 528h16M552 548h16M552 568h16M552 588h16M552 608h16M552 628h16M572 628h16M572 608h16M572 588h16M572 568h16M572 548h16M572 528h16M572 508h16M592 508h16M592 528h16M592 548h16M592 568h16M592 588h16M592 608h16M592 628h16M612 628h16M612 608h16M612 588h16M612 568h16M612 548h16M612 528h16M612 508h16M632 508h16M632 528h16M632 548h16M632 568h16M632 588h16M632 608h16M632 628h16M652 628h16M652 608h16M652 588h16M652 568h16M652 548h16M652 528h16M652 508h16M672 508h16M672 528h16M672 548h16M672 568h16M672 588h16M672 608h16M672 628h16M692 628h16M692 608h16M692 588h16M692 568h16M692 548h16M692 528h16M692 508h16M712 508h16M712 528h16M712 548h16M712 568h16M712 588h16M712 608h16M712 628h16M732 628h16M732 608h16M732 588h16M732 568h16M732 548h16M732 528h16M732 508h16M752 508h16M752 528h16M752 548h16M752 568h16M752 588h16M752 608h16M752 628h16M772 628h16M772 608h16M772 588h16M772 568h16M772 548h16M772 528h16M772 508h16M792 508h16M792 528h16M792 548h16M792 568h16M792 588h16M792 608h16M792 628h16M812 628h16M812 608h16M812 588h16M812 568h16M812 548h16M812 528h16M812 508h16M832 508h16M832 528h16M832 548h16M832 568h16M832 588h16M832 608h16M832 628h16M852 628h16M852 608h16M852 588h16M852 568h16M852 548h16M852 528h16M852 508h16M872 508h16M872 528h16M872 548h16M872 568h16M872 588h16M872 608h16M872 628h16M892 628h16M892 608h16M892 588h16M892 568h16M892 548h16M892 528h16M892 508h16M912 508h16M912 528h16M912 548h16M912 568h16M912 588h16M912 608h16M912 628h16M932 628h16M932 608h16M932 588h16M932 568h16M932 548h16M932 528h16M932 508h16M952 508h16M952 528h16M952 548h16M952 568h16M952 588h16M952 608h16M952 628h16M972 628h16M972 608h16M972 588h16M972 568h16M972 548h16M972 528h16M972 508h16M992 508h16M992 528h16M992 548h16M992 568h16M992 588h16M992 608h16M992 628h16M1012 628h16M1012 608h16M1012 588h16M1012 568h16M1012 548h16M1012 528h16M1012 508h16M1032 508h16M1032 528h16M1032 548h16M1032 568h16M1032 588h16M1032 608h16M1032 628h16M1052 628h16M1052 608h16M1052 588h16M1052 568h16M1052 548h16M1052 528h16M1052 508h16M1072 508h16M1072 528h16M1072 548h16M1072 568h16M1072 588h16M1072 608h16M1072 628h16M1092 628h16M1092 608h16M1092 588h16M1092 568h16M1092 548h16M1092 528h16M1092 508h16M1112 508h16M1112 528h16M1112 548h16M1112 568h16M1112 588h16M1112 608h16M1112 628h16" stroke="#24161a" stroke-width="16"/>
-<rect class="day291" x="912" y="560" width="16" height="16" rx="3" fill="#35171d"/>
-<rect class="day344" x="1072" y="500" width="16" height="16" rx="3" fill="#602934"/>
-<rect class="day345" x="1072" y="520" width="16" height="16" rx="3" fill="#d3bda1"/>
-<rect class="day346" x="1072" y="540" width="16" height="16" rx="3" fill="#ede1cc"/>
-<rect class="day347" x="1072" y="560" width="16" height="16" rx="3" fill="#ede1cc"/>
-<rect class="day351" x="1092" y="620" width="16" height="16" rx="3" fill="#d3bda1"/>
-<rect class="day352" x="1092" y="600" width="16" height="16" rx="3" fill="#d3bda1"/>
-<rect class="day353" x="1092" y="580" width="16" height="16" rx="3" fill="#50232a"/>
-<rect class="day354" x="1092" y="560" width="16" height="16" rx="3" fill="#ede1cc"/>
-<rect class="day358" x="1112" y="500" width="16" height="16" rx="3" fill="#ede1cc"/>
-<rect class="day359" x="1112" y="520" width="16" height="16" rx="3" fill="#ede1cc"/>
-<rect class="day360" x="1112" y="540" width="16" height="16" rx="3" fill="#d3bda1"/>
-<rect class="day364" x="1112" y="620" width="16" height="16" rx="3" fill="#35171d"/>
-<path d="M1092 648v9H1128v-9" fill="none" stroke="#ede1cc" stroke-width="3"/><text x="68" y="723" fill="#ede1cc" text-anchor="start" font-size="36" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Longest streak · 7 days · Dec 9 – Dec 15</text>
-<text x="68" y="800" fill="#cabfba" text-anchor="start" font-size="34" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">2025-12-20 – 2026-12-19 · UTC</text>
-<g class="segment" style="animation-delay:440ms"><rect x="-4.52" y="-4.52" width="9.04" height="9.04" rx="2.1695999999999995" fill="#693533"/></g>
-<g class="segment" style="animation-delay:385ms"><rect x="-5.08" y="-5.08" width="10.16" height="10.16" rx="2.4384" fill="#764039"/></g>
-<g class="segment" style="animation-delay:330ms"><rect x="-5.64" y="-5.64" width="11.28" height="11.28" rx="2.7072" fill="#895646"/></g>
-<g class="segment" style="animation-delay:275ms"><rect x="-6.199999999999999" y="-6.199999999999999" width="12.399999999999999" height="12.399999999999999" rx="2.9759999999999995" fill="#95644f"/></g>
-<g class="segment" style="animation-delay:220ms"><rect x="-6.76" y="-6.76" width="13.52" height="13.52" rx="3.2447999999999997" fill="#ad876c"/></g>
-<g class="segment" style="animation-delay:165ms"><rect x="-7.32" y="-7.32" width="14.64" height="14.64" rx="3.5136" fill="#c5a683"/></g>
-<g class="segment" style="animation-delay:110ms"><rect x="-7.88" y="-7.88" width="15.76" height="15.76" rx="3.7824" fill="#d2bda0"/></g>
-<g class="segment" style="animation-delay:55ms"><rect x="-8.44" y="-8.44" width="16.88" height="16.88" rx="4.0512" fill="#e6d9c5"/></g>
-<g class="segment" style="animation-delay:0ms"><rect x="-9" y="-9" width="18" height="18" rx="4.32" fill="#f4efe6"/><circle cx="3" cy="-3.5" r="1.65"/><circle cx="3" cy="3.5" r="1.65"/></g>
+<rect width="1200" height="1190" rx="20" fill="#FAF7F2"/>
+<rect x="3" y="3" width="1194" height="1184" rx="20" fill="url(#m2-bg)" stroke="#8E1F36" stroke-opacity=".58" stroke-width="1.6"/><g class="moving" style="--lag:-2.3s;--cycle:5.8s">
+      <rect x="3" y="3" width="1194" height="1184" rx="20" class="trace" pathLength="1000" stroke="url(#h-trace)" stroke-width="3.2"/>
+      <rect x="3" y="3" width="1194" height="1184" rx="20" class="trace tip" pathLength="1000" stroke="#F3ECEE" stroke-width="2.8"/>
+    </g>
+<rect x="5" y="5" width="1190" height="1180" rx="19" fill="url(#m2-glow)"/>
+<g class="moving"><g opacity="0.42"><circle cx="31" cy="35" r="1" fill="white" style="--dx:39px;--dy:-31px;animation:drift 3s ease-in-out -0s infinite"/></g><g opacity="0.75"><circle cx="410" cy="111" r="1.46" fill="white" style="--dx:-26px;--dy:-47px;animation:drift 3.68s ease-in-out -0.87s infinite"/></g><g opacity="0.96"><circle cx="789" cy="161" r="1.92" fill="white" style="--dx:39px;--dy:-63px;animation:drift 4.36s ease-in-out -1.74s infinite"/></g><g opacity="0.55"><circle cx="1168" cy="185" r="2.38" fill="white" style="--dx:-26px;--dy:-79px;animation:drift 5.04s ease-in-out -2.61s infinite"/></g><g opacity="0.42"><circle cx="371" cy="183" r="1" fill="white" style="--dx:39px;--dy:-31px;animation:drift 5.720000000000001s ease-in-out -3.48s infinite"/></g><g opacity="0.75"><circle cx="750" cy="155" r="1.46" fill="white" style="--dx:-26px;--dy:-47px;animation:drift 3s ease-in-out -4.35s infinite"/></g><g opacity="0.96"><circle cx="1129" cy="101" r="1.92" fill="white" style="--dx:39px;--dy:-63px;animation:drift 3.68s ease-in-out -5.22s infinite"/></g><g opacity="0.55"><circle cx="332" cy="21" r="2.38" fill="white" style="--dx:-26px;--dy:-79px;animation:drift 4.36s ease-in-out -6.09s infinite"/></g><g opacity="0.42"><circle cx="711" cy="107" r="1" fill="white" style="--dx:39px;--dy:-31px;animation:drift 5.04s ease-in-out -6.96s infinite"/></g><g opacity="0.75"><circle cx="1090" cy="167" r="1.46" fill="white" style="--dx:-26px;--dy:-47px;animation:drift 5.720000000000001s ease-in-out -7.83s infinite"/></g><g opacity="0.96"><circle cx="293" cy="201" r="1.92" fill="white" style="--dx:39px;--dy:-63px;animation:drift 3s ease-in-out -8.7s infinite"/></g><g opacity="0.55"><circle cx="672" cy="17" r="2.38" fill="white" style="--dx:-26px;--dy:-79px;animation:drift 3.68s ease-in-out -9.57s infinite"/></g></g><path d="M55 640H1145" stroke="#8E1F36" stroke-width="2" fill="none"/>
+    <g class="moving"><g style="offset-path:path('M55 640H1145');animation:run 3.8s linear -1s infinite"><circle cx="0" cy="0" r="16" fill="url(#pulse)"/><circle cx="0" cy="0" r="4" fill="#FFFFFF"/></g></g>
+<text x="56" y="78" fill="#FFFFFF" text-anchor="start" font-size="46" font-family="Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif">Public contributions</text><text x="56" y="146" fill="#B9ADB1" text-anchor="start" font-size="33" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Each square is one day.</text><text x="56" y="194" fill="#B9ADB1" text-anchor="start" font-size="33" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Brightness tracks the count.</text><rect x="54" y="237" width="533" height="170" rx="16" fill="#0B0407" stroke="#8E1F36" stroke-opacity=".58" stroke-width="1.6"/><g class="moving" style="--lag:-0s;--cycle:3.9s">
+      <rect x="54" y="237" width="533" height="170" rx="16" class="trace" pathLength="1000" stroke="url(#h-trace)" stroke-width="3.2"/>
+      <rect x="54" y="237" width="533" height="170" rx="16" class="trace tip" pathLength="1000" stroke="#F3ECEE" stroke-width="2.8"/>
+    </g><text x="75" y="289" fill="#F3ECEE" text-anchor="start" font-size="37" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">CONTRIBUTIONS</text><text x="75" y="373" fill="#FFFFFF" text-anchor="start" font-size="77" font-family="Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif">379</text>
+<rect x="612" y="237" width="533" height="170" rx="16" fill="#0B0407" stroke="#8E1F36" stroke-opacity=".58" stroke-width="1.6"/><g class="moving" style="--lag:-0.97s;--cycle:3.9s">
+      <rect x="612" y="237" width="533" height="170" rx="16" class="trace" pathLength="1000" stroke="url(#h-trace)" stroke-width="3.2"/>
+      <rect x="612" y="237" width="533" height="170" rx="16" class="trace tip" pathLength="1000" stroke="#F3ECEE" stroke-width="2.8"/>
+    </g><text x="633" y="289" fill="#F3ECEE" text-anchor="start" font-size="37" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">ACTIVE DAYS</text><text x="633" y="373" fill="#FFFFFF" text-anchor="start" font-size="77" font-family="Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif">13</text>
+<rect x="54" y="427" width="533" height="170" rx="16" fill="#0B0407" stroke="#8E1F36" stroke-opacity=".58" stroke-width="1.6"/><g class="moving" style="--lag:-1.94s;--cycle:3.9s">
+      <rect x="54" y="427" width="533" height="170" rx="16" class="trace" pathLength="1000" stroke="url(#h-trace)" stroke-width="3.2"/>
+      <rect x="54" y="427" width="533" height="170" rx="16" class="trace tip" pathLength="1000" stroke="#F3ECEE" stroke-width="2.8"/>
+    </g><text x="75" y="479" fill="#F3ECEE" text-anchor="start" font-size="37" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">LONGEST STREAK</text><text x="75" y="563" fill="#FFFFFF" text-anchor="start" font-size="77" font-family="Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif">7</text>
+<rect x="612" y="427" width="533" height="170" rx="16" fill="#0B0407" stroke="#8E1F36" stroke-opacity=".58" stroke-width="1.6"/><g class="moving" style="--lag:-2.91s;--cycle:3.9s">
+      <rect x="612" y="427" width="533" height="170" rx="16" class="trace" pathLength="1000" stroke="url(#h-trace)" stroke-width="3.2"/>
+      <rect x="612" y="427" width="533" height="170" rx="16" class="trace tip" pathLength="1000" stroke="#F3ECEE" stroke-width="2.8"/>
+    </g><text x="633" y="479" fill="#F3ECEE" text-anchor="start" font-size="37" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">BUSIEST DAY</text><text x="633" y="563" fill="#FFFFFF" text-anchor="start" font-size="77" font-family="Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif">108</text><text x="1112" y="557" fill="#D45B72" text-anchor="end" font-size="34" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Dec 1</text>
+<text x="143.6" y="698" fill="#B9ADB1" text-anchor="start" font-size="33" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Jan</text>
+<text x="321.8" y="698" fill="#B9ADB1" text-anchor="start" font-size="33" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Mar</text>
+<text x="480.2" y="698" fill="#B9ADB1" text-anchor="start" font-size="33" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">May</text>
+<text x="658.4" y="698" fill="#B9ADB1" text-anchor="start" font-size="33" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Jul</text>
+<text x="836.6" y="698" fill="#B9ADB1" text-anchor="start" font-size="33" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Sep</text>
+<text x="1014.8000000000001" y="698" fill="#B9ADB1" text-anchor="start" font-size="33" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Nov</text><text x="91" y="740" fill="#B9ADB1" text-anchor="end" font-size="28" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Sun</text><text x="91" y="779.6" fill="#B9ADB1" text-anchor="end" font-size="28" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Tue</text><text x="91" y="819.2" fill="#B9ADB1" text-anchor="end" font-size="28" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Thu</text><text x="91" y="858.8" fill="#B9ADB1" text-anchor="end" font-size="28" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Sat</text>
+<path d="M104 848.8h16M123.80000000000001 848.8h16M123.80000000000001 829h16M123.80000000000001 809.2h16M123.80000000000001 789.4h16M123.80000000000001 769.6h16M123.80000000000001 749.8h16M123.80000000000001 730h16M143.6 730h16M143.6 749.8h16M143.6 769.6h16M143.6 789.4h16M143.6 809.2h16M143.6 829h16M143.6 848.8h16M163.4 848.8h16M163.4 829h16M163.4 809.2h16M163.4 789.4h16M163.4 769.6h16M163.4 749.8h16M163.4 730h16M183.2 730h16M183.2 749.8h16M183.2 769.6h16M183.2 789.4h16M183.2 809.2h16M183.2 829h16M183.2 848.8h16M203 848.8h16M203 829h16M203 809.2h16M203 789.4h16M203 769.6h16M203 749.8h16M203 730h16M222.8 730h16M222.8 749.8h16M222.8 769.6h16M222.8 789.4h16M222.8 809.2h16M222.8 829h16M222.8 848.8h16M242.6 848.8h16M242.6 829h16M242.6 809.2h16M242.6 789.4h16M242.6 769.6h16M242.6 749.8h16M242.6 730h16M262.4 730h16M262.4 749.8h16M262.4 769.6h16M262.4 789.4h16M262.4 809.2h16M262.4 829h16M262.4 848.8h16M282.20000000000005 848.8h16M282.20000000000005 829h16M282.20000000000005 809.2h16M282.20000000000005 789.4h16M282.20000000000005 769.6h16M282.20000000000005 749.8h16M282.20000000000005 730h16M302 730h16M302 749.8h16M302 769.6h16M302 789.4h16M302 809.2h16M302 829h16M302 848.8h16M321.8 848.8h16M321.8 829h16M321.8 809.2h16M321.8 789.4h16M321.8 769.6h16M321.8 749.8h16M321.8 730h16M341.6 730h16M341.6 749.8h16M341.6 769.6h16M341.6 789.4h16M341.6 809.2h16M341.6 829h16M341.6 848.8h16M361.40000000000003 848.8h16M361.40000000000003 829h16M361.40000000000003 809.2h16M361.40000000000003 789.4h16M361.40000000000003 769.6h16M361.40000000000003 749.8h16M361.40000000000003 730h16M381.2 730h16M381.2 749.8h16M381.2 769.6h16M381.2 789.4h16M381.2 809.2h16M381.2 829h16M381.2 848.8h16M401 848.8h16M401 829h16M401 809.2h16M401 789.4h16M401 769.6h16M401 749.8h16M401 730h16M420.8 730h16M420.8 749.8h16M420.8 769.6h16M420.8 789.4h16M420.8 809.2h16M420.8 829h16M420.8 848.8h16M440.6 848.8h16M440.6 829h16M440.6 809.2h16M440.6 789.4h16M440.6 769.6h16M440.6 749.8h16M440.6 730h16M460.40000000000003 730h16M460.40000000000003 749.8h16M460.40000000000003 769.6h16M460.40000000000003 789.4h16M460.40000000000003 809.2h16M460.40000000000003 829h16M460.40000000000003 848.8h16M480.2 848.8h16M480.2 829h16M480.2 809.2h16M480.2 789.4h16M480.2 769.6h16M480.2 749.8h16M480.2 730h16M500 730h16M500 749.8h16M500 769.6h16M500 789.4h16M500 809.2h16M500 829h16M500 848.8h16M519.8 848.8h16M519.8 829h16M519.8 809.2h16M519.8 789.4h16M519.8 769.6h16M519.8 749.8h16M519.8 730h16M539.6 730h16M539.6 749.8h16M539.6 769.6h16M539.6 789.4h16M539.6 809.2h16M539.6 829h16M539.6 848.8h16M559.4000000000001 848.8h16M559.4000000000001 829h16M559.4000000000001 809.2h16M559.4000000000001 789.4h16M559.4000000000001 769.6h16M559.4000000000001 749.8h16M559.4000000000001 730h16M579.2 730h16M579.2 749.8h16M579.2 769.6h16M579.2 789.4h16M579.2 809.2h16M579.2 829h16M579.2 848.8h16M599 848.8h16M599 829h16M599 809.2h16M599 789.4h16M599 769.6h16M599 749.8h16M599 730h16M618.8000000000001 730h16M618.8000000000001 749.8h16M618.8000000000001 769.6h16M618.8000000000001 789.4h16M618.8000000000001 809.2h16M618.8000000000001 829h16M618.8000000000001 848.8h16M638.6 848.8h16M638.6 829h16M638.6 809.2h16M638.6 789.4h16M638.6 769.6h16M638.6 749.8h16M638.6 730h16M658.4 730h16M658.4 749.8h16M658.4 769.6h16M658.4 789.4h16M658.4 809.2h16M658.4 829h16M658.4 848.8h16M678.2 848.8h16M678.2 829h16M678.2 809.2h16M678.2 789.4h16M678.2 769.6h16M678.2 749.8h16M678.2 730h16M698 730h16M698 749.8h16M698 769.6h16M698 789.4h16M698 809.2h16M698 829h16M698 848.8h16M717.8000000000001 848.8h16M717.8000000000001 829h16M717.8000000000001 809.2h16M717.8000000000001 789.4h16M717.8000000000001 769.6h16M717.8000000000001 749.8h16M717.8000000000001 730h16M737.6 730h16M737.6 749.8h16M737.6 769.6h16M737.6 789.4h16M737.6 809.2h16M737.6 829h16M737.6 848.8h16M757.4 848.8h16M757.4 829h16M757.4 809.2h16M757.4 789.4h16M757.4 769.6h16M757.4 749.8h16M757.4 730h16M777.2 730h16M777.2 749.8h16M777.2 769.6h16M777.2 789.4h16M777.2 809.2h16M777.2 829h16M777.2 848.8h16M797 848.8h16M797 829h16M797 809.2h16M797 789.4h16M797 769.6h16M797 749.8h16M797 730h16M816.8000000000001 730h16M816.8000000000001 749.8h16M816.8000000000001 769.6h16M816.8000000000001 789.4h16M816.8000000000001 809.2h16M816.8000000000001 829h16M816.8000000000001 848.8h16M836.6 848.8h16M836.6 829h16M836.6 809.2h16M836.6 789.4h16M836.6 769.6h16M836.6 749.8h16M836.6 730h16M856.4 730h16M856.4 749.8h16M856.4 769.6h16M856.4 789.4h16M856.4 809.2h16M856.4 829h16M856.4 848.8h16M876.2 848.8h16M876.2 829h16M876.2 809.2h16M876.2 789.4h16M876.2 769.6h16M876.2 749.8h16M876.2 730h16M896 730h16M896 749.8h16M896 769.6h16M896 789.4h16M896 809.2h16M896 829h16M896 848.8h16M915.8000000000001 848.8h16M915.8000000000001 829h16M915.8000000000001 809.2h16M915.8000000000001 789.4h16M915.8000000000001 769.6h16M915.8000000000001 749.8h16M915.8000000000001 730h16M935.6 730h16M935.6 749.8h16M935.6 769.6h16M935.6 789.4h16M935.6 809.2h16M935.6 829h16M935.6 848.8h16M955.4 848.8h16M955.4 829h16M955.4 809.2h16M955.4 789.4h16M955.4 769.6h16M955.4 749.8h16M955.4 730h16M975.2 730h16M975.2 749.8h16M975.2 769.6h16M975.2 789.4h16M975.2 809.2h16M975.2 829h16M975.2 848.8h16M995 848.8h16M995 829h16M995 809.2h16M995 789.4h16M995 769.6h16M995 749.8h16M995 730h16M1014.8000000000001 730h16M1014.8000000000001 749.8h16M1014.8000000000001 769.6h16M1014.8000000000001 789.4h16M1014.8000000000001 809.2h16M1014.8000000000001 829h16M1014.8000000000001 848.8h16M1034.6 848.8h16M1034.6 829h16M1034.6 809.2h16M1034.6 789.4h16M1034.6 769.6h16M1034.6 749.8h16M1034.6 730h16M1054.4 730h16M1054.4 749.8h16M1054.4 769.6h16M1054.4 789.4h16M1054.4 809.2h16M1054.4 829h16M1054.4 848.8h16M1074.2 848.8h16M1074.2 829h16M1074.2 809.2h16M1074.2 789.4h16M1074.2 769.6h16M1074.2 749.8h16M1074.2 730h16M1094 730h16M1094 749.8h16M1094 769.6h16M1094 789.4h16M1094 809.2h16M1094 829h16M1094 848.8h16M1113.8000000000002 848.8h16M1113.8000000000002 829h16M1113.8000000000002 809.2h16M1113.8000000000002 789.4h16M1113.8000000000002 769.6h16M1113.8000000000002 749.8h16M1113.8000000000002 730h16M1133.6000000000001 730h16M1133.6000000000001 749.8h16M1133.6000000000001 769.6h16M1133.6000000000001 789.4h16M1133.6000000000001 809.2h16M1133.6000000000001 829h16M1133.6000000000001 848.8h16" stroke="#1F0911" stroke-width="16"/>
+<rect class="day291" x="935.6" y="781.4" width="16" height="16" rx="2" fill="#3A0B17"/>
+<rect class="day344" x="1094" y="722" width="16" height="16" rx="2" fill="#8E1F36"/>
+<rect class="day345" x="1094" y="741.8" width="16" height="16" rx="2" fill="#B8334E"/>
+<rect class="day346" x="1094" y="761.6" width="16" height="16" rx="2" fill="#D45B72"/>
+<rect class="day347" x="1094" y="781.4" width="16" height="16" rx="2" fill="#D45B72"/>
+<rect class="day351" x="1113.8000000000002" y="840.8" width="16" height="16" rx="2" fill="#B8334E"/>
+<rect class="day352" x="1113.8000000000002" y="821" width="16" height="16" rx="2" fill="#B8334E"/>
+<rect class="day353" x="1113.8000000000002" y="801.2" width="16" height="16" rx="2" fill="#5E1225"/>
+<rect class="day354" x="1113.8000000000002" y="781.4" width="16" height="16" rx="2" fill="#D45B72"/>
+<rect class="day358" x="1133.6000000000001" y="722" width="16" height="16" rx="2" fill="#D45B72"/>
+<rect class="day359" x="1133.6000000000001" y="741.8" width="16" height="16" rx="2" fill="#D45B72"/>
+<rect class="day360" x="1133.6000000000001" y="761.6" width="16" height="16" rx="2" fill="#B8334E"/>
+<rect class="day364" x="1133.6000000000001" y="840.8" width="16" height="16" rx="2" fill="#3A0B17"/>
+<path d="M1113.8000000000002 870v9H1149.6000000000001v-9" fill="none" stroke="#F3ECEE" stroke-width="3"/><text x="56" y="948" fill="#F3ECEE" text-anchor="start" font-size="34" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Longest streak · 7 days · Dec 9 – Dec 15</text><text x="56" y="1020" fill="#B9ADB1" text-anchor="start" font-size="34" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Less</text><rect x="166" y="990" width="43" height="43" rx="4" fill="#1F0911" stroke="#8C7E83" stroke-opacity=".4"/><rect x="218" y="990" width="43" height="43" rx="4" fill="#3A0B17" stroke="#8C7E83" stroke-opacity=".4"/><rect x="270" y="990" width="43" height="43" rx="4" fill="#5E1225" stroke="#8C7E83" stroke-opacity=".4"/><rect x="322" y="990" width="43" height="43" rx="4" fill="#8E1F36" stroke="#8C7E83" stroke-opacity=".4"/><rect x="374" y="990" width="43" height="43" rx="4" fill="#B8334E" stroke="#8C7E83" stroke-opacity=".4"/><rect x="426" y="990" width="43" height="43" rx="4" fill="#D45B72" stroke="#8C7E83" stroke-opacity=".4"/><text x="499" y="1020" fill="#B9ADB1" text-anchor="start" font-size="34" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">More</text>
+<text x="56" y="1090" fill="#F3ECEE" text-anchor="start" font-size="33" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">2025-12-20 – 2026-12-19 · UTC</text>
+<text x="56" y="1148" fill="#B9ADB1" text-anchor="start" font-size="29" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">GitHub GraphQL · Taha-67</text>
+<text x="1144" y="1148" fill="#B9ADB1" text-anchor="end" font-size="29" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">Updated 2026-12-19 17:12 UTC</text>
+<g class="segment" style="animation-delay:440ms"><rect x="-6.0600000000000005" y="-6.0600000000000005" width="12.120000000000001" height="12.120000000000001" rx="2.9088000000000003" fill="#6B152B"/></g>
+<g class="segment" style="animation-delay:385ms"><rect x="-6.49" y="-6.49" width="12.98" height="12.98" rx="3.1152" fill="#8E1F36"/></g>
+<g class="segment" style="animation-delay:330ms"><rect x="-6.92" y="-6.92" width="13.84" height="13.84" rx="3.3215999999999997" fill="#8E1F36"/></g>
+<g class="segment" style="animation-delay:275ms"><rect x="-7.35" y="-7.35" width="14.7" height="14.7" rx="3.5279999999999996" fill="#B8334E"/></g>
+<g class="segment" style="animation-delay:220ms"><rect x="-7.78" y="-7.78" width="15.56" height="15.56" rx="3.7344" fill="#B8334E"/></g>
+<g class="segment" style="animation-delay:165ms"><rect x="-8.21" y="-8.21" width="16.42" height="16.42" rx="3.9408000000000003" fill="#D45B72"/></g>
+<g class="segment" style="animation-delay:110ms"><rect x="-8.64" y="-8.64" width="17.28" height="17.28" rx="4.1472" fill="#D45B72"/></g>
+<g class="segment" style="animation-delay:55ms"><rect x="-9.07" y="-9.07" width="18.14" height="18.14" rx="4.3536" fill="#F3ECEE"/></g>
+<g class="segment" style="animation-delay:0ms"><rect x="-9.5" y="-9.5" width="19" height="19" rx="4.56" fill="#FFFFFF"/><circle cx="3" cy="-3.5" r="1.65"/><circle cx="3" cy="3.5" r="1.65"/></g>
 </svg>
