@@ -50,13 +50,13 @@ export const dot=(x,y,r,color=white)=>`<circle cx="${x}" cy="${y}" r="${r}" fill
 export const beacon=(x,y)=>dot(x,y,16,'url(#pulse)')+dot(x,y,4);
 
 // Normalize to the rounded perimeter so no corner jumps or phase reset can occur.
-export function frame(x,y,w,h,phase=0,fill='#0B0407',r=18,animated=true){
+export function frame(x,y,w,h,phase=0,fill='url(#m2-bg)',r=18,animated=true){
   const box=`x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"`;
   const speed=w>900||h>650?5.8:3.9;
   return `<rect ${box} fill="${fill}" stroke="#8E1F36" stroke-opacity=".58" stroke-width="1.6"/>`+
     (animated?`<g class="moving" style="--lag:-${phase}s;--cycle:${speed}s">
-      <rect ${box} class="trace" pathLength="1000" stroke="url(#h-trace)" stroke-width="3.2"/>
-      <rect ${box} class="trace tip" pathLength="1000" stroke="#F3ECEE" stroke-width="2.8"/>
+      ${[180,148,116,83,54,30,15,6].map((arc,i)=>
+        `<rect ${box} class="trace" pathLength="1000" stroke="${['#5E1225','#8E1F36','#8E1F36','#B8334E','#B8334E','#D45B72','#F3ECEE','#FFFFFF'][i]}" stroke-opacity="${.24+i*.08}" stroke-width="${1.6+i*.15}" stroke-dasharray="${arc} ${1000-arc}" style="--tail:${arc-180}"/>`).join('')}
     </g>`:'');
 }
 export function signal(d,delay=0,seconds=2.9){
@@ -66,7 +66,7 @@ export function signal(d,delay=0,seconds=2.9){
 export function dust(w,h,n=27){
   return '<g class="moving">'+Array.from({length:n},(_,i)=>{
     const x=12+(i*379+19)%(w-24),y=12+(i*i*179+i*89+23)%(h-24);
-    return `<g opacity="${[.42,.75,.96,.55][i%4]}"><circle cx="${x}" cy="${y}" r="${1+i%4*.46}" fill="white" style="--dx:${i%2?-26:39}px;--dy:-${31+i%4*16}px;animation:drift ${3+i%5*.68}s ease-in-out -${i*.87}s infinite"/></g>`;
+    return `<g opacity="${[.42,.75,.96,.55][i%4]}"><circle cx="${x}" cy="${y}" r="${1+i%4*.46}" fill="white" style="--dx:${i%2?-26:39}px;--dy:-${31+i%4*16}px;animation:drift ${2.8+i%5*.53}s ease-in-out -${i*.87}s infinite"/></g>`;
   }).join('')+'</g>';
 }
 export const style=`<style>
@@ -74,11 +74,9 @@ export const style=`<style>
 .italic{font-style:italic}
 .body{font-family:"Space Grotesk",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
 .mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.035em}
-.trace{fill:none;stroke-dasharray:185 815;stroke-linecap:round;animation:perimeter var(--cycle) linear var(--lag) infinite}
-.tip{stroke-dasharray:23 977;stroke-dashoffset:-162}
-@keyframes perimeter{to{stroke-dashoffset:-1000}}
-@keyframes tip{from{stroke-dashoffset:-162}to{stroke-dashoffset:-1162}}
-.tip{animation-name:tip}
+.trace{fill:none;stroke-linecap:round;animation:perimeter var(--cycle) linear var(--lag) infinite}
+@keyframes perimeter{from{stroke-dashoffset:var(--tail)}to{stroke-dashoffset:calc(var(--tail) - 1000)}}
+@media(prefers-color-scheme:light){.editorial text{fill:#220811}.editorial .italic{fill:#8E1F36}}
 @keyframes run{to{offset-distance:100%}}
 @keyframes drift{0%,100%{opacity:0}43%,68%{opacity:1}100%{transform:translate(var(--dx),var(--dy))}}
 @keyframes glow{to{transform:translate(-70px,34px);opacity:.52}}
@@ -88,13 +86,14 @@ export const style=`<style>
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.moving{display:none}}
 </style>`;
 export function scene(w,h,title,body,bg='m2-bg',outer=true){
-  const end=bg==='ft-bg',hero=bg==='h-bg';
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-labelledby="title">
+  const end=bg==='ft-bg',hero=bg==='h-bg', editorial=bg==='clear';
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" class="${editorial?'editorial':'art'}" role="img" aria-labelledby="title">
 <title id="title">${esc(title)}</title><defs>${paints}</defs>${style}
-<rect width="${w}" height="${h}" rx="${outer?22:0}" fill="url(#${bg})"/>
-<ellipse cx="${end?w/2:w*.78}" cy="${end?h:h*.32}" rx="${w*.55}" ry="${h*.8}" opacity=".85" fill="url(#${end?'ft-glow':hero?'h-glow-a':'m2-glow'})" style="animation:glow 6s ease-in-out infinite alternate"/>
+${editorial?'':`<rect width="${w}" height="${h}" rx="${outer?22:0}" fill="url(#${bg})"/>
+<ellipse cx="${end?w/2:w*.63}" cy="${end?h*.61:h*.38}" rx="${w*.78}" ry="${h*1.05}" opacity=".72" fill="url(#${end?'ft-glow':hero?'h-glow-a':'m2-glow'})" style="animation:glow 6s ease-in-out infinite alternate"/>
+<ellipse cx="16%" cy="78%" rx="65%" ry="94%" fill="url(#h-glow-b)" opacity=".52"/>`}
 ${hero?`<ellipse cx="15%" cy="75%" rx="42%" ry="52%" fill="url(#h-glow-b)" style="animation:glow 4.7s ease-in-out infinite alternate-reverse"/>`:''}
-${dust(w,h,hero?48:outer?27:10)}
+${dust(w,h,hero?51:end?42:outer?26:0)}
 ${body}
 ${outer?frame(2,2,w-4,h-4,(title.length%13)*.31,'none',21):''}
 </svg>\n`;

@@ -29,7 +29,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/title-02-mobile.svg">
-    <img src="./assets/title-02.svg" width="100%" alt="02 Selected projects">
+    <img src="./assets/title-02.svg" width="100%" alt="02 Projects">
   </picture>
 </p>
 
@@ -152,7 +152,7 @@
 **Mohammed Taha** · Software Developer & Creative Technologist<br>
 BCA · Bhawanipur Global Campus · Third Year
 
-I build desktop and web software independently. I also edit video in DaVinci Resolve and photographs in Adobe Lightroom.
+I build desktop and web software, including offline tools and discussion forums. I also cut and grade video in DaVinci Resolve and edit photographs in Adobe Lightroom.
 
 **GymStack v2.0.0** · I built an offline membership and fee manager with JavaFX and SQLite. Only the native app uses the encrypted workspace. The browser demo uses fictional local data. I verified the native app on Windows 11 x64. Signing and notarization were deferred.<br>
 [Repo](https://github.com/Taha-67/GymStack) · [Browser demo](https://taha-67.github.io/GymStack/demo/) · [Product site](https://taha-67.github.io/GymStack/) · [v2.0.0](https://github.com/Taha-67/GymStack/releases/tag/v2.0.0) · [Dashboard screenshot](./site/public/art/gymstack-dashboard.webp)
