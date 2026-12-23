@@ -31,7 +31,7 @@ const examples=[
         <h3>{title}</h3>
         <div class="technologies">
           {items.map(name=><button type="button" data-use={uses[name]} aria-pressed="false">
-            <Brand name={name}/>{name}
+            <Brand lazy name={name}/>{name}
           </button>)}
         </div>
         <p role="status">{examples[i]}</p>

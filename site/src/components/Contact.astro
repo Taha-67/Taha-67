@@ -9,7 +9,7 @@ const email = PROFILE.publicEmail;
   <div class="channels">
     <div class="channel channel-email" data-email-card>
       <div class="email-heading">
-        <Brand name="Gmail"/>
+        <Brand lazy name="Gmail"/>
         <button class="reveal" type="button" hidden aria-controls="address">Reveal email</button>
         <a id="address" class="channel-meta channel-email-link" href={`mailto:${email}`} data-email-value>{email}</a>
       </div>
@@ -20,13 +20,13 @@ const email = PROFILE.publicEmail;
     </div>
 
     <a class="channel" href={PROFILE.githubUrl}>
-      <Brand name="GitHub"/>
+      <Brand lazy name="GitHub"/>
       <span>GitHub</span>
       <span class="channel-meta">github.com/{PROFILE.handle}</span>
     </a>
 
     <a class="channel" href={PROFILE.instagramUrl}>
-      <Brand name="Instagram"/>
+      <Brand lazy name="Instagram"/>
       <span>Instagram</span>
       <span class="channel-meta">@{PROFILE.instagramHandle}</span>
     </a>
