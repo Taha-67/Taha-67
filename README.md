@@ -6,16 +6,16 @@
 </p>
 
 <p align="center">
-  <a href="https://taha-67.github.io/Taha-67/"><img src="https://img.shields.io/badge/Portfolio-552632?style=for-the-badge&labelColor=170c10&logoColor=F4EFE6&color=552632&logo=astro" alt="Portfolio"></a>
-  <a href="https://taha-67.github.io/Taha-67/resume/"><img src="https://img.shields.io/badge/R%C3%A9sum%C3%A9-321a21?style=for-the-badge&labelColor=170c10&logoColor=F4EFE6&color=321a21&logo=readdotcv" alt="Résumé"></a>
-  <a href="https://www.instagram.com/__taha88__/"><img src="https://img.shields.io/badge/Instagram-321a21?style=for-the-badge&labelColor=170c10&logoColor=F4EFE6&color=321a21&logo=instagram" alt="Instagram @__taha88__"></a>
-  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=07md.taha07%40gmail.com"><img src="https://img.shields.io/badge/Gmail-321a21?style=for-the-badge&labelColor=170c10&logoColor=F4EFE6&color=321a21&logo=gmail" alt="Compose in Gmail to 07md.taha07@gmail.com"></a>
+  <a href="https://taha-67.github.io/Taha-67/"><img src="https://img.shields.io/badge/Portfolio-8E1F36?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=8E1F36" alt="Portfolio"></a>
+  <a href="https://taha-67.github.io/Taha-67/resume/"><img src="https://img.shields.io/badge/R%C3%A9sum%C3%A9-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=5E1225" alt="Résumé"></a>
+  <a href="https://www.instagram.com/__taha88__/"><img src="https://img.shields.io/badge/Instagram-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=5E1225" alt="Instagram @__taha88__"></a>
+  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=07md.taha07%40gmail.com"><img src="https://img.shields.io/badge/Gmail-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=5E1225" alt="Compose in Gmail to 07md.taha07@gmail.com"></a>
 </p>
 
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/title-01-mobile.svg">
-    <img src="./assets/title-01.svg" width="100%" alt="01 About">
+    <img src="./assets/title-01.svg" width="100%" alt="01 About · Hello, I'm Taha.">
   </picture>
 </p>
 
@@ -29,7 +29,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/title-02-mobile.svg">
-    <img src="./assets/title-02.svg" width="100%" alt="02 Projects">
+    <img src="./assets/title-02.svg" width="100%" alt="02 Selected projects">
   </picture>
 </p>
 
@@ -41,10 +41,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Taha-67/GymStack"><img src="https://img.shields.io/badge/Repo-552632?style=for-the-badge&labelColor=170c10&logoColor=F4EFE6&color=552632&logo=github" alt="Repo"></a>
-  <a href="https://taha-67.github.io/GymStack/demo/"><img src="https://img.shields.io/badge/Browser%20demo-321a21?style=for-the-badge&labelColor=170c10&logoColor=F4EFE6&color=321a21&logo=googlechrome" alt="Browser demo"></a>
-  <a href="https://taha-67.github.io/GymStack/"><img src="https://img.shields.io/badge/Product%20site-321a21?style=for-the-badge&labelColor=170c10&logoColor=F4EFE6&color=321a21&logo=astro" alt="Product site"></a>
-  <a href="https://github.com/Taha-67/GymStack/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/v2.0.0-321a21?style=for-the-badge&labelColor=170c10&logoColor=F4EFE6&color=321a21&logo=git" alt="v2.0.0"></a>
+  <a href="https://github.com/Taha-67/GymStack"><img src="https://img.shields.io/badge/Repo-8E1F36?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=8E1F36&logo=github" alt="Repo"></a>
+  <a href="https://taha-67.github.io/GymStack/demo/"><img src="https://img.shields.io/badge/Browser%20demo-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=5E1225" alt="Browser demo"></a>
+  <a href="https://taha-67.github.io/GymStack/"><img src="https://img.shields.io/badge/Product%20site-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=5E1225" alt="Product site"></a>
+  <a href="https://github.com/Taha-67/GymStack/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/v2.0.0-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=5E1225" alt="v2.0.0"></a>
 </p>
 
 <p align="center">
@@ -55,9 +55,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Taha-67/ThreadHub"><img src="https://img.shields.io/badge/Repo-552632?style=for-the-badge&labelColor=170c10&logoColor=F4EFE6&color=552632&logo=github" alt="Repo"></a>
-  <a href="https://threadhub.alwaysdata.net/"><img src="https://img.shields.io/badge/Live%20forum-321a21?style=for-the-badge&labelColor=170c10&logoColor=F4EFE6&color=321a21&logo=php" alt="Live forum"></a>&nbsp;&nbsp;&nbsp;<a href="https://taha-67.github.io/ThreadHub/"><img src="https://img.shields.io/badge/Preview-321a21?style=for-the-badge&labelColor=170c10&logoColor=F4EFE6&color=321a21&logo=googlechrome" alt="Preview"></a>
-  <a href="https://github.com/Taha-67/ThreadHub/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/v2.0.0-321a21?style=for-the-badge&labelColor=170c10&logoColor=F4EFE6&color=321a21&logo=git" alt="v2.0.0"></a>
+  <a href="https://github.com/Taha-67/ThreadHub"><img src="https://img.shields.io/badge/Repo-8E1F36?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=8E1F36&logo=github" alt="Repo"></a>
+  <a href="https://threadhub.alwaysdata.net/"><img src="https://img.shields.io/badge/Live%20forum-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=5E1225" alt="Live forum"></a>&nbsp;&nbsp;&nbsp;<a href="https://taha-67.github.io/ThreadHub/"><img src="https://img.shields.io/badge/Preview-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=5E1225" alt="Preview"></a>
+  <a href="https://github.com/Taha-67/ThreadHub/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/v2.0.0-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=5E1225" alt="v2.0.0"></a>
 </p>
 
 <p align="center">
@@ -68,16 +68,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/InlitX/GymMane/issues/442"><img src="https://img.shields.io/badge/Issue%20%23442-552632?style=for-the-badge&labelColor=170c10&logoColor=F4EFE6&color=552632&logo=github" alt="Issue #442"></a>
-  <a href="https://github.com/InlitX/GymMane/pull/590"><img src="https://img.shields.io/badge/PR%20%23590-321a21?style=for-the-badge&labelColor=170c10&logoColor=F4EFE6&color=321a21&logo=git" alt="PR #590"></a>
-  <a href="https://github.com/InlitX/GymMane/pull/590#issuecomment-7712916131"><img src="https://img.shields.io/badge/Maintainer%20note-321a21?style=for-the-badge&labelColor=170c10&logoColor=F4EFE6&color=321a21&logo=github" alt="Maintainer note"></a>
-  <a href="https://github.com/InlitX/GymMane"><img src="https://img.shields.io/badge/Upstream%20repo-321a21?style=for-the-badge&labelColor=170c10&logoColor=F4EFE6&color=321a21&logo=github" alt="Upstream repo"></a>
+  <a href="https://github.com/InlitX/GymMane/issues/442"><img src="https://img.shields.io/badge/Issue%20%23442-8E1F36?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=8E1F36&logo=github" alt="Issue #442"></a>
+  <a href="https://github.com/InlitX/GymMane/pull/590"><img src="https://img.shields.io/badge/PR%20%23590-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=5E1225" alt="PR #590"></a>
+  <a href="https://github.com/InlitX/GymMane/pull/590#issuecomment-7712916131"><img src="https://img.shields.io/badge/Maintainer%20note-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=5E1225&logo=github" alt="Maintainer note"></a>
+  <a href="https://github.com/InlitX/GymMane"><img src="https://img.shields.io/badge/Upstream%20repo-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=5E1225&logo=github" alt="Upstream repo"></a>
 </p>
 
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/title-03-mobile.svg">
-    <img src="./assets/title-03.svg" width="100%" alt="03 Activity">
+    <img src="./assets/title-03.svg" width="100%" alt="03 Activity · A year of code.">
   </picture>
 </p>
 
@@ -128,15 +128,16 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/title-06-mobile.svg">
-    <img src="./assets/title-06.svg" width="100%" alt="06 Connect">
+    <img src="./assets/title-06.svg" width="100%" alt="06 Connect · Let's work together.">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://taha-67.github.io/Taha-67/"><img src="https://img.shields.io/badge/Portfolio-552632?style=for-the-badge&labelColor=170c10&logoColor=F4EFE6&color=552632&logo=astro" alt="Portfolio"></a>
-  <a href="https://taha-67.github.io/Taha-67/resume/"><img src="https://img.shields.io/badge/R%C3%A9sum%C3%A9-321a21?style=for-the-badge&labelColor=170c10&logoColor=F4EFE6&color=321a21&logo=readdotcv" alt="Résumé"></a>
-  <a href="https://www.instagram.com/__taha88__/"><img src="https://img.shields.io/badge/Instagram-321a21?style=for-the-badge&labelColor=170c10&logoColor=F4EFE6&color=321a21&logo=instagram" alt="Instagram @__taha88__"></a>
-  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=07md.taha07%40gmail.com"><img src="https://img.shields.io/badge/Gmail-321a21?style=for-the-badge&labelColor=170c10&logoColor=F4EFE6&color=321a21&logo=gmail" alt="Compose in Gmail to 07md.taha07@gmail.com"></a>
+  <a href="https://github.com/Taha-67"><img src="https://img.shields.io/badge/GitHub-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&logo=github" alt="GitHub Taha-67"></a>
+  <a href="https://taha-67.github.io/Taha-67/"><img src="https://img.shields.io/badge/Portfolio-8E1F36?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=8E1F36" alt="Portfolio"></a>
+  <a href="https://taha-67.github.io/Taha-67/resume/"><img src="https://img.shields.io/badge/R%C3%A9sum%C3%A9-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=5E1225" alt="Résumé"></a>
+  <a href="https://www.instagram.com/__taha88__/"><img src="https://img.shields.io/badge/Instagram-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=5E1225" alt="Instagram @__taha88__"></a>
+  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=07md.taha07%40gmail.com"><img src="https://img.shields.io/badge/Gmail-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=5E1225" alt="Compose in Gmail to 07md.taha07@gmail.com"></a>
 </p>
 
 <p align="center">

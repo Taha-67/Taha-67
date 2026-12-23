@@ -1,3 +1,4 @@
+import './profile-scenes.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 // Regenerate the two layouts together. No runtime imports, external fonts or image requests.
@@ -88,73 +89,6 @@ function ambient(h) {
   ${rect(2,2,W-4,h-4,18,'none',brass,'class="trace" stroke-width="2"')}`;
 }
 
-function hero() {
-  const s=phone?260:328, x=phone?170:794, y=phone?48:76;
-  const portraitPanel = group(x,y,`
-    <defs><clipPath id="portrait"><rect width="${s}" height="${s}" rx="${s/2}"/></clipPath></defs>
-    ${group(s/2,s/2,[0,1].map(i=>{
-      const r=s/2+(i?37:17);
-      return `<g class="orbit${i?' reverse':''}"><circle r="${r}" fill="none" stroke="#ccb191" stroke-opacity="${i ? .25 : .5}"/>${dot(r,0,3,brass)}${dot(-r,0,2,linen)}</g>`;
-    }).join('')+`<circle r="${s/2+5}" fill="#140c10" stroke="url(#edge)" stroke-width="2"/>`)}
-    <image width="${s}" height="${s}" clip-path="url(#portrait)" xlink:href="data:image/webp;base64,${portrait}"/>`);
-  const role='Software Developer & Creative Technologist';
-  const type = phone ?
-    center(414,77,'Mohammed')+sheen(300,516,91,'Taha','middle')+
-    center(574,33,'Software Developer')+center(614,33,'& Creative Technologist')+
-    center(677,23,'BCA · THIRD YEAR',linen,'mono')+center(714,24,'Bhawanipur Global Campus',soft) :
-    mono(58,73,18,'GITHUB  /  TAHA-67',linen)+
-    text(52,174,104,'Mohammed')+sheen(54,305,120,'Taha')+
-    text(58,366,32,role)+mono(60,418,19,'BCA · Bhawanipur Global Campus · Third Year',soft);
-  save('hero-mt','Mohammed Taha — '+role,phone?758:480,type+portraitPanel,true);
-}
-
-function heading(i,a,b) {
-  const n='0'+i, h=phone?124:112;
-  const label = n+' '+a+b;
-  const size=phone?45:46;
-  const t = a? `<text x="26" y="${h-32}" font-size="${size}" fill="#f4efe6">${esc(a)}<tspan class="italic" fill="#d3bda1">${esc(b)}</tspan></text>` : '';
-  const accent = a ? t+t.replace('fill="#f4efe6"','class="shine" fill="none"').replace('#d3bda1','url(#sweep)') : sheen(26,h-32,size,b);
-  const rule = path(`M26 ${h-16}H${W-26}`,'url(#rule)',2,'class="draw"')+
-    dot(28,h-16,9,'url(#spark)','class="pulse"');
-  save('title-'+n,label,h,mono(28,phone?36:31,phone?20:16,n,brass)+accent+rule);
-}
-
-function about(){
-  const w=phone?560:696;
-  const rows=[
-    ['whoami','Mohammed Taha · Taha-67'],
-    ['cat education.txt','BCA · Bhawanipur Global Campus','Third Year'],
-    ['ls ./shipped','GymStack   ThreadHub'],
-    ['ls ./contributions','GymMane · PR #590','Optional muscle tracking'],
-  ];
-  let y=phone?108:88;
-  const terminal=rect(0,0,w,phone?542:412,18,'#190d10',line)+
-    path('M0 55H'+w,line)+[brass,'#764039',edge].map((c,i)=>dot(26+22*i,28,7,c)).join('')+
-    mono(w-24,36,phone?21:17,'taha@portfolio  ~',soft,'end')+
-    rows.map(([cmd,...output],i)=>{
-      const size=phone?25:21;
-      let row=mono(26,y,size,'$',linen)+mono(56,y,size,cmd);
-      const parts=phone?output:[output.join(i===1?' · ':' ')];
-      for(const part of parts) row+=mono(26,y+=phone?37:34,phone?24:19,part,soft);
-      y+=phone?53:48;
-      return row;
-    }).join('')+rect(26,phone?498:374,13,20,1,brass,'none','class="cursor"');
-  const cards=[
-    ['Primary Languages','Java · PHP · Dart','Desktop, web and mobile'],
-    ['Creative Media','Photography & video','DaVinci Resolve · Lightroom'],
-    ['Engineering Focus','Offline data & reply trees','SQLite · Nested discussions']
-  ].map(([label,name,desc],i)=>{
-    const width=phone?560:430,h=phone?152:128;
-    return group(phone?20:744,phone?582+i*166:24+i*142,
-      rect(0,0,width,h,16,'url(#wine)',line)+spark(27,27,i)+
-      mono(48,34,phone?21:16,label.toUpperCase(),linen)+
-      text(24,phone?84:75,phone?37:30,name)+
-      text(24,h-22,phone?25:22,desc,soft));
-  }).join('');
-  save('about-intro','About Mohammed Taha',phone?1086:460,group(phone?20:24,24,terminal)+cards);
-}
-
-// Component diagrams use a common coordinate space on both layouts.
 function workspace(){
   const node=(x,label,icon)=>group(x,84,
     rect(0,0,142,146,14,'#190d10',line)+group(71,54,icon)+mono(71,120,19,label,ivory,'middle'));
@@ -217,30 +151,8 @@ function toolkit(){
   }
   save('tech-constellation','Skills & Technologies',y+8,rail+body);
 }
-function education(){
-  const rows=[
-    ['Study','BCA · Third Year','Bhawanipur Global Campus'],
-    ['Independent development','GymStack & ThreadHub','Desktop and web applications'],
-    ['Open source','GymMane','Issue #442 · Merged PR #590']
-  ];
-  save('education','Education & Experience',phone?558:252,
-    trace(phone?'M44 46V398':'M55 51H843')+
-    rows.map(([label,name,detail],i)=>group(phone?44:55+394*i,phone?46+176*i:51,
-      spark(0,0,i)+mono(phone?24:0,phone?7:38,phone?22:17,label.toUpperCase(),linen)+
-      text(phone?24:0,phone?73:96,phone?42:32,name)+
-      text(phone?24:0,phone?117:143,phone?27:24,detail,soft))).join(''));
-}
-
 for(phone of [false,true]){
   W=phone?600:1200;
-  hero();
-  heading(1,'','About');
-  heading(2,'','Projects');
-  heading(3,'','Activity');
-  heading(4,'Skills & ','Technologies');
-  heading(5,'Education & ','Experience');
-  heading(6,'','Connect');
-  about();
   project('GymStack','v2.0.0','01  /  DESKTOP',
     ['Gym staff can renew memberships','and record fees offline. Each gym keeps','its records in a local workspace.'],
     'Java · JavaFX · SQLite','OFFLINE WRITE PATH',workspace);
@@ -251,9 +163,4 @@ for(phone of [false,true]){
     ['I added optional muscle tags without','changing past workout totals. Device','sync and TalkBack remain unverified.'],
     'PR tests · 1,502 passed / 6 skipped','ISSUE  /  MERGED PR  /  RELEASE',upstream);
   toolkit();
-  education();
-  save('footer-mt','Mohammed Taha — Software Developer & Creative Technologist',phone?258:220,
-    sheen(W/2,phone?105:103,phone?60:68,'Mohammed Taha','middle')+
-    (phone?center(164,29,'Software Developer',soft)+center(201,29,'& Creative Technologist',soft):
-      center(158,21,'Software Developer & Creative Technologist',soft,'mono')),true);
 }

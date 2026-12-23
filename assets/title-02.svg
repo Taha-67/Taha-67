@@ -1,49 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 112" width="1200" height="112" role="img" aria-labelledby="title">
-<title id="title">02 Projects</title>
-<defs>
-  <radialGradient id="wine" cx=".75" cy=".22" r=".97"><stop stop-color="#35181f"/><stop offset=".6" stop-color="#241015"/><stop offset="1" stop-color="#13090c"/></radialGradient>
-  <radialGradient id="spark"><stop stop-color="#ede1cc"/><stop offset="1" stop-color="#764039" stop-opacity="0"/></radialGradient>
-  <linearGradient id="edge" x2="1" y2="1"><stop stop-color="#50232a"/><stop offset=".48" stop-color="#d3bda1"/><stop offset="1" stop-color="#50232a"/></linearGradient>
-  <linearGradient id="sweep"><stop stop-color="#d3bda1"/><stop offset=".52" stop-color="#f4efe6"/><stop offset="1" stop-color="#d3bda1"/></linearGradient>
-  <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="26" x2="1174" y1="0" y2="0"><stop stop-color="#d3bda1"/><stop offset="1" stop-color="#35171d"/></linearGradient>
-</defs>
-<style>
-text{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif}
-.mono{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 164" width="1200" height="164" role="img" aria-labelledby="title">
+<title id="title">Selected projects.</title><defs><radialGradient id="h-bg" cx="72%" cy="34%" r="82%">
+      <stop offset="0" stop-color="#220811"/>
+      <stop offset=".52" stop-color="#0C0407"/>
+      <stop offset="1" stop-color="#020102"/>
+    </radialGradient>
+<radialGradient id="h-glow-a" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#8E1F36" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#3A0B17" stop-opacity="0"/>
+    </radialGradient>
+<radialGradient id="h-glow-b" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#B8334E" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#8E1F36" stop-opacity="0"/>
+    </radialGradient>
+<linearGradient id="h-trace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".35" stop-color="#D45B72"/>
+      <stop offset=".75" stop-color="#8E1F36"/>
+      <stop offset="1" stop-color="#8E1F36" stop-opacity="0"/>
+    </linearGradient>
+<filter id="h-bloom" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+<linearGradient id="ft-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050203"/><stop offset="1" stop-color="#14060B"/>
+    </linearGradient>
+<radialGradient id="ft-glow" cx="50%" cy="100%" r="72%">
+      <stop offset="0" stop-color="#8E1F36" stop-opacity=".65"/><stop offset="1" stop-color="#3A0B17" stop-opacity="0"/>
+    </radialGradient>
+<linearGradient id="m2-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12050A"/><stop offset=".55" stop-color="#070305"/><stop offset="1" stop-color="#020102"/>
+    </linearGradient>
+<radialGradient id="m2-glow" cx="82%" cy="28%" r="58%">
+      <stop offset="0" stop-color="#8E1F36" stop-opacity=".52"/><stop offset="1" stop-color="#3A0B17" stop-opacity="0"/>
+    </radialGradient>
+<linearGradient id="tc-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12050A"/><stop offset="1" stop-color="#040203"/>
+    </linearGradient>
+<radialGradient id="pulse"><stop stop-color="#FFFFFF"/><stop offset=".25" stop-color="#D45B72"/><stop offset="1" stop-color="#8E1F36" stop-opacity="0"/></radialGradient></defs><style>
+.serif,.italic{font-family:Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;letter-spacing:-.035em}
 .italic{font-style:italic}
-.shine,.flow,.scan,.ember,.trace{opacity:0}
-@media (prefers-reduced-motion:no-preference){
-  .shine{animation:sheen 5.6s ease-in-out infinite}
-  .flow{stroke-dasharray:15 560;opacity:.9;animation:flow 3.4s linear infinite}
-  .glint{animation:glint 4s ease-in-out infinite alternate}
-  .trace{opacity:.7;stroke-dasharray:65 3400;animation:trace 9s linear infinite}
-  .ember{animation:rise 10s linear infinite}
-  .orbit{animation:turn 23s linear infinite}
-  .orbit.reverse{animation-duration:34s;animation-direction:reverse}
-  @keyframes turn{to{transform:rotate(360deg)}}
-  .orb{animation:drift 10s ease-in-out infinite alternate}
-  .scan{animation:scan 8s ease-in-out infinite}
-  .draw{stroke-dasharray:1200;animation:draw 1.6s ease-out}
-  .cursor{animation:blink 1.6s steps(2) infinite}
-  .pulse{animation:pulse 7s ease-in-out infinite}
-}
-@keyframes sheen{0%,55%,100%{opacity:0;clip-path:inset(0 100% 0 0) fill-box}62%{opacity:.85;clip-path:inset(0 70% 0 0) fill-box}80%{opacity:.85;clip-path:inset(0 0 0 70%) fill-box}87%{opacity:0;clip-path:inset(0 0 0 100%) fill-box}}
-
-@keyframes flow{to{stroke-dashoffset:-575}}
-@keyframes trace{to{stroke-dashoffset:-3465}}
-@keyframes draw{from{stroke-dashoffset:1200}}
-@keyframes glint{from{opacity:.18}to{opacity:.95}}
-@keyframes blink{50%{opacity:.15}}
-@keyframes pulse{0%,20%{opacity:0}28%{opacity:1}95%,100%{opacity:0;transform:translateX(1138px)}}
-@keyframes rise{0%,100%{opacity:0}40%{opacity:.6}to{transform:translate(12px,-58px)}}
-@keyframes drift{to{transform:translate(-68px,30px)}}
-@keyframes scan{0%,100%{opacity:0}50%{opacity:.16}to{transform:translateY(88px)}}
+.body{font-family:"Space Grotesk",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.035em}
+.trace{fill:none;stroke-dasharray:185 815;stroke-linecap:round;animation:perimeter var(--cycle) linear var(--lag) infinite}
+.tip{stroke-dasharray:23 977;stroke-dashoffset:-162}
+@keyframes perimeter{to{stroke-dashoffset:-1000}}
+@keyframes tip{from{stroke-dashoffset:-162}to{stroke-dashoffset:-1162}}
+.tip{animation-name:tip}
+@keyframes run{to{offset-distance:100%}}
+@keyframes drift{0%,100%{opacity:0}43%,68%{opacity:1}100%{transform:translate(var(--dx),var(--dy))}}
+@keyframes glow{to{transform:translate(-70px,34px);opacity:.52}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{to{transform:translate(12px,-11px)}}
+@keyframes stage{0%,26%{opacity:1}34%,97%{opacity:.12}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.moving{display:none}}
 </style>
-<rect x="0" y="0" width="1200" height="112" rx="0" fill="#10090b" stroke="none" />
-<rect x="1" y="1" width="1198" height="110" rx="18" fill="url(#wine)" stroke="#50232a" />
+<rect width="1200" height="164" rx="0" fill="url(#ft-bg)"/>
+<ellipse cx="600" cy="164" rx="660" ry="131.20000000000002" opacity=".85" fill="url(#ft-glow)" style="animation:glow 6s ease-in-out infinite alternate"/>
 
-<text x="28" y="31" font-size="16" fill="#d3bda1" class="mono" text-anchor="start">02</text>
-<text x="26" y="80" font-size="46" fill="#d3bda1" class="italic" text-anchor="start">Projects</text>
-<text x="26" y="80" font-size="46" fill="url(#sweep)" class="italic shine" text-anchor="start">Projects</text>
-<path d="M26 96H1174" fill="none" stroke="url(#rule)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="draw"/><circle cx="28" cy="96" r="9" fill="url(#spark)" class="pulse"/>
+<g class="moving"><g opacity="0.42"><circle cx="31" cy="35" r="1" fill="white" style="--dx:39px;--dy:-31px;animation:drift 3s ease-in-out -0s infinite"/></g><g opacity="0.75"><circle cx="410" cy="23" r="1.46" fill="white" style="--dx:-26px;--dy:-47px;animation:drift 3.68s ease-in-out -0.87s infinite"/></g><g opacity="0.96"><circle cx="789" cy="89" r="1.92" fill="white" style="--dx:39px;--dy:-63px;animation:drift 4.36s ease-in-out -1.74s infinite"/></g><g opacity="0.55"><circle cx="1168" cy="93" r="2.38" fill="white" style="--dx:-26px;--dy:-79px;animation:drift 5.04s ease-in-out -2.61s infinite"/></g><g opacity="0.42"><circle cx="371" cy="35" r="1" fill="white" style="--dx:39px;--dy:-31px;animation:drift 5.720000000000001s ease-in-out -3.48s infinite"/></g><g opacity="0.75"><circle cx="750" cy="55" r="1.46" fill="white" style="--dx:-26px;--dy:-47px;animation:drift 3s ease-in-out -4.35s infinite"/></g><g opacity="0.96"><circle cx="1129" cy="13" r="1.92" fill="white" style="--dx:39px;--dy:-63px;animation:drift 3.68s ease-in-out -5.22s infinite"/></g><g opacity="0.55"><circle cx="332" cy="49" r="2.38" fill="white" style="--dx:-26px;--dy:-79px;animation:drift 4.36s ease-in-out -6.09s infinite"/></g><g opacity="0.42"><circle cx="711" cy="23" r="1" fill="white" style="--dx:39px;--dy:-31px;animation:drift 5.04s ease-in-out -6.96s infinite"/></g><g opacity="0.75"><circle cx="1090" cy="75" r="1.46" fill="white" style="--dx:-26px;--dy:-47px;animation:drift 5.720000000000001s ease-in-out -7.83s infinite"/></g></g>
+<text x="44" y="39" class="mono" text-anchor="start" font-size="18" fill="#F3ECEE">02   /   PROJECTS</text><text x="44" y="120" class="serif" font-size="74" fill="#FFFFFF">Selected <tspan class="italic" fill="#D45B72">projects.</tspan></text><path d="M44 149H1156" stroke="#8E1F36" stroke-width="2" fill="none"/>
+    <g class="moving"><g style="offset-path:path('M44 149H1156');animation:run 3.1s linear -0.49s infinite"><circle cx="0" cy="0" r="16" fill="url(#pulse)"/><circle cx="0" cy="0" r="4" fill="#FFFFFF"/></g></g>
+
 </svg>
