@@ -1,5 +1,6 @@
 import './profile-scenes.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
+import {renderConceptIcon, CONCEPT_PATHS} from './concepts.mjs';
 import {frame,signal,dust,group,scene,text,label,ink,soft,rose} from './bordeaux.mjs';
 
 const {slugs,files}=JSON.parse(readFileSync(new URL('./profile-marks.json',import.meta.url)));
@@ -55,8 +56,8 @@ for(const mobile of [false,true]){
       }
       const centerY=size/2+fontSize*0.34;
       const labels=lines.map((s,j)=>text(labelOffset,centerY+(j-(lines.length-1)/2)*lineStep,fontSize,s,'body',ink)).join('');
-      const hasMark=!!slugs[name];
-      content+=group(cellX,cellY,(hasMark?mark(name,size):'')+labels);
+      const icon=slugs[name]?mark(name,size):renderConceptIcon(name,size);
+      content+=group(cellX,cellY,icon+labels);
     });
     if(note)content+=text(pad,h-20,mobile?21:19,note,'body',soft);
     const result=group(24+586*col,columns[col],content);
