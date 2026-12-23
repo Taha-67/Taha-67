@@ -38,7 +38,7 @@ body:has(.mobile-drawer:not([hidden])) { overflow: hidden; }
   @keyframes float-in { from { opacity: .35; translate: 0 20px; } }
   @keyframes note-in { from { opacity: .25; translate: 0 -5px; } }
   .arrive, .identity h1 { animation: line-in .74s var(--ease-out) var(--delay,0ms) backwards; }
-  .timeline li.arrive, .calendar.arrive, .upstream.arrive, .skills details.arrive, .channel.arrive, figure.arrive, .mobile-drawer a { animation: float-in .55s var(--ease-out) var(--delay,0ms) backwards; }
+  .timeline li.arrive, .calendar.arrive, .upstream.arrive, .channel.arrive, figure.arrive, .mobile-drawer a { animation: float-in .55s var(--ease-out) var(--delay,0ms) backwards; }
   .arrive:focus-within { animation: none; }
   .mast nav a::after { transition: transform .28s var(--ease-out); }
   .button, .channel, .links a, .signature a {
@@ -136,7 +136,6 @@ body:has(.viewer[open]) { overflow: hidden; }
 .gmail { display: inline-flex; align-items: center; text-decoration: none; letter-spacing: 0; }
 .channel-email-link { margin-top: auto; }
 .channel-email .channel-controls { margin-top: 0; }
-.skills details { position: relative; }
 @media (max-width: 760px) {
   .ticker span { padding: 17px 20px; font-size: 1rem; }
   .ticker .brand-icon { width: 18px; height: 18px; }
@@ -166,12 +165,6 @@ body:has(.viewer[open]) { overflow: hidden; }
   .timeline li::before { transition:background .24s, scale .24s; }
   .timeline li:not(.reached)::before { background:var(--surface-1); scale:.84; }
   .timeline li.reached::before { scale:1.12; }
-  .skills details { transition:border-color .2s, background-color .2s; }
-  .skills details:is(:hover,[open]) { border-color:var(--crimson-4); }
-  .skills summary::after { transition:rotate .22s; }
-  .skills details[open] summary::after { content:'+'; rotate:45deg; color:var(--crimson); }
-  .skills summary .skill-mark { transition:color .18s, scale .24s; }
-  .technologies > span:hover .skill-mark { scale:1.15; }
   .channel-control[data-copied] { background:var(--focus); color:var(--ink); }
   @keyframes current { from { transform: translate(-7%, -6%); } to { transform: translate(8%, 7%); } }
   @keyframes revolve { to { transform: rotate(360deg); } }
@@ -179,7 +172,6 @@ body:has(.viewer[open]) { overflow: hidden; }
   @keyframes edge { to { --edge: 360deg; } }
   @media (hover:hover) and (pointer:fine) {
     .product figure, .portrait { transition: transform .38s ease-out; transform: perspective(1050px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); }
-    .skills details::before, .product .enlarge::after {
       content:''; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
       background:radial-gradient(350px circle at var(--mx,-500px) var(--my,-500px),#b8334e21,transparent);
     }

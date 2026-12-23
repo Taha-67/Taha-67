@@ -1,89 +1,75 @@
 ---
-import { SKILL_MARKS, withBase } from '../data/site';
-
-import groups from '../data/skills.json';
-const BRAND_COLORS: Record<string, string> = {
-  Java: '#f89820',
-  PHP: '#8b93d6',
-  Dart: '#2bb0f0',
-  TypeScript: '#3178c6',
-  Python: '#ffd43b',
-  C: '#a8b9cc',
-  'C++': '#61a5ec',
-  HTML: '#e44d26',
-  CSS: '#6699ff',
-  JavaScript: '#f7df1e',
-  Astro: '#ff5d01',
-  'Node.js': '#68a063',
-  JavaFX: '#ed6d40',
-  Flutter: '#54c5f8',
-  Maven: '#e35b3d',
-  SQLite: '#4da3d4',
-  MariaDB: '#4ea9b8',
-  SQL: '#84b7ff',
-  'DaVinci Resolve': '#ff7043',
-  'Adobe Premiere Pro': '#9999ff',
-  'Adobe Lightroom': '#31a8ff',
-  'Adobe Photoshop': '#31a8ff',
-  'Adobe After Effects': '#9999ff',
-  Blender: '#ea7600',
-  Figma: '#a259ff',
-  Framer: '#0055ff',
-  Canva: '#00c4cc',
-  ElevenLabs: '#f3ecee',
-  Notion: '#f3ecee',
-  'Google Workspace': '#4285f4',
-  'Google Veo 3.1': '#4285f4',
-  Slack: '#e01e5a',
-  Discord: '#5865f2',
-  Claude: '#d97757',
-  ChatGPT: '#10a37f',
-  Gemini: '#82aaff',
-  Codex: '#10a37f',
-  Antigravity: '#4285f4',
-  NotebookLM: '#8ab4f8',
-  OpenCode: '#f3ecee',
-  MCP: '#d45b72',
-  Git: '#f05032',
-  GitHub: '#f5eef0',
-  'GitHub Actions': '#2088ff',
-  'VS Code': '#2f9dff',
-  PowerShell: '#5391fe',
-  'Chrome DevTools': '#4285f4',
-  Playwright: '#45ba4b',
-  'Playwright MCP': '#45ba4b',
-};
-
-const markStyle = (name: string): string => {
-  const slug = SKILL_MARKS[name];
-  if (!slug || slug.endsWith('.png')) return '';
-  const url = withBase(`marks/${slug}.svg`);
-  const brand = BRAND_COLORS[name] ?? 'var(--paper)';
-  return `--mark-url: url('${url}'); --brand: ${brand}`;
-};
+import Brand from './Brand.astro';
+import {toolkit} from '../../../scripts/toolkit.mjs';
+import {uses} from '../data/uses';
+import inventory from '../data/skills.json';
+const groups=toolkit(inventory) as [string,string[],string?][];
+const examples=[
+  'Java in GymStack, PHP in ThreadHub and Dart in GymMane. Python, C and C++ are coursework.',
+  'JavaScript handles interactions in ThreadHub. Astro builds this site.',
+  'GymStack uses JavaFX and SQLite. ThreadHub uses PHP and MariaDB.',
+  'Signed Git history, automated calendar updates and browser checks.',
+  'I cut and grade footage in Resolve and edit photographs in Lightroom.',
+  'Interface layouts, visual assets, compositing and 3D scenes.',
+  'Exploring generated video, voice and audio.',
+  'I use Codex and MCP to verify changes. I’m exploring multi-model routing.',
+  'Planning, shared documents and team communication.',
+  'ThreadHub preserves the reply tree when a comment is removed.',
+  'GymMane · Issue #442 and merged PR #590.'
+];
 ---
 <section class="wrap chapter skills" id="skills">
   <p class="index"><span>04</span></p>
   <h2>Skills &amp; <em>Technologies</em></h2>
+  <div class="skill-filter" role="group" aria-label="Filter skills" hidden>
+    {['All','Development','Creative','Tools & AI'].map((name,i)=>
+      <button type="button" aria-pressed={i===0?'true':'false'}>{name}</button>)}
+  </div>
   <div class="toolkit">
-    {groups.map(({title, items, note}) => (
-      <details>
-        <summary>
-          <strong>{title}</strong>
-          <span class="technologies">
-            {items.map(name => {
-              const mark = SKILL_MARKS[name];
-              return <span>
-                {mark && (mark.endsWith('.png')
-                  ? <img src={withBase('marks/'+mark)} width="19" height="19" alt="" />
-                  : <span class="skill-mark" aria-hidden="true" style={markStyle(name)}></span>)}
-                {name}
-              </span>;
-            })}
-          </span>
-        </summary>
-        <p>{note}</p>
-      </details>
+    {groups.map(([title,items],i)=>(
+      <section class="skill-group" data-category={[1,1,1,3,2,2,2,3,3,1,1][i]}>
+        <h3>{title}</h3>
+        <div class="technologies">
+          {items.map(name=><button type="button" data-use={uses[name]} aria-pressed="false">
+            <Brand name={name}/>{name}
+          </button>)}
+        </div>
+        <p role="status">{examples[i]}</p>
+      </section>
     ))}
   </div>
 </section>
+<script>
+  const filter=document.querySelector<HTMLElement>('.skill-filter')!;
+  const tabs=filter.querySelectorAll('button');
+  filter.hidden=false;
+  tabs.forEach((tab,i)=>tab.addEventListener('click',()=>{
+    tabs.forEach(b=>b.setAttribute('aria-pressed',String(b===tab)));
+    document.querySelectorAll<HTMLElement>('.skill-group').forEach(g=>{
+      g.hidden=!!i && Number(g.dataset.category)!==i;
+    });
+  }));
+  document.querySelectorAll<HTMLElement>('.skill-group').forEach(group=>{
+    const note=group.querySelector('p')!;
+    const original=note.textContent;
+    const buttons=group.querySelectorAll<HTMLButtonElement>('button');
+    let pinned:HTMLButtonElement|undefined;
+    function describe(item?:HTMLButtonElement){
+      note.textContent=item?item.textContent!.trim()+' · '+item.dataset.use:original;
+      buttons.forEach(button=>button.classList.toggle('preview',button===item));
+    }
+    function pin(item?:HTMLButtonElement){
+      pinned=item;
+      buttons.forEach(button=>button.setAttribute('aria-pressed',String(button===item)));
+      describe(item);
+    }
+    buttons.forEach(button=>{
+      button.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')describe(button)});
+      button.addEventListener('pointerleave',()=>describe(pinned));
+      button.addEventListener('focus',()=>describe(button));
+      button.addEventListener('blur',()=>describe(pinned));
+      button.addEventListener('click',()=>pin(pinned===button?undefined:button));
+      button.addEventListener('keydown',e=>{if(e.key==='Escape')pin()});
+    });
+  });
+</script>
