@@ -18,7 +18,7 @@ export function createSnake(grid: HTMLElement, weeks: HTMLElement, toggle: HTMLB
   let viewport = 0;
   let limit = 0;
   let pitch = 0;
-  const colors = ['#f4efe6','#e6d9c5','#d2bda0','#c5a683','#ad876c','#95644f','#895646','#764039','#693533'];
+  const colors = ['#f4efe6','#e0c58e','#cfb06b','#b89853','#967745','#856141','#895646','#764039','#693533'];
   const marker = grid.querySelector<HTMLElement>('.streak-marker')!;
   const caption = weeks.closest('.calendar')!.querySelector<HTMLElement>('.streak-caption')!;
   let radius = 0;

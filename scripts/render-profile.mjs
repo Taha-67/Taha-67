@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 // Regenerate the two layouts together. No runtime imports, external fonts or image requests.
 const assets = new URL('../assets/', import.meta.url);
 const portrait = readFileSync(new URL('../site/public/art/mt.webp', import.meta.url)).toString('base64');
-const ivory = '#f4efe6', soft = '#cabfba', linen = '#ede1cc', brass = '#d3bda1';
+const ivory = '#f4efe6', soft = '#cabfba', linen = '#e0c58e', brass = '#c4a159';
 const edge = '#50232a', card = '#170c10', line = 'rgba(246,236,218,0.13)';
 const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 const rect = (x,y,w,h,r=16,fill=card,stroke=edge,extra='') =>
@@ -28,10 +28,10 @@ function save(name, title, h, content, atmosphere=false) {
 <title id="title">${esc(title)}</title>
 <defs>
   <radialGradient id="wine" cx=".75" cy=".22" r=".97"><stop stop-color="#35181f"/><stop offset=".6" stop-color="#241015"/><stop offset="1" stop-color="#13090c"/></radialGradient>
-  <radialGradient id="spark"><stop stop-color="#ede1cc"/><stop offset="1" stop-color="#764039" stop-opacity="0"/></radialGradient>
-  <linearGradient id="edge" x2="1" y2="1"><stop stop-color="#50232a"/><stop offset=".48" stop-color="#d3bda1"/><stop offset="1" stop-color="#50232a"/></linearGradient>
-  <linearGradient id="sweep"><stop stop-color="#d3bda1"/><stop offset=".52" stop-color="#f4efe6"/><stop offset="1" stop-color="#d3bda1"/></linearGradient>
-  <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="26" x2="${W-26}" y1="0" y2="0"><stop stop-color="#d3bda1"/><stop offset="1" stop-color="#35171d"/></linearGradient>
+  <radialGradient id="spark"><stop stop-color="#e0c58e"/><stop offset="1" stop-color="#764039" stop-opacity="0"/></radialGradient>
+  <linearGradient id="edge" x2="1" y2="1"><stop stop-color="#50232a"/><stop offset=".48" stop-color="#c4a159"/><stop offset="1" stop-color="#50232a"/></linearGradient>
+  <linearGradient id="sweep"><stop stop-color="#c4a159"/><stop offset=".52" stop-color="#f4efe6"/><stop offset="1" stop-color="#c4a159"/></linearGradient>
+  <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="26" x2="${W-26}" y1="0" y2="0"><stop stop-color="#c4a159"/><stop offset="1" stop-color="#35171d"/></linearGradient>
 </defs>
 <style>
 text{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif}
@@ -75,7 +75,7 @@ ${content}
 
 function ambient(h) {
   return `<defs>
-    <pattern id="mesh" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" fill="none" stroke="#d3bda1" stroke-opacity=".15"/></pattern>
+    <pattern id="mesh" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" fill="none" stroke="#c4a159" stroke-opacity=".15"/></pattern>
     <radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
     <mask id="field"><ellipse cx="${W*.65}" cy="${h/2}" rx="${W*.62}" ry="${h*.72}" fill="url(#fade)"/></mask>
   </defs>
@@ -94,7 +94,7 @@ function hero() {
     <defs><clipPath id="portrait"><rect width="${s}" height="${s}" rx="${s/2}"/></clipPath></defs>
     ${group(s/2,s/2,[0,1].map(i=>{
       const r=s/2+(i?37:17);
-      return `<g class="orbit${i?' reverse':''}"><circle r="${r}" fill="none" stroke="#ccb191" stroke-opacity="${i ? .25 : .5}"/>${dot(r,0,3,brass)}${dot(-r,0,2,linen)}</g>`;
+      return `<g class="orbit${i?' reverse':''}"><circle r="${r}" fill="none" stroke="#b99654" stroke-opacity="${i ? .25 : .5}"/>${dot(r,0,3,brass)}${dot(-r,0,2,linen)}</g>`;
     }).join('')+`<circle r="${s/2+5}" fill="#140c10" stroke="url(#edge)" stroke-width="2"/>`)}
     <image width="${s}" height="${s}" clip-path="url(#portrait)" xlink:href="data:image/webp;base64,${portrait}"/>`);
   const role='Software Developer & Creative Technologist';
@@ -112,8 +112,8 @@ function heading(i,a,b) {
   const n='0'+i, h=phone?124:112;
   const label = n+' '+a+b;
   const size=phone?45:46;
-  const t = a? `<text x="26" y="${h-32}" font-size="${size}" fill="#f4efe6">${esc(a)}<tspan class="italic" fill="#d3bda1">${esc(b)}</tspan></text>` : '';
-  const accent = a ? t+t.replace('fill="#f4efe6"','class="shine" fill="none"').replace('#d3bda1','url(#sweep)') : sheen(26,h-32,size,b);
+  const t = a? `<text x="26" y="${h-32}" font-size="${size}" fill="#f4efe6">${esc(a)}<tspan class="italic" fill="#c4a159">${esc(b)}</tspan></text>` : '';
+  const accent = a ? t+t.replace('fill="#f4efe6"','class="shine" fill="none"').replace('#c4a159','url(#sweep)') : sheen(26,h-32,size,b);
   const rule = path(`M26 ${h-16}H${W-26}`,'url(#rule)',2,'class="draw"')+
     dot(28,h-16,9,'url(#spark)','class="pulse"');
   save('title-'+n,label,h,mono(28,phone?36:31,phone?20:16,n,brass)+accent+rule);
@@ -173,7 +173,7 @@ function tree(){
 function upstream(){
   return trace('M52 109H462M122 109C200 109 147 60 226 60H318Q368 60 368 109')+
     [[60,109,'#442'],[270,60,'#590'],[446,109,'v2.9.0']].map(([x,y,label],i)=>
-      dot(x,y,10,card,'stroke="#d3bda1" stroke-width="2"')+spark(x,y,i)+mono(x,y+41,21,label,ivory,'middle')).join('')+
+      dot(x,y,10,card,'stroke="#c4a159" stroke-width="2"')+spark(x,y,i)+mono(x,y+41,21,label,ivory,'middle')).join('')+
     path('M24 174H496',line)+
     [[133,'154','targets'],[386,'419','defaults']].map(([x,n,label])=>text(x,229,48,n,linen,'','middle')+mono(x,260,20,label,soft,'middle')).join('');
 }

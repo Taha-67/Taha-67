@@ -2,10 +2,10 @@
 <title id="title">04 Skills &amp; Technologies</title>
 <defs>
   <radialGradient id="wine" cx=".75" cy=".22" r=".97"><stop stop-color="#35181f"/><stop offset=".6" stop-color="#241015"/><stop offset="1" stop-color="#13090c"/></radialGradient>
-  <radialGradient id="spark"><stop stop-color="#ede1cc"/><stop offset="1" stop-color="#764039" stop-opacity="0"/></radialGradient>
-  <linearGradient id="edge" x2="1" y2="1"><stop stop-color="#50232a"/><stop offset=".48" stop-color="#d3bda1"/><stop offset="1" stop-color="#50232a"/></linearGradient>
-  <linearGradient id="sweep"><stop stop-color="#d3bda1"/><stop offset=".52" stop-color="#f4efe6"/><stop offset="1" stop-color="#d3bda1"/></linearGradient>
-  <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="26" x2="1174" y1="0" y2="0"><stop stop-color="#d3bda1"/><stop offset="1" stop-color="#35171d"/></linearGradient>
+  <radialGradient id="spark"><stop stop-color="#e0c58e"/><stop offset="1" stop-color="#764039" stop-opacity="0"/></radialGradient>
+  <linearGradient id="edge" x2="1" y2="1"><stop stop-color="#50232a"/><stop offset=".48" stop-color="#c4a159"/><stop offset="1" stop-color="#50232a"/></linearGradient>
+  <linearGradient id="sweep"><stop stop-color="#c4a159"/><stop offset=".52" stop-color="#f4efe6"/><stop offset="1" stop-color="#c4a159"/></linearGradient>
+  <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="26" x2="1174" y1="0" y2="0"><stop stop-color="#c4a159"/><stop offset="1" stop-color="#35171d"/></linearGradient>
 </defs>
 <style>
 text{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif}
@@ -42,6 +42,6 @@ text{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif}
 <rect x="0" y="0" width="1200" height="112" rx="0" fill="#10090b" stroke="none" />
 <rect x="1" y="1" width="1198" height="110" rx="18" fill="url(#wine)" stroke="#50232a" />
 
-<text x="28" y="31" font-size="16" fill="#d3bda1" class="mono" text-anchor="start">04</text>
-<text x="26" y="80" font-size="46" fill="#f4efe6">Skills &amp; <tspan class="italic" fill="#d3bda1">Technologies</tspan></text><text x="26" y="80" font-size="46" class="shine" fill="none">Skills &amp; <tspan class="italic" fill="url(#sweep)">Technologies</tspan></text><path d="M26 96H1174" fill="none" stroke="url(#rule)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="draw"/><circle cx="28" cy="96" r="9" fill="url(#spark)" class="pulse"/>
+<text x="28" y="31" font-size="16" fill="#c4a159" class="mono" text-anchor="start">04</text>
+<text x="26" y="80" font-size="46" fill="#f4efe6">Skills &amp; <tspan class="italic" fill="#c4a159">Technologies</tspan></text><text x="26" y="80" font-size="46" class="shine" fill="none">Skills &amp; <tspan class="italic" fill="url(#sweep)">Technologies</tspan></text><path d="M26 96H1174" fill="none" stroke="url(#rule)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="draw"/><circle cx="28" cy="96" r="9" fill="url(#spark)" class="pulse"/>
 </svg>

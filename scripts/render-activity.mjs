@@ -36,8 +36,8 @@ const travel = [...entry, ...route, ...padding, exit];
 const steps = travel.length + recoverySteps;
 const duration = steps * stepMs;
 const pct = n => (100 * n / steps).toFixed(5) + '%';
-const palette = ['#24161a','#35171d','#50232a','#602934','#d3bda1','#ede1cc'];
-const scales = ['#f4efe6','#e6d9c5','#d2bda0','#c5a683','#ad876c','#95644f','#895646','#764039','#693533'];
+const palette = ['#24161a','#35171d','#50232a','#602934','#c4a159','#e0c58e'];
+const scales = ['#f4efe6','#e0c58e','#cfb06b','#b89853','#967745','#856141','#895646','#764039','#693533'];
 const mono = "'JetBrains Mono', ui-monospace, Consolas, monospace";
 const serif = 'Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif';
 const metrics = [['Contributions',year.contributions],['Active days',year.activeDays],
@@ -60,7 +60,7 @@ function render(theme, animated, mobile) {
   const stats = metrics.map(([name,value],i)=>{
     const left = mobile ? 65+575*(i%2) : 68+i*281;
     const baseline = mobile ? 72+186*Math.floor(i/2) : 55;
-    return label(left,baseline,mobile?37:21,name.toUpperCase(),'#ede1cc')+
+    return label(left,baseline,mobile?37:21,name.toUpperCase(),'#e0c58e')+
       label(left,baseline+(mobile?111:70),Math.min(mobile?98:67,Math.floor((mobile?900:460)/String(value).length)),value,'#f4efe6','start',serif);
   });
   const months = [];
@@ -108,9 +108,9 @@ ${rules.join('\n')}
 }</style>` : '';
   const a = end-best+1;
   const col = i => Math.floor((i+days[0].weekday)/7);
-  const marker = best ? `<path d="M${x(col(a))-8} ${top+140}v9H${x(col(end))+8}v-9" fill="none" stroke="#ede1cc" stroke-width="3"/>`+
+  const marker = best ? `<path d="M${x(col(a))-8} ${top+140}v9H${x(col(end))+8}v-9" fill="none" stroke="#e0c58e" stroke-width="3"/>`+
     label(68,top+(mobile?215:193),mobile?36:20,
-      `Longest streak · ${best} ${best===1?'day':'days'} · ${fmt(days[a].date)} – ${fmt(days[end].date)}`,'#ede1cc') : '';
+      `Longest streak · ${best} ${best===1?'day':'days'} · ${fmt(days[a].date)} – ${fmt(days[end].date)}`,'#e0c58e') : '';
   // Theme-specific outer matte, with the same Obsidian Bordeaux panel on both.
   const matte = theme==='dark'?'#050304':'#FAF7F2';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 ${h}" width="1200" height="${h}" role="img" aria-labelledby="title">
