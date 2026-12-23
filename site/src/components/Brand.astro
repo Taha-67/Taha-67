@@ -1,10 +1,19 @@
 ---
 import {withBase} from '../data/site';
 import marks from '../../../scripts/profile-marks.json';
+import {CONCEPT_PATHS} from '../../../scripts/concepts.mjs';
 interface Props { name: string; lazy?: boolean }
 const { name, lazy=false } = Astro.props;
 const id = marks.slugs[name as keyof typeof marks.slugs];
 const file = id && (id.endsWith('.png') ? id : id + (marks.files[id as keyof typeof marks.files].startsWith('data:image/png') ? '.png' : '.svg'));
 const matte = ['JavaFX','GitHub','MariaDB','Framer','MCP','OpenCode','ChatGPT','ElevenLabs','Astro','NotebookLM'].includes(name);
+const concept = !id ? CONCEPT_PATHS[name as keyof typeof CONCEPT_PATHS] : undefined;
 ---
-{id && <img class:list={['brand-icon',{matte}]} src={withBase('brands/'+file)} alt="" width="26" height="26" loading={lazy?'lazy':'eager'} decoding="async" />}
+{id
+  ? <img class:list={['brand-icon',{matte}]} src={withBase('brands/'+file)} alt="" width="26" height="26" loading={lazy?'lazy':'eager'} decoding="async" />
+  : concept && (
+    <svg class="brand-icon concept-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="6" fill="#14060B" stroke="#8E1F36" stroke-width="1.2" />
+      <Fragment set:html={concept} />
+    </svg>
+  )}

@@ -21,12 +21,13 @@
   .skill-group[data-category="2"] {grid-column:span 2}
 }
 .skill-group h3 {font:400 clamp(1.55rem,2.6vw,2.35rem)/1.12 var(--editorial);letter-spacing:-.04em}
-.technologies {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px -6px;flex:1;align-content:center}
+.technologies {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px -6px;flex:1;align-content:start;align-items:stretch}
 .technologies button {
-  min-height:46px;display:flex;align-items:center;gap:9px;padding:5px 6px;
+  min-height:46px;display:flex;align-items:center;gap:10px;padding:6px 8px;
   font-size:.93rem;text-align:left;border:1px solid transparent;
-  border-radius:10px;background:none;line-height:1.32
+  border-radius:10px;background:none;line-height:1.28;justify-content:flex-start
 }
+.technologies .brand-icon {width:26px;height:26px;flex:0 0 26px}
 .technologies button:is(:focus-visible,.preview,[aria-pressed=true]){
   background:#5e122566;border-color:var(--border-strong);color:white
 }
@@ -36,8 +37,8 @@
   min-height:4.2em;font-size:.94rem;line-height:1.48
 }
 @media(prefers-reduced-motion:no-preference){
-  .technologies button,.technologies img {transition:background-color .2s,scale .24s}
-  .technologies .preview img {scale:1.12}
+  .technologies button,.technologies .brand-icon {transition:background-color .2s,scale .24s}
+  .technologies .preview .brand-icon {scale:1.12}
 }
 @container (max-width:490px){
   .technologies {grid-template-columns:repeat(2,minmax(0,1fr))}
