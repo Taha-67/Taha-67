@@ -52,14 +52,36 @@ for(const mobile of [false,true]){
     scene(w,Math.max(...columns)+6,'Skills and technologies · Projects, coursework and exploration',body,'tc-bg'));
 }
 
-for (const [id,name,value,width,path] of [
-  ['gmail','Gmail','07md.taha07@gmail.com',494],
-  ['github','GitHub','Taha-67',292],
-  ['instagram','Instagram','@__taha88__',330],
-  ['portfolio','Portfolio','View work',286,'M4 6H44V40H4ZM4 16H44M11 11h1M17 11h1M13 24h22M13 31h13'],
-  ['resume','Résumé','Read or print',322,'M9 3H30L40 14V45H9ZM30 4V15H39M17 24H32M17 31H32M17 38H25']
+const portfolioMark = `<g>
+  <rect x="0" y="0" width="48" height="48" rx="12" fill="#16050B" stroke="#D45B72" stroke-width="1.8"/>
+  <rect x="2.6" y="2.6" width="42.8" height="42.8" rx="9.4" fill="none" stroke="#8E1F36" stroke-opacity=".55" stroke-width="1"/>
+  <path d="M10 14C7.7 14 7 15.6 7 18V21.2C7 22.8 6.1 23.6 4.8 24C6.1 24.4 7 25.2 7 26.8V30C7 32.4 7.7 34 10 34" fill="none" stroke="#D45B72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38 14C40.3 14 41 15.6 41 18V21.2C41 22.8 41.9 23.6 43.2 24C41.9 24.4 41 25.2 41 26.8V30C41 32.4 40.3 34 38 34" fill="none" stroke="#D45B72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.6 31V17H15.2L18.6 24.3L22 17H24.6V31H22.2V22.1L19.5 27.9H17.7L15 22.1V31H12.6Z" fill="#FFFFFF"/>
+  <path d="M26.6 17H35.4V19.6H32.3V31H29.7V19.6H26.6V17Z" fill="#FFFFFF"/>
+</g>`;
+
+for (const [id,name,value,width,phase,path] of [
+  ['gmail','Gmail','07md.taha07@gmail.com',478,0],
+  ['instagram','Instagram','@__taha88__',336,0.98],
+  ['portfolio','Portfolio','View work',316,1.95,'__mt__'],
+  ['resume','Résumé','Read or print',336,2.93,'M9 3H30L40 14V45H9ZM30 4V15H39M17 24H32M17 31H32M17 38H25']
 ]){
-  const icon=path?`<path d="${path}" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round" fill="none"/>`:mark(name,48);
-  const body=group(22,32,icon)+label(90,40,name.toUpperCase(),20)+text(90,81,29,value,'body');
-  writeFileSync(new URL('../assets/connect-'+id+'.svg',import.meta.url),scene(width,112,name+' · '+value,body));
+  const icon=path==='__mt__'
+    ? portfolioMark
+    : path
+      ? `<path d="${path}" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round" fill="none"/>`
+      : mark(name,48);
+  const body=group(22,32,icon)+label(88,40,name.toUpperCase(),20)+text(88,81,28,value,'body');
+  let svg=scene(width,112,name+' · '+value,body,'m2-bg',true,phase);
+  // Clip glow ellipses to rounded corners and animate numeric stroke-dashoffset via SMIL so all browsers & Camo stagger cleanly.
+  const trail=[180,148,116,83,54,30,15,6].map((arc,i)=>{
+    const tail=arc-180;
+    const stroke=['#5E1225','#8E1F36','#8E1F36','#B8334E','#B8334E','#D45B72','#F3ECEE','#FFFFFF'][i];
+    return `<rect x="2" y="2" width="${width-4}" height="108" rx="21" fill="none" stroke-linecap="round" pathLength="1000" stroke="${stroke}" stroke-opacity="${(0.24+i*0.08).toFixed(2)}" stroke-width="${(1.6+i*0.15).toFixed(2)}" stroke-dasharray="${arc} ${1000-arc}" stroke-dashoffset="${tail}"><animate attributeName="stroke-dashoffset" from="${tail}" to="${tail-1000}" dur="3.9s" begin="-${phase}s" repeatCount="indefinite"/></rect>`;
+  }).join('');
+  svg=svg.replace('</defs>',`<clipPath id="c-clip"><rect width="${width}" height="112" rx="22"/></clipPath></defs>`)
+    .replace(`<rect width="${width}" height="112" rx="22" fill="url(#m2-bg)"/>`,`<g clip-path="url(#c-clip)"><rect width="${width}" height="112" rx="22" fill="url(#m2-bg)"/>`)
+    .replace(new RegExp(`<rect x="2" y="2" width="${width-4}" height="108" rx="21" fill="none" stroke="#8E1F36"[\\s\\S]*?</g>`),`</g><rect x="2" y="2" width="${width-4}" height="108" rx="21" fill="none" stroke="#8E1F36" stroke-opacity=".58" stroke-width="1.6"/><g class="moving">${trail}</g>`);
+  writeFileSync(new URL('../assets/connect-'+id+'.svg',import.meta.url),svg);
 }
