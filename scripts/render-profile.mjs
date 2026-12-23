@@ -17,33 +17,48 @@ function mark(name,size){
 }
 
 for(const mobile of [false,true]){
-  const w=mobile?600:1200, box=mobile?552:566, size=mobile?44:34;
+  const w=mobile?600:1200, box=mobile?552:566, pad=24, size=mobile?38:32, iconGap=12, colGap=mobile?16:18;
+  const colW=(box-pad*2-colGap)/2;
   const columns=mobile?[24]:[24,24];
   const body=groups.map(([title,names,note],index)=>{
     const col=mobile?0:[0,1,1,0,1,0,1,0,1,1,0][index];
     const rows=Math.ceil(names.length/2);
-    const stride=mobile?76:55;
-    const h=(mobile?88:77)+stride*rows+(note?38:0);
+    const headerH=mobile?88:78;
+    const stride=mobile?68:56;
+    const h=headerH+stride*rows+(note?40:14);
+    const labelOffset=size+iconGap;
+    const maxChars=mobile?13:17;
+    const fontSize=mobile?22:20;
+    const lineStep=mobile?25:22;
     let content=frame(0,0,box,h,index*1.29)+dust(box,h,9)+
-      text(23,mobile?49:43,mobile?36:33,title)+
-      signal(`M24 ${mobile?66:58}H${box-24}`,index*.67,4);
-    let start=0;
-    for(let row=0;row<rows;row++){
-      const count=Math.ceil((names.length-start)/(rows-row));
-      const pitch=(box-36)/count;
-      names.slice(start,start+count).forEach((name,i)=>{
-        const offset=slugs[name]?size+12:0;
-        const words=name.split(' '),max=(pitch-offset-16)/(mobile?13:11);
-        const lines=name.length>max&&words.length>1?[words.slice(0,-1).join(' '),words.at(-1)]:[name];
-        if(name==='Adobe Premiere Pro')lines.splice(0,lines.length,'Adobe','Premiere Pro');
-        if(name==='Adobe After Effects')lines.splice(0,lines.length,'Adobe','After Effects');
-        if(name==='Google AI Studio')lines.splice(0,lines.length,'Google','AI Studio');
-        const labels=lines.map((s,j)=>text(offset,size/2+8+(j-(lines.length-1)/2)*(mobile?28:23),mobile?25:22,s,'body',ink)).join('');
-        content+=group(23+pitch*i,(mobile?85:75)+row*stride,mark(name,size)+labels);
-      });
-      start+=count;
-    }
-    if(note)content+=text(24,h-24,mobile?23:22,note,'body',soft);
+      text(pad,mobile?49:44,mobile?34:31,title)+
+      signal(`M${pad} ${mobile?66:59}H${box-pad}`,index*.67,4);
+    names.forEach((name,i)=>{
+      const cellCol=i%2, cellRow=Math.floor(i/2);
+      const cellX=pad+cellCol*(colW+colGap);
+      const cellY=headerH+cellRow*stride;
+      const words=name.split(' ');
+      let lines=[name];
+      if(name==='Adobe Premiere Pro') lines=['Adobe','Premiere Pro'];
+      else if(name==='Adobe After Effects') lines=['Adobe','After Effects'];
+      else if(name==='Adobe Lightroom') lines=['Adobe','Lightroom'];
+      else if(name==='Adobe Photoshop') lines=['Adobe','Photoshop'];
+      else if(name==='Google AI Studio') lines=['Google','AI Studio'];
+      else if(name==='Google Workspace') lines=['Google','Workspace'];
+      else if(name==='Chrome DevTools') lines=['Chrome','DevTools'];
+      else if(name==='Offline-first architecture') lines=['Offline-first','architecture'];
+      else if(name==='Multi-model routing') lines=['Multi-model','routing'];
+      else if(name==='Relational schemas') lines=['Relational','schemas'];
+      else if(name==='Regression testing') lines=['Regression','testing'];
+      else if(name.length>maxChars&&words.length>1){
+        lines=[words.slice(0,-1).join(' '),words.at(-1)];
+      }
+      const centerY=size/2+fontSize*0.34;
+      const labels=lines.map((s,j)=>text(labelOffset,centerY+(j-(lines.length-1)/2)*lineStep,fontSize,s,'body',ink)).join('');
+      const hasMark=!!slugs[name];
+      content+=group(cellX,cellY,(hasMark?mark(name,size):'')+labels);
+    });
+    if(note)content+=text(pad,h-20,mobile?21:19,note,'body',soft);
     const result=group(24+586*col,columns[col],content);
     columns[col]+=h+18;
     return result;
