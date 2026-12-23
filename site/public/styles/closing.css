@@ -113,13 +113,6 @@ a.channel::before {
 .contact-feedback:not(:empty) { margin-top:14px; }
 a.channel:is(:hover,:focus-visible) { background:var(--surface-3); border-color:var(--crimson); }
 
-.signature { display: flex; align-items: center; gap: 14px; border-top: 1px solid var(--rule); padding-block: 32px; }
-.signature img { width: 36px; height: 36px; border-radius: 50%; box-shadow: 0 0 0 1px var(--border-strong); }
-.signature a { margin-left: auto; color: var(--quiet); font-size: .9rem; }
-.signature time { color: var(--quiet); }
-.signature time::before { content: ' · '; }
-
-
 @media (max-width: 960px) {
   .channels { grid-template-columns:minmax(0,1fr); gap:10px; }
   a.channel { row-gap:2px; }
@@ -128,10 +121,54 @@ a.channel:is(:hover,:focus-visible) { background:var(--surface-3); border-color:
   .toolkit { grid-template-columns:minmax(0,1fr); gap:10px; }
   .timeline li { grid-template-columns:1fr; gap:12px; }
   .timeline li::before { top:40px; }
-  .signature { font-size:.9rem; gap:9px; flex-wrap:wrap; }
   .channel-email-link { font-size:clamp(1.18rem,6.3vw,2rem); }
 }
-@media (max-width:560px) {
-  .signature time { display:block; }
-  .signature time::before { content:none; }
+.channel .brand-icon {width:32px;height:32px;grid-row:span 2}
+.email-heading {display:flex;align-items:center;gap:clamp(10px,1.6vw,22px);max-width:100%}
+.channel-email .channel-email-link {margin:0;font-size:clamp(1.1rem,3.2vw,3rem)}
+.reveal {border:none;background:none;padding:0;min-height:48px;font:400 clamp(1.85rem,3.2vw,3rem) var(--editorial);letter-spacing:-.04em}
+.reveal:hover {text-decoration:underline 1px var(--crimson-4);text-underline-offset:8px}
+.channel-controls .gmail {background:var(--action);color:white}
+.channel-controls .gmail:hover {background:var(--crimson-4)}
+.timeline {display:grid;gap:14px;padding-left:36px}
+.timeline li {border:1px solid var(--rule);border-radius:16px;background:linear-gradient(115deg,#3a0b1777,#08030577);padding:clamp(20px,2.5vw,34px)}
+.timeline li::before {left:-35px}
+.timeline li.reached {background:linear-gradient(118deg,#5e122588,#08030577)}
+.timeline li.reached::before {background:white}
+.timeline::after {background:linear-gradient(#8e1f36,#fff)}
+.contact h2 {letter-spacing:-.055em}
+.signature {
+  width:100%;isolation:isolate;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:12px;padding:clamp(58px,7vw,110px) 0;
+  background:radial-gradient(ellipse 62% 87% at 50% 96%,#5e1225aa,transparent),
+    linear-gradient(#050203,#14060b);border-top:1px solid var(--border-strong)
+}
+.signature>img {width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 1px #8e1f36,0 0 30px #8e1f36}
+.sign-name {font:italic 400 clamp(2.25rem,9.5vw,9.2rem)/1.2 var(--editorial);letter-spacing:-.065em;color:white}
+.sign-name em {font:inherit;letter-spacing:inherit}
+.sign-line {width:min(78%,920px);height:1px;position:relative;background:linear-gradient(90deg,transparent,#8e1f36 20%,#fff 50%,#8e1f36 80%,transparent);margin-block:8px 16px}
+.sign-line i,.sign-line::before,.sign-line::after {content:'';position:absolute;top:50%;left:50%;translate:-50% -50%;height:6px;width:6px;background:white;border-radius:50%;box-shadow:0 0 6px white,0 0 12px 4px #b8334e,0 0 28px 10px #8e1f36}
+.sign-line::before,.sign-line::after {width:4px;height:4px;opacity:0}
+.signature p {max-width:88%;text-align:center;text-wrap:balance;font-size:clamp(1.05rem,1.85vw,1.6rem)}
+.signature>a,.signature>span:not(.dust) {font:400 .8rem var(--mono);color:var(--quiet);position:absolute;bottom:22px;left:var(--gutter)}
+.signature>a {left:auto;right:var(--gutter);padding-block:13px;bottom:9px}
+@media(prefers-reduced-motion:no-preference){
+  .contact h2.arrive {animation:invite .77s var(--ease-out) both}
+  .channel.arrive {animation:invite .65s var(--ease-out) calc(55ms + var(--delay)) backwards}
+  .signature.lit .sign-name {animation:invite .86s var(--ease-out)}
+  .signature.lit .sign-line {animation:unfold .95s var(--ease-out)}
+  .signature.lit .sign-line::before,.signature.lit .sign-line::after {animation:beam 3s ease-in-out infinite}
+  .signature.lit .sign-line::after {animation-delay:-1.5s}
+  .signature.lit .sign-line i {animation:heart 1.5s ease-in-out infinite alternate}
+  @keyframes invite {from{opacity:.1;translate:0 32px;scale:.96}}
+  @keyframes unfold {from{scale:0 1}}
+  @keyframes beam {0%{left:0}8%,92%{opacity:1}100%{left:100%}}
+  @keyframes heart {to{scale:1.48}}
+}
+@media(max-width:540px){
+  .channel-email .brand-icon {height:24px;width:24px}
+  .channel-email .channel-email-link {font-size:clamp(1rem,5vw,1.3rem)}
+  .timeline {padding-left:26px}
+  .timeline li::before {left:-25px}
+  .contact h2 {font-size:clamp(3.5rem,15vw,5rem)}
 }
