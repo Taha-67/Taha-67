@@ -107,7 +107,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/tech-constellation-mobile.svg">
-    <img src="./assets/tech-constellation.svg" width="100%" alt="Sixteen groups covering programming, web and software development, databases, creative media, AI, developer tools and computer science. Full list in the text version below.">
+    <img src="./assets/tech-constellation.svg" width="100%" alt="Development and creative toolkit covering programming, web and software development, databases, creative media, AI, developer tools and computer science. Full list in the text version below.">
   </picture>
 </p>
 
@@ -167,6 +167,8 @@ I build desktop and web software independently. I also edit video in DaVinci Res
 **Activity** · [Interactive calendar](https://taha-67.github.io/Taha-67/#activity) · [Public data](https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/data/contributions.json) · [Static view](https://raw.githubusercontent.com/Taha-67/Taha-67/generated-assets/assets/activity-dark-static.svg)
 
 **Skills & Technologies**
+
+GymStack uses Java, JavaFX and SQLite. ThreadHub uses PHP, JavaScript and MariaDB. I contributed Dart and Flutter code to GymMane. The wider toolkit includes coursework, creative applications and tools I’m exploring.
 
 - **Programming Languages** · Java, PHP, Dart, TypeScript, Python, C, C++
 - **Video Editing & Color Grading** · DaVinci Resolve, Adobe Premiere Pro, CapCut

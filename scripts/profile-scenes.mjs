@@ -4,6 +4,7 @@ import {text,label,ink,white,rose,soft,dust,signal,group,dot,frame,beacon,scene}
 const art = file=>readFileSync(new URL('../site/public/art/'+file,import.meta.url)).toString('base64');
 const image=(x,y,w,h,file)=>`<image x="${x}" y="${y}" width="${w}" height="${h}" xlink:href="data:image/${file.endsWith('svg')?'svg+xml':'webp'};base64,${art(file)}"/>`;
 const role='Software Developer & Creative Technologist';
+const {slugs,files}=JSON.parse(readFileSync(new URL('./profile-marks.json',import.meta.url)));
 const portrait=art('mt.webp');
 
 for (const mobile of [false,true]){
@@ -16,12 +17,12 @@ for (const mobile of [false,true]){
     <g style="animation:spin ${seconds}s linear infinite ${reverse?'reverse':''}">
       <circle r="${radius}" fill="none" stroke="#F3ECEE" stroke-width="2" stroke-dasharray="62 ${2*Math.PI*radius-62}"/>
       ${beacon(radius,0)}${dot(-radius,0,4,rose)}</g>`;
-  const tags=[['Java',-151,-122],['PHP',146,-128],['DaVinci Resolve',0,195],['Flutter',180,73]];
+  const tags=[['Java',-151,-131],['PHP',146,-128],['DaVinci Resolve',0,195],['Flutter',168,89]];
   const nodes=tags.map(([name,x,y],i)=>{
-    const width=name.length*(mobile?14:12)+46;
+    const width=name.length*(mobile?14:12)+54;
     return group(x,y,`<g style="animation:float ${2.3+i*.35}s ease-in-out -${i}s infinite alternate">
       <rect x="${-width/2}" y="-20" width="${width}" height="40" rx="20" stroke="#8E1F36" fill="#0B0407"/>
-      ${dot(17-width/2,0,4,rose)}${label(7,7,name,mobile?23:19,ink,'middle')}</g>`);
+      <image x="${10-width/2}" y="-13" width="26" height="26" xlink:href="${files[slugs[name]]}"/>${label(16,7,name,mobile?23:19,ink,'middle')}</g>`);
   }).join('');
   const link=mobile?'M405 612C598 590 544 432 419 361':'M335 300C452 350 578 217 660 242S736 285 810 276';
   const name=mobile?center(555,83,'Mohammed')+center(648,98,'Taha','italic',rose)+
