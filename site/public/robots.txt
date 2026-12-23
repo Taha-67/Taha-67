@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://taha-67.github.io/Taha-67/sitemap.xml
