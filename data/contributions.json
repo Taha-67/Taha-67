@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "login": "Taha-67",
   "source": "github-graphql-public-calendar",
-  "fetchedAt": "2026-12-23T11:35:11.483Z",
+  "fetchedAt": "2026-12-24T10:24:01.502Z",
   "stale": false,
   "tieRule": "latest-date-wins",
   "ranges": {
     "1Y": {
       "daysCount": 365,
-      "startDate": "2025-12-24",
-      "endDate": "2026-12-23",
-      "contributions": 472,
+      "startDate": "2025-12-25",
+      "endDate": "2026-12-24",
+      "contributions": 474,
       "activeDays": 16,
       "longestStreak": 7,
       "busiestDay": {
@@ -20,9 +20,9 @@
     },
     "6M": {
       "daysCount": 183,
-      "startDate": "2026-06-24",
-      "endDate": "2026-12-23",
-      "contributions": 472,
+      "startDate": "2026-06-25",
+      "endDate": "2026-12-24",
+      "contributions": 474,
       "activeDays": 16,
       "longestStreak": 7,
       "busiestDay": {
@@ -32,9 +32,9 @@
     },
     "90D": {
       "daysCount": 90,
-      "startDate": "2026-09-25",
-      "endDate": "2026-12-23",
-      "contributions": 472,
+      "startDate": "2026-09-26",
+      "endDate": "2026-12-24",
+      "contributions": 474,
       "activeDays": 16,
       "longestStreak": 7,
       "busiestDay": {
@@ -44,11 +44,6 @@
     }
   },
   "days": [
-    {
-      "date": "2025-12-24",
-      "count": 0,
-      "weekday": 3
-    },
     {
       "date": "2025-12-25",
       "count": 0,
@@ -1866,8 +1861,13 @@
     },
     {
       "date": "2026-12-23",
-      "count": 28,
+      "count": 30,
       "weekday": 3
+    },
+    {
+      "date": "2026-12-24",
+      "count": 0,
+      "weekday": 4
     }
   ]
 }
