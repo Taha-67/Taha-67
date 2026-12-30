@@ -55,7 +55,7 @@
 </style>
 
 
-<g class="moving"></g>
+
 <text x="44" y="39" class="mono" text-anchor="start" font-size="18" fill="#F3ECEE">03   /   ACTIVITY</text><text x="44" y="120" class="serif" font-size="74" fill="#FFFFFF">A year <tspan class="italic" fill="#F3ECEE">of code.</tspan></text><path d="M44 149H1156" stroke="#8E1F36" stroke-width="2" fill="none"/>
     <g class="moving"><g style="offset-path:path('M44 149H1156');animation:run 3.1s linear -0.98s infinite"><circle cx="0" cy="0" r="16" fill="url(#pulse)"/><circle cx="0" cy="0" r="4" fill="#FFFFFF"/></g></g>
 

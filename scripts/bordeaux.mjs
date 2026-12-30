@@ -85,15 +85,16 @@ export const style=`<style>
 @keyframes stage{0%,26%{opacity:1}34%,97%{opacity:.12}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.moving{display:none}}
 </style>`;
-export function scene(w,h,title,body,bg='m2-bg',outer=true,phase){
+export function scene(w,h,title,body,bg='m2-bg',outer=true,phase,dustCount){
   const end=bg==='ft-bg',hero=bg==='h-bg', editorial=bg==='clear';
+  const count=dustCount ?? (hero?51:end?42:outer?26:0);
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" class="${editorial?'editorial':'art'}" role="img" aria-labelledby="title">
 <title id="title">${esc(title)}</title><defs>${paints}</defs>${style}
 ${editorial?'':`<rect width="${w}" height="${h}" rx="${outer?22:0}" fill="url(#${bg})"/>
 <ellipse cx="${end?w/2:w*.63}" cy="${end?h*.61:h*.38}" rx="${w*.78}" ry="${h*1.05}" opacity=".72" fill="url(#${end?'ft-glow':hero?'h-glow-a':'m2-glow'})" style="animation:glow 6s ease-in-out infinite alternate"/>
 <ellipse cx="16%" cy="78%" rx="65%" ry="94%" fill="url(#h-glow-b)" opacity=".52"/>`}
 ${hero?`<ellipse cx="15%" cy="75%" rx="42%" ry="52%" fill="url(#h-glow-b)" style="animation:glow 4.7s ease-in-out infinite alternate-reverse"/>`:''}
-${dust(w,h,hero?51:end?42:outer?26:0)}
+${count?dust(w,h,count):''}
 ${body}
 ${outer?frame(2,2,w-4,h-4,phase??(title.length%13)*.31,'none',21):''}
 </svg>\n`;

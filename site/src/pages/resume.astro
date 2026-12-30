@@ -26,7 +26,7 @@ import { PROFILE, PROJECTS, withBase } from '../data/site';
         <h2>Education</h2>
         <div class="resume-item">
           <h3>{PROFILE.education.degree}</h3>
-          <p class="meta">{PROFILE.education.institution} · {PROFILE.education.year}</p>
+          <p class="meta">{PROFILE.education.institution}</p>
         </div>
       </section>
 
@@ -62,7 +62,7 @@ import { PROFILE, PROJECTS, withBase } from '../data/site';
           <li><strong>Databases:</strong> SQLite, MariaDB, PDO, relational schemas</li>
           <li><strong>Design &amp; Media:</strong> DaVinci Resolve, Premiere Pro, Lightroom, Photoshop</li>
           <li><strong>Tools:</strong> Git, GitHub Actions, Playwright, VS Code</li>
-          <li><strong>Design:</strong> Figma, Framer, Canva, After Effects, Blender</li>
+          <li><strong>UI/UX, Motion &amp; 3D:</strong> Figma, Framer, Canva, After Effects, Blender</li>
           <li><strong>Automation:</strong> PowerShell, Codex, MCP</li>
         </ul>
       </section>
@@ -75,13 +75,14 @@ import { PROFILE, PROJECTS, withBase } from '../data/site';
 </Base>
 
 <style>
-  .resume-contact { display: flex; gap: 4px 18px; flex-wrap: wrap; }
+  .resume-contact { display: flex; gap: 8px 20px; flex-wrap: wrap; line-height: 1.45; }
   .resume-contact a, .resume-item a { overflow-wrap: anywhere; }
   .resume-section h3 { line-height: 1.18; }
   .resume-section a { text-decoration-color: var(--crimson); }
   @media screen {
     .resume-page { max-width: 940px; padding-inline: clamp(20px, 4vw, 54px); }
     .resume-head h1 { letter-spacing: -.06em; }
+    .resume-head .resume-contact { margin-top: 10px; }
     .resume-section h2 { color: var(--ink-mono); }
   }
   @media print {

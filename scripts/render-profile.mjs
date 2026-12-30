@@ -78,7 +78,7 @@ const portfolioMark = `<g>
 </g>`;
 
 for (const [id,name,value,width,phase,path] of [
-  ['gmail','Gmail','07md.taha07@gmail.com',478,0],
+  ['gmail','Gmail','07md.taha07@gmail.com',426,0],
   ['instagram','Instagram','@__taha88__',336,0.98],
   ['portfolio','Portfolio','View work',316,1.95,'__mt__'],
   ['resume','Résumé','Read or print',336,2.93,'M9 3H30L40 14V45H9ZM30 4V15H39M17 24H32M17 31H32M17 38H25']
@@ -88,8 +88,9 @@ for (const [id,name,value,width,phase,path] of [
     : path
       ? `<path d="${path}" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round" fill="none"/>`
       : mark(name,48);
-  const body=group(22,32,icon)+label(88,40,name.toUpperCase(),20)+text(88,81,28,value,'body');
-  let svg=scene(width,112,name+' · '+value,body,'m2-bg',true,phase);
+  const valueSize=id==='gmail'?25:28;
+  const body=group(22,32,icon)+label(88,40,name.toUpperCase(),20)+text(88,81,valueSize,value,'body');
+  let svg=scene(width,112,name+' · '+value,body,'m2-bg',true,phase,0);
   // Clip glow ellipses to rounded corners and animate numeric stroke-dashoffset via SMIL so all browsers & Camo stagger cleanly.
   const trail=[180,148,116,83,54,30,15,6].map((arc,i)=>{
     const tail=arc-180;

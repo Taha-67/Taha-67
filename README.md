@@ -1,15 +1,15 @@
 <p align="center">
   <a href="https://taha-67.github.io/Taha-67/"><picture>
     <source media="(max-width: 600px)" srcset="./assets/hero-mt-mobile.svg">
-    <img src="./assets/hero-mt.svg" width="100%" alt="Mohammed Taha — Software Developer &amp; Creative Technologist. BCA · Bhawanipur Global Campus · Third Year.">
+    <img src="./assets/hero-mt.svg" width="100%" alt="Mohammed Taha — Software Developer &amp; Creative Technologist. BCA · Bhawanipur Global Campus.">
   </picture></a>
 </p>
 
 <p align="center">
-  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=07md.taha07%40gmail.com"><img src="./assets/connect-gmail.svg" width="239" alt="Compose in Gmail to 07md.taha07@gmail.com"></a>
-  <a href="https://www.instagram.com/__taha88__/"><img src="./assets/connect-instagram.svg" width="168" alt="Instagram @__taha88__"></a>
-  <a href="https://taha-67.github.io/Taha-67/"><img src="./assets/connect-portfolio.svg" width="158" alt="Portfolio"></a>
-  <a href="https://taha-67.github.io/Taha-67/resume/"><img src="./assets/connect-resume.svg" width="168" alt="Résumé"></a>
+  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=07md.taha07%40gmail.com"><img src="./assets/connect-gmail.svg" width="180" alt="Compose in Gmail to 07md.taha07@gmail.com"></a>
+  <a href="https://www.instagram.com/__taha88__/"><img src="./assets/connect-instagram.svg" width="142" alt="Instagram @__taha88__"></a>
+  <a href="https://taha-67.github.io/Taha-67/"><img src="./assets/connect-portfolio.svg" width="133" alt="Portfolio"></a>
+  <a href="https://taha-67.github.io/Taha-67/resume/"><img src="./assets/connect-resume.svg" width="142" alt="Résumé"></a>
 </p>
 
 <p align="center">
@@ -70,8 +70,8 @@
 <p align="center">
   <a href="https://github.com/InlitX/GymMane/issues/442"><img src="https://img.shields.io/badge/Issue%20%23442-8E1F36?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=8E1F36&logo=github" alt="Issue #442"></a>
   <a href="https://github.com/InlitX/GymMane/pull/590"><img src="https://img.shields.io/badge/PR%20%23590-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=5E1225" alt="PR #590"></a>
-  <a href="https://github.com/InlitX/GymMane/pull/590#issuecomment-7712916131"><img src="https://img.shields.io/badge/Maintainer%20note-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=5E1225&logo=github" alt="Maintainer note"></a>
-  <a href="https://github.com/InlitX/GymMane"><img src="https://img.shields.io/badge/Upstream%20repo-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=5E1225&logo=github" alt="Upstream repo"></a>
+  <a href="https://github.com/InlitX/GymMane/pull/590#issuecomment-7712916131"><img src="https://img.shields.io/badge/Maintainer%20note-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=5E1225" alt="Maintainer note"></a>
+  <a href="https://github.com/InlitX/GymMane"><img src="https://img.shields.io/badge/Upstream-5E1225?style=for-the-badge&labelColor=080305&logoColor=F3ECEE&color=5E1225" alt="Upstream repo"></a>
 </p>
 
 <p align="center">
@@ -120,7 +120,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/education-mobile.svg">
-    <img src="./assets/education.svg" width="100%" alt="BCA · Bhawanipur Global Campus · Third Year. Independent work on GymStack and ThreadHub. Open-source contribution to GymMane, issue #442 and PR #590.">
+    <img src="./assets/education.svg" width="100%" alt="BCA · Bhawanipur Global Campus. Independent work on GymStack and ThreadHub. Open-source contribution to GymMane, issue #442 and PR #590.">
   </picture>
 </p>
 
@@ -132,10 +132,10 @@
 </p>
 
 <p align="center">
-  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=07md.taha07%40gmail.com"><img src="./assets/connect-gmail.svg" width="239" alt="Compose in Gmail to 07md.taha07@gmail.com"></a>
-  <a href="https://www.instagram.com/__taha88__/"><img src="./assets/connect-instagram.svg" width="168" alt="Instagram @__taha88__"></a>
-  <a href="https://taha-67.github.io/Taha-67/"><img src="./assets/connect-portfolio.svg" width="158" alt="Portfolio"></a>
-  <a href="https://taha-67.github.io/Taha-67/resume/"><img src="./assets/connect-resume.svg" width="168" alt="Résumé"></a>
+  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=07md.taha07%40gmail.com"><img src="./assets/connect-gmail.svg" width="180" alt="Compose in Gmail to 07md.taha07@gmail.com"></a>
+  <a href="https://www.instagram.com/__taha88__/"><img src="./assets/connect-instagram.svg" width="142" alt="Instagram @__taha88__"></a>
+  <a href="https://taha-67.github.io/Taha-67/"><img src="./assets/connect-portfolio.svg" width="133" alt="Portfolio"></a>
+  <a href="https://taha-67.github.io/Taha-67/resume/"><img src="./assets/connect-resume.svg" width="142" alt="Résumé"></a>
 </p>
 
 <p align="center">
@@ -149,7 +149,7 @@
 <summary><strong>Text version, project notes and links</strong></summary>
 
 **Mohammed Taha** · Software Developer & Creative Technologist<br>
-BCA · Bhawanipur Global Campus · Third Year
+BCA · Bhawanipur Global Campus
 
 I build desktop and web software, including offline tools and discussion forums. I also cut and grade video in DaVinci Resolve and edit photographs in Adobe Lightroom.
 

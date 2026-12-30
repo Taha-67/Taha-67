@@ -16,7 +16,6 @@ export const PROFILE = {
   education: {
     degree: 'Bachelor of Computer Applications (BCA)',
     institution: 'Bhawanipur Global Campus',
-    year: 'Third Year',
   },
   // Approved public contact email (owner-approved 2026-12-20; overridable via PUBLIC_CONTACT_EMAIL).
   publicEmail: import.meta.env.PUBLIC_CONTACT_EMAIL || '07md.taha07@gmail.com',

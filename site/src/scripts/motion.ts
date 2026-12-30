@@ -40,20 +40,23 @@ function trackReading(root: HTMLElement) {
 
 function reveal(root: HTMLElement) {
   if (reduce.matches || !('IntersectionObserver' in window)) return;
+  const seen = new WeakSet<Element>();
   const observer = new IntersectionObserver(entries => {
     let order = 0;
     for (const entry of entries) {
-      if (!entry.isIntersecting) {
-        entry.target.classList.remove('arrive');
+      if (!entry.isIntersecting || seen.has(entry.target)) continue;
+
+      // Only animate incoming content once. Deep links and restored scroll positions
+      // must already be readable, even if the observer callback arrives late.
+      if (reduce.matches || (entry.boundingClientRect.top < innerHeight * .45 && entry.boundingClientRect.bottom > innerHeight * .23)) {
+        seen.add(entry.target);
         continue;
       }
-
-      // Only animate incoming content. Deep links and restored scroll positions
-      // must already be readable, even if the observer callback arrives late.
-      if (reduce.matches || (entry.boundingClientRect.top < innerHeight * .45 && entry.boundingClientRect.bottom > innerHeight * .23)) continue;
       const node = entry.target as HTMLElement;
+      seen.add(node);
       node.style.setProperty('--delay', Math.min(order++, 3) * 48 + 'ms');
       node.classList.add('arrive');
+      observer.unobserve(node);
     }
   });
   root.querySelectorAll('.chapter .index, .chapter h2, .product figure, .product h3, .skill-group, .timeline li, .channel, .about p, .calendar, .upstream')

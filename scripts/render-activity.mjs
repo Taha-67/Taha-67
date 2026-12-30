@@ -34,12 +34,9 @@ const padding = Array.from({length:tail.column%2 ? tail.row : 6-tail.row}, (_,i)
   ({column:tail.column, row:tail.row+(i+1)*(tail.column%2?-1:1)}));
 exit.row = tail.column%2 ? 0 : 6;
 const straight = [...entry, ...route, ...padding, exit];
-// Fold at the bottom of week 27. Keep Sunday at the top of both bands.
-// Reverse traversal within each lower week, including the blank end padding.
-const folded = straight.filter(p=>p.column<27);
-for(let i=1;i<5;i++) folded.push({column:26,row:6+i});
-for(let col=27;col<=tail.column;col++) folded.push(...straight.filter(p=>p.column===col).reverse());
-folded.push({...exit,row:folded.at(-1).row});
+// Split at week 27 so both mobile bands run chronologically left-to-right.
+// Keep Sunday at the top of both bands and fade across the row break.
+const folded = [...straight.filter(p=>p.column<27), ...straight.filter(p=>p.column>=27)];
 const palette = ['#1F0911','#3A0B17','#5E1225','#8E1F36','#B8334E','#D45B72'];
 const scales = ['#FFFFFF','#F3ECEE','#D45B72','#D45B72','#B8334E','#B8334E','#8E1F36','#8E1F36','#6B152B'];
 const mono = "'JetBrains Mono', ui-monospace, Consolas, monospace";
@@ -60,7 +57,7 @@ function render(theme, animated, mobile) {
   const pct=n=>(100*n/steps).toFixed(5)+'%';
   const w=mobile?720:1200, h=mobile?1038:644;
   const top=mobile?410:341;
-  const x=col=>mobile?92+(col>=27?53-col:col)*22:112+col*19.8;
+  const x=col=>mobile?92+(col>=27?col-27:col)*22:112+col*19.8;
   const y=(row,col=0)=>top+(mobile&&col>=27?242:0)+row*(mobile?22:19.8);
   const label = (cx,cy,size,s,fill='#B9ADB1',anchor='start',font=mono) =>
     `<text x="${cx}" y="${cy}" fill="${fill}" text-anchor="${anchor}" font-size="${size}" font-family="${font}">${s}</text>`;
@@ -82,12 +79,15 @@ function render(theme, animated, mobile) {
     if (month === previous) continue;
     previous = month;
     if(p.index===0 && days[18].date.slice(5,7)!==month) continue;
-    const right=mobile&&p.column>=27;
-    if(right && !lower){ lastX=Infinity; lower=true; }
-    const left=right?Math.min(652,x(p.column)+8):x(p.column)-8;
-    if(Math.abs(left-lastX)<(right?51:62) || left>(mobile?655:1110) || (right&&left<156)) continue;
-    months.push(label(left,y(0,p.column)-30,mobile?23:19,fmt(days[p.index].date).split(' ')[0],'#B9ADB1',right?'end':'start'));
-    lastX=left;
+    const isLower=mobile&&p.column>=27;
+    if(isLower && !lower){ lastX=-Infinity; lower=true; }
+    // Keep a month landing on the final upper-band column inside the card (right-aligned).
+    const edgeRight=mobile&&p.column===26;
+    const left=edgeRight?x(p.column)+8:x(p.column)-8;
+    const compareX=edgeRight?left-44:left;
+    if(Math.abs(compareX-lastX)<(mobile?51:62) || left>(mobile?680:1110)) continue;
+    months.push(label(left,y(0,p.column)-30,mobile?23:19,fmt(days[p.index].date).split(' ')[0],'#B9ADB1',edgeRight?'end':'start'));
+    lastX=edgeRight?left-44:left;
   }
   const weekdays=(mobile?[0,27]:[0]).map(col=>
     ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((d,i)=>
@@ -104,8 +104,11 @@ function render(theme, animated, mobile) {
     if(hit<0) throw Error('Missing day in calendar traversal');
     rules.push(`@keyframes eat${i}{0%,${pct(hit)}{opacity:1}${pct(hit+1)},${pct(steps-5)}{opacity:0}100%{opacity:1}} .day${i}{animation:eat${i} ${duration}ms linear infinite}`);
   }
-  const frames=travel.map(({column,row},i)=>
-    `${pct(i)}{transform:translate(${x(column)}px,${y(row,column)}px);opacity:${i===0 || i===travel.length-1?0:1}}`);
+  const breakIndex = mobile ? travel.findIndex((p, i) => i > 0 && p.column >= 27 && travel[i - 1].column < 27) : -1;
+  const frames=travel.map(({column,row},i)=>{
+    const hidden = i===0 || i===travel.length-1 || i===breakIndex-1 || i===breakIndex;
+    return `${pct(i)}{transform:translate(${x(column)}px,${y(row,column)}px);opacity:${hidden?0:1}}`;
+  });
   const snake = Array.from({length:segments},(_,i)=>{
     const r=9.5-i*.43;
     const eyes=i?'':'<circle cx="3" cy="-3.5" r="1.65"/><circle cx="3" cy="3.5" r="1.65"/>';
@@ -148,7 +151,7 @@ ${frame(3,3,w-6,h-6,2.3,'url(#m2-bg)',20,animated)}
 <rect x="5" y="5" width="${w-10}" height="${h-10}" rx="19" fill="url(#m2-glow)"/>
 ${animated?dust(w,216,12)+signal(rule,1,3.8):`<path d="${rule}" stroke="#8E1F36" stroke-width="2"/>`}
 ${intro}${stats.join('\n')}
-${mobile?'<path d="M664 554v84M635 376h25l-8 -8m8 8l-8 8M130 615h-28l8 -8m-8 8l8 8" stroke="#B9ADB1" stroke-width="2" fill="none" opacity=".74"/>':''}
+${mobile?'<path d="M684 470l7 7-7 7M684 712l7 7-7 7" stroke="#B9ADB1" stroke-width="2" fill="none" opacity=".62"/>':''}
 ${months.join('\n')}${weekdays}
 <path d="${grid.join('')}" stroke="#1F0911" stroke-width="16"/>
 ${active.join('\n')}

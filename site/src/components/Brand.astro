@@ -10,7 +10,7 @@ const matte = ['JavaFX','GitHub','MariaDB','Framer','MCP','OpenCode','ChatGPT','
 const concept = !id ? CONCEPT_PATHS[name as keyof typeof CONCEPT_PATHS] : undefined;
 ---
 {id
-  ? <img class:list={['brand-icon',{matte}]} src={withBase('brands/'+file)} alt="" width="26" height="26" loading={lazy?'lazy':'eager'} decoding="async" />
+  ? <img class:list={['brand-icon',{matte}]} src={withBase('brands/'+file)} alt="" width="26" height="26" loading={lazy?'lazy':'eager'} decoding={lazy?'async':'sync'} />
   : concept && (
     <svg class="brand-icon concept-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="6" fill="#14060B" stroke="#8E1F36" stroke-width="1.2" />

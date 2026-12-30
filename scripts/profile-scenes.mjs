@@ -10,9 +10,9 @@ const portrait=art('mt.webp');
 
 for (const mobile of [false,true]){
   const w=mobile?600:1200, mid=w/2;
-  const save=(file,title,h,body,bg,outer)=>writeFileSync(
+  const save=(file,title,h,body,bg,outer,dustCount)=>writeFileSync(
     new URL('../assets/'+file+(mobile?'-mobile':'')+'.svg',import.meta.url),
-    scene(w,h,title,body,bg,outer));
+    scene(w,h,title,body,bg,outer,undefined,dustCount));
   const center=(y,size,value,cls='serif',color=white)=>text(mid,y,size,value,cls,color,'middle');
   const orbit=(radius,seconds,reverse)=>`<circle r="${radius}" fill="none" stroke="#B8334E" stroke-opacity=".44" stroke-width="1.5"/>
     <g style="animation:spin ${seconds}s linear infinite ${reverse?'reverse':''}">
@@ -31,10 +31,10 @@ for (const mobile of [false,true]){
   const link=mobile?'M406 608C580 587 565 449 407 343':'M331 300C446 354 572 182 681 235Q729 258 776 254';
   const name=mobile?center(555,83,'Mohammed')+center(648,98,'Taha','italic',ink)+
     center(708,34,'Software Developer')+center(750,34,'& Creative Technologist')+
-    center(810,24,'BCA · Bhawanipur Global Campus','mono',soft)+center(846,23,'Third Year','mono',soft):
+    center(816,24,'BCA · Bhawanipur Global Campus','mono',soft):
     label(60,76,'GITHUB   /   TAHA-67',19,ink)+text(54,203,109,'Mohammed')+
     text(52,323,130,'Taha','italic',ink)+text(60,409,34,role)+
-    label(62,464,'BCA · Bhawanipur Global Campus · Third Year',21,soft);
+    label(62,464,'BCA · Bhawanipur Global Campus',21,soft);
   save('hero-mt','Mohammed Taha — '+role,mobile?894:526,
     signal(link,.2,2.45)+signal(link,1.43,2.45)+
     group(mobile?300:916,mobile?248:254,orbit(194,15,false)+orbit(161,10,true)+
@@ -43,8 +43,8 @@ for (const mobile of [false,true]){
       '<circle r="140" stroke="#D45B72" stroke-opacity=".7" fill="none"/>'+nodes)+name,'h-bg');
 
   const headings=[
-    ['ABOUT','Hello, I\'m ','Taha.'],['','Projects',''],['ACTIVITY','A year ','of code.'],
-    ['','Skills & ','Technologies'],['BACKGROUND','Education & ','Experience'],['CONNECT',"Let's work ",'together.']
+    ['ABOUT','Hello, I\'m ','Taha.'],['PROJECTS','Projects',''],['ACTIVITY','A year ','of code.'],
+    ['SKILLS','Skills & ','Technologies'],['BACKGROUND','Education & ','Experience'],['CONNECT',"Let's work ",'together.']
   ];
   headings.forEach(([tag,first,last],i)=>{
     const closing=i===5, h=closing&&mobile?274:mobile?162:164;
@@ -56,8 +56,8 @@ for (const mobile of [false,true]){
       signal(`M${left} ${h-15}H${w-left}`,i*.49,3.1),'clear',false);
   });
 
-  function panel(x,y,width,height,i,body){
-    return group(x,y,frame(0,0,width,height,1.29*i+.5)+dust(width,height,7)+body);
+  function panel(x,y,width,height,i,body,showDust=false){
+    return group(x,y,frame(0,0,width,height,1.29*i+.5)+(showDust?dust(width,height,7):'')+body);
   }
   const intro=['I write software for the desktop','and the web. I like working on','what happens when a connection','drops or a discussion branches.'];
   save('about-intro','Development, creative work and open source',mobile?716:386,
@@ -67,10 +67,10 @@ for (const mobile of [false,true]){
     panel(mobile?26:668,mobile?300:26,mobile?548:506,mobile?184:157,1,
       label(24,42,'02   /   CREATIVE TECHNOLOGY',20,rose)+text(24,88,27,'I cut and grade video in Resolve','body',ink)+text(24,125,27,'and edit photos in Lightroom.','body',ink))+
     panel(mobile?26:668,mobile?506:203,mobile?548:506,mobile?184:157,2,
-      label(24,42,'03   /   OPEN SOURCE',20,rose)+text(24,88,27,'I added detailed muscle tracking','body',ink)+text(24,125,27,'to GymMane, an open-source app.','body',ink)));
+      label(24,42,'03   /   OPEN SOURCE',20,rose)+text(24,88,27,'I added detailed muscle tracking','body',ink)+text(24,125,27,'to GymMane, an open-source app.','body',ink)),'m2-bg',true,0);
 
   const path=mobile?'M39 97V494':'M196 42H1004';
-  const milestones=[['STUDY','BCA · Third Year','Bhawanipur Global Campus'],['INDEPENDENT WORK','GymStack & ThreadHub','Desktop and web development'],['OPEN SOURCE','GymMane v2.9.0','Issue #442 · Merged PR #590']];
+  const milestones=[['STUDY','BCA','Bhawanipur Global Campus'],['INDEPENDENT WORK','GymStack & ThreadHub','Desktop and web development'],['OPEN SOURCE','GymMane v2.9.0','Issue #442 · Merged PR #590']];
   save('education','Education and experience',mobile?600:264,signal(path,1.2,2.7)+
     milestones.map(([tag,name,note],i)=>beacon(mobile?39:196+i*404,mobile?97+i*198:42)+
       panel(mobile?76:22+i*389,mobile?22+i*198:78,mobile?500:376,mobile?164:160,i,
@@ -95,7 +95,7 @@ for (const mobile of [false,true]){
       frame(0,0,mobile?540:594,mobile?330:375,1.46)+
       image(10,10,mobile?520:574,mobile?310:355,file==='gymstack'?'gymstack-dashboard.webp':'threadhub.webp'));
     const credits=upstream?
-      (mobile?'':group(581,40,frame(0,0,574,343,2.1)+dust(574,343,13)+
+      (mobile?'':group(581,40,frame(0,0,574,343,2.1)+
        label(32,53,'PULL REQUEST CHECKS',19,rose)+text(30,137,65,'1,502 passed')+
        label(32,181,'6 skipped',22)+signal('M32 213H538')+
        text(32,268,25,'Two-device sync, live Wear transfer','body',ink)+
