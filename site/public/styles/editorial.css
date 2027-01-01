@@ -1,20 +1,48 @@
 .about {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  gap: 6%;
-  align-items: center;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: start;
 }
-.about img { width: 100%; height: auto; }
 .about a { color: var(--paper); text-decoration-color: var(--crimson); }
-
-.about div > p:not(.index) {
-  margin-top: 1.1em;
-  max-width: 50ch;
-  font-size: clamp(1rem, 1.45vw, 1.32rem);
+.about-lead > p:not(.index) {
+  margin-top: 1.2em;
+  max-width: 44ch;
+  font-size: clamp(1rem, 1.32vw, 1.18rem);
   color: var(--quiet);
-  line-height: 1.6;
+  line-height: 1.65;
 }
-.about h2 { font-size: clamp(2.1rem, 5vw, 4.6rem); }
+.about h2 { font-size: clamp(2.15rem, 4.8vw, 4.4rem); }
+.about-pillars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-strong);
+}
+.about-pillars li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 14px;
+  padding-block: clamp(18px, 2vw, 24px);
+  border-bottom: 1px solid var(--border-strong);
+}
+.pillar-num {
+  font: 500 .78rem/1.8 var(--mono);
+  color: var(--crimson-4);
+  letter-spacing: .08em;
+}
+.about-pillars h3 {
+  font: 400 clamp(1.2rem, 1.75vw, 1.5rem)/1.2 var(--editorial);
+  letter-spacing: -.025em;
+  color: var(--paper);
+}
+.about-pillars p {
+  margin-top: 6px;
+  font-size: .95rem;
+  line-height: 1.58;
+  color: var(--quiet);
+  max-width: 46ch;
+}
 .education .split .note {
   font-size: 1rem;
   letter-spacing: -.01em;

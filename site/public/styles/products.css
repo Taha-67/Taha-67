@@ -121,9 +121,9 @@
   .forum .showcase { order: 0; }
   .product { padding-top: 0; }
 }
-.product:not(:has(details[open])) { align-items:center }
+.product:not(:has(details[open])) { align-items:start }
 .product:has(details[open]) { align-items:start }
-.product > div:not(.showcase) {padding-top:clamp(0px,3vw,48px)}
+.product > div:not(.showcase) {padding-top:0}
 .showcase {display:grid;gap:14px;min-width:0}
 .flow-panel {padding:clamp(12px,1.5vw,22px);border-radius:18px;background:linear-gradient(115deg,#220811,#080305 80%);border:1px solid var(--border-strong)}
 .flow-choices:not([hidden]) {display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--border-strong)}

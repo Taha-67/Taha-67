@@ -18,7 +18,7 @@ for (const mobile of [false,true]){
     <g style="animation:spin ${seconds}s linear infinite ${reverse?'reverse':''}">
       <circle r="${radius}" fill="none" stroke="#F3ECEE" stroke-width="2" stroke-dasharray="62 ${2*Math.PI*radius-62}"/>
       ${beacon(radius,0)}${dot(-radius,0,4,rose)}</g>`;
-  const tags=[['Java',-160,-126],['PHP',154,-128],['DaVinci Resolve',0,204],['Flutter',178,88],['Git',0,-207],['Dart',-179,101]];
+  const tags=[['C',0,-207],['Python',158,-132],['PHP',204,-14],['Flutter',158,126],['DaVinci Resolve',0,204],['TypeScript',-176,112],['Java',-166,-122]];
   const nodes=tags.map(([name,x,y],i)=>{
     const width=name.length*(mobile?14:12)+54;
     const radius=Math.hypot(x,y);
