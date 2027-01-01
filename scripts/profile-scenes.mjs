@@ -29,9 +29,9 @@ for (const mobile of [false,true]){
     const ax=Math.sin(rad)*161, ay=-Math.cos(rad)*161;
     return `<path d="M${ax.toFixed(1)} ${ay.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}" stroke="#B8334E" stroke-width="2"/>`+
       dot(ax.toFixed(1),ay.toFixed(1),3)+
-      group(x.toFixed(1),y.toFixed(1),`
+      group(x.toFixed(1),y.toFixed(1),`<g style="animation:float ${2.3+i*.35}s ease-in-out -${i}s infinite alternate">
       <rect x="${-width/2}" y="-18" width="${width}" height="36" rx="18" stroke="#8E1F36" fill="#0B0407"/>
-      <image x="${10-width/2}" y="-10" width="${iconSize}" height="${iconSize}" xlink:href="${files[slugs[key]]}"/>${label(13,5,name,fontSize,ink,'middle')}`);
+      <image x="${10-width/2}" y="-10" width="${iconSize}" height="${iconSize}" xlink:href="${files[slugs[key]]}"/>${label(13,5,name,fontSize,ink,'middle')}</g>`);
   }).join('');
   const link=mobile?'M406 608C580 587 565 449 407 343':'M331 300C446 354 572 182 681 235Q729 258 776 254';
   const name=mobile?center(555,83,'Mohammed')+center(648,98,'Taha','italic',ink)+
