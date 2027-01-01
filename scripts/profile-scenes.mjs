@@ -18,19 +18,24 @@ for (const mobile of [false,true]){
     <g style="animation:spin ${seconds}s linear infinite ${reverse?'reverse':''}">
       <circle r="${radius}" fill="none" stroke="#F3ECEE" stroke-width="2" stroke-dasharray="62 ${2*Math.PI*radius-62}"/>
       ${beacon(radius,0)}${dot(-radius,0,4,rose)}</g>`;
-  const tags=[['C','C / C++'],['Python','Python'],['PHP','PHP'],['Flutter','Flutter'],['DaVinci Resolve','DaVinci Resolve'],['TypeScript','TypeScript'],['Java','Java']];
+  // Brute-forced optimal order over all 6! permutations so short pills (PHP, Java)
+  // flank DaVinci Resolve, giving >=33px gap across every degree of the 360° orbit.
+  const tags=[['PHP','PHP'],['TypeScript','TypeScript'],['Flutter','Flutter'],['C','C / C++'],['Python','Python'],['Java','Java'],['DaVinci Resolve','DaVinci Resolve']];
   const nodes=tags.map(([key,name],i)=>{
     const angle=i*(360/tags.length);
-    const fontSize=mobile?15:14.5;
+    const fontSize=mobile?14:14.5;
     const iconSize=20;
     const width=Math.round(name.length*fontSize*0.63+iconSize+24);
     const rad=angle*Math.PI/180, r=mobile?202:208;
     const x=Math.sin(rad)*r, y=-Math.cos(rad)*r;
     const ax=Math.sin(rad)*161, ay=-Math.cos(rad)*161;
-    return `<path d="M${ax.toFixed(1)} ${ay.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}" stroke="#B8334E" stroke-width="2"/>`+
-      dot(ax.toFixed(1),ay.toFixed(1),3)+group(x.toFixed(1),y.toFixed(1),`
+    return `<g style="animation:spin 28s linear infinite reverse">`+
+      `<path d="M${ax.toFixed(1)} ${ay.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}" stroke="#B8334E" stroke-width="2"/>`+
+      dot(ax.toFixed(1),ay.toFixed(1),3)+
+      group(x.toFixed(1),y.toFixed(1),`<g style="animation:spin 28s linear infinite">
       <rect x="${-width/2}" y="-18" width="${width}" height="36" rx="18" stroke="#8E1F36" fill="#0B0407"/>
-      <image x="${10-width/2}" y="-10" width="${iconSize}" height="${iconSize}" xlink:href="${files[slugs[key]]}"/>${label(13,5,name,fontSize,ink,'middle')}`);
+      <image x="${10-width/2}" y="-10" width="${iconSize}" height="${iconSize}" xlink:href="${files[slugs[key]]}"/>${label(13,5,name,fontSize,ink,'middle')}</g>`)+
+      `</g>`;
   }).join('');
   const link=mobile?'M406 608C580 587 565 449 407 343':'M331 300C446 354 572 182 681 235Q729 258 776 254';
   const name=mobile?center(555,83,'Mohammed')+center(648,98,'Taha','italic',ink)+
@@ -41,7 +46,7 @@ for (const mobile of [false,true]){
     label(62,464,'BCA · Bhawanipur Global Campus',21,soft);
   save('hero-mt','Mohammed Taha — '+role,mobile?894:526,
     signal(link,.2,2.45)+signal(link,1.43,2.45)+
-    group(mobile?300:896,mobile?248:260,orbit(194,15,false)+orbit(161,10,true)+
+    group(mobile?300:892,mobile?248:263,orbit(194,15,false)+orbit(161,10,true)+
       '<clipPath id="portrait"><circle r="139"/></clipPath>'+
       `<image x="-139" y="-139" width="278" height="278" clip-path="url(#portrait)" xlink:href="data:image/webp;base64,${portrait}"/>`+
       '<circle r="140" stroke="#D45B72" stroke-opacity=".7" fill="none"/>'+nodes)+name,'h-bg');

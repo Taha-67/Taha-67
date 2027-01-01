@@ -56,15 +56,15 @@ const navItems = [
   <div class="portrait">
     <span class="orbit outer" aria-hidden="true"></span><span class="orbit inner" aria-hidden="true"></span>
     {([
-      ['C', 'C / C++', 0],
-      ['Python', 'Python', 50],
-      ['PHP', 'PHP', 96],
-      ['Flutter', 'Flutter', 138],
-      ['DaVinci Resolve', 'DaVinci Resolve', 180],
-      ['TypeScript', 'TypeScript', 234],
-      ['Java', 'Java', 298],
-    ] as const).map(([key, label, angle], i) => (
-      <span class="satellite" style={`--bearing:${angle}deg;--wait:-${i * .78}s`}>
+      ['PHP', 'PHP'],
+      ['TypeScript', 'TypeScript'],
+      ['Flutter', 'Flutter'],
+      ['C', 'C / C++'],
+      ['Python', 'Python'],
+      ['Java', 'Java'],
+      ['DaVinci Resolve', 'DaVinci Resolve'],
+    ] as const).map(([key, label], i) => (
+      <span class="satellite" style={`--bearing:${(i * (360 / 7)).toFixed(2)}deg;--wait:-${i * .78}s`}>
         <a href={skillLinks[key]} target="_blank" rel="noopener noreferrer">
           <Brand name={key} />{label}
         </a>

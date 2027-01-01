@@ -213,6 +213,10 @@ body:has(.viewer[open]) { overflow: hidden; }
 @media(max-width:960px){
   .satellite>a {padding:5px 8px;gap:4px}
 }
+@media(max-width:520px){
+  .satellite>a {padding:4px 7px;gap:3px;font-size:.6rem}
+  .satellite img {width:1.15em;height:1.15em}
+}
 @media(prefers-reduced-motion:no-preference){
   @keyframes flight {to{stroke-dashoffset:-100}}
   @keyframes expand {from{scale:.48;opacity:0}}
