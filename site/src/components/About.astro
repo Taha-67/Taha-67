@@ -1,31 +1,38 @@
 ---
+import { PROJECTS, snapshot } from '../data/site';
+const yearTotal = snapshot.ranges['1Y'].contributions;
 ---
 <section class="wrap chapter about" id="about" data-motion-phase="07a">
   <div class="about-lead">
     <p class="index"><span>01</span> About</p>
-    <h2>Software built to <em>last.</em></h2>
-    <p>I’m Mohammed Taha, a BCA student at Bhawanipur Global Campus focused on reliable desktop and web software. I ship complete applications, contribute to open-source codebases, and bring an editorial eye from video grading and photography.</p>
+    <h2>A bit about <em>me.</em></h2>
+    <p>I’m Mohammed Taha, a BCA student at Bhawanipur Global Campus. I build desktop and web apps that stay usable when things go wrong, contribute to open-source projects, and spend time editing video and photos.</p>
+    <dl class="about-stats" aria-label="At a glance">
+      <div><dt>Shipped apps</dt><dd>2 <span>v2.0</span></dd></div>
+      <div><dt>Merged OSS PR</dt><dd>1 <span>PR #590</span></dd></div>
+      <div><dt>Yearly commits</dt><dd>{yearTotal}</dd></div>
+    </dl>
   </div>
   <ol class="about-pillars">
     <li>
       <span class="pillar-num">01</span>
       <div>
         <h3>Software Engineering</h3>
-        <p>Offline-first desktop apps (<a href="#projects">GymStack</a>, Java/SQLite) and relational web forums (ThreadHub, PHP/MariaDB) with encryption, normalized schemas, and automated tests.</p>
+        <p><a href={PROJECTS.gymstack.site} target="_blank" rel="noopener noreferrer">GymStack</a> (Java, SQLite) keeps gym records encrypted on the desk computer so staff can work offline. <a href={PROJECTS.threadhub.live} target="_blank" rel="noopener noreferrer">ThreadHub</a> (PHP, MariaDB) keeps nested replies readable even after a comment is removed.</p>
       </div>
     </li>
     <li>
       <span class="pillar-num">02</span>
       <div>
         <h3>Open Source</h3>
-        <p>Merged muscle-tracking feature in InlitX/GymMane (PR #590, v2.9.0): 154 selectable targets, 419 reviewed defaults, and 1,502 passing regression tests.</p>
+        <p>Merged a muscle-tracking feature into <a href={PROJECTS.gymmane.pr} target="_blank" rel="noopener noreferrer">InlitX/GymMane</a> (PR #590, v2.9.0) — 154 optional targets, 419 reviewed defaults, and 1,502 passing tests.</p>
       </div>
     </li>
     <li>
       <span class="pillar-num">03</span>
       <div>
         <h3>Creative Technology</h3>
-        <p>Video editing and color grading in DaVinci Resolve alongside photograph editing in Adobe Lightroom.</p>
+        <p>I cut and color-grade footage in DaVinci Resolve and edit photographs in Adobe Lightroom.</p>
       </div>
     </li>
   </ol>

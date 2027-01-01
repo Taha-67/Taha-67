@@ -149,7 +149,7 @@ if (root) {
   };
   new ResizeObserver(wire).observe(hero);
   document.fonts.ready.then(wire);
-  const panels = '.calendar, .metrics > div, .product figure, .product details, .upstream, .skill-group, .channel, .flow-panel, .timeline li';
+  const panels = '.calendar, .metrics > div, .about-stats > div, .about-pillars li, .product figure, .product details, .upstream, .skill-group, .channel, .flow-panel, .timeline li';
   root.querySelectorAll<HTMLElement>(panels).forEach((node,i)=>{
     node.classList.add('rim');
     node.style.setProperty('--lag', -(i * 1.379 % 5) + 's');
