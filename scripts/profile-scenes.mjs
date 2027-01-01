@@ -18,20 +18,15 @@ for (const mobile of [false,true]){
     <g style="animation:spin ${seconds}s linear infinite ${reverse?'reverse':''}">
       <circle r="${radius}" fill="none" stroke="#F3ECEE" stroke-width="2" stroke-dasharray="62 ${2*Math.PI*radius-62}"/>
       ${beacon(radius,0)}${dot(-radius,0,4,rose)}</g>`;
-  const tags=[['C','C / C++'],['Python','Python'],['PHP','PHP'],['Flutter','Flutter'],['DaVinci Resolve','DaVinci Resolve'],['TypeScript','TypeScript'],['Java','Java']];
-  const nodes=tags.map(([key,name],i)=>{
-    const angle=i*(360/tags.length);
-    const fontSize=mobile?14:14.5;
-    const iconSize=20;
-    const width=Math.round(name.length*fontSize*0.63+iconSize+24);
-    const rad=angle*Math.PI/180, r=mobile?202:210;
-    const x=Math.sin(rad)*r, y=-Math.cos(rad)*r;
-    const ax=Math.sin(rad)*161, ay=-Math.cos(rad)*161;
-    return `<path d="M${ax.toFixed(1)} ${ay.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}" stroke="#B8334E" stroke-width="2"/>`+
-      dot(ax.toFixed(1),ay.toFixed(1),3)+
-      group(x.toFixed(1),y.toFixed(1),`<g style="animation:float ${2.3+i*.35}s ease-in-out -${i}s infinite alternate">
-      <rect x="${-width/2}" y="-18" width="${width}" height="36" rx="18" stroke="#8E1F36" fill="#0B0407"/>
-      <image x="${10-width/2}" y="-10" width="${iconSize}" height="${iconSize}" xlink:href="${files[slugs[key]]}"/>${label(13,5,name,fontSize,ink,'middle')}</g>`);
+  const tags=[['Java','Java',-160,-126],['Python','Python',154,-128],['PHP','PHP',204,-14],['Flutter','Flutter',158,126],['DaVinci Resolve','DaVinci Resolve',0,204],['TypeScript','TypeScript',-179,101],['C','C / C++',0,-207]];
+  const nodes=tags.map(([key,name,x,y],i)=>{
+    const width=name.length*(mobile?14:12)+54;
+    const radius=Math.hypot(x,y);
+    const ax=x*161/radius, ay=y*161/radius;
+    return `<path d="M${ax} ${ay}L${x} ${y}" stroke="#B8334E" stroke-width="2"/>`+
+      dot(ax,ay,3)+group(x,y,`<g style="animation:float ${2.3+i*.35}s ease-in-out -${i}s infinite alternate">
+      <rect x="${-width/2}" y="-20" width="${width}" height="40" rx="20" stroke="#8E1F36" fill="#0B0407"/>
+      <image x="${10-width/2}" y="-13" width="26" height="26" xlink:href="${files[slugs[key]]}"/>${label(16,7,name,mobile?23:19,ink,'middle')}</g>`);
   }).join('');
   const link=mobile?'M406 608C580 587 565 449 407 343':'M331 300C446 354 572 182 681 235Q729 258 776 254';
   const name=mobile?center(555,83,'Mohammed')+center(648,98,'Taha','italic',ink)+
@@ -42,7 +37,7 @@ for (const mobile of [false,true]){
     label(62,464,'BCA · Bhawanipur Global Campus',21,soft);
   save('hero-mt','Mohammed Taha — '+role,mobile?894:526,
     signal(link,.2,2.45)+signal(link,1.43,2.45)+
-    group(mobile?300:892,mobile?248:263,orbit(194,15,false)+orbit(161,10,true)+
+    group(mobile?300:916,mobile?248:254,orbit(194,15,false)+orbit(161,10,true)+
       '<clipPath id="portrait"><circle r="139"/></clipPath>'+
       `<image x="-139" y="-139" width="278" height="278" clip-path="url(#portrait)" xlink:href="data:image/webp;base64,${portrait}"/>`+
       '<circle r="140" stroke="#D45B72" stroke-opacity=".7" fill="none"/>'+nodes)+name,'h-bg');
