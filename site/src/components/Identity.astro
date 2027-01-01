@@ -1,5 +1,6 @@
 ---
 import { PROFILE, withBase } from '../data/site';
+import { skillLinks } from '../data/skill-links';
 import Brand from './Brand.astro';
 const navItems = [
   { href: '#about', label: 'About' },
@@ -52,11 +53,23 @@ const navItems = [
       </a>
     </div>
   </div>
-  <div class="portrait" aria-hidden="true">
-    <span class="orbit outer"></span><span class="orbit inner"></span>
-    {([['C',0],['Python',50],['PHP',96],['Flutter',138],['DaVinci Resolve',180],['TypeScript',234],['Java',298]] as const).map(([name,angle],i)=>
-      <span class="satellite" style={`--bearing:${angle}deg;--wait:-${i*.78}s`}><span><Brand name={name}/>{name}</span></span>
-    )}
+  <div class="portrait">
+    <span class="orbit outer" aria-hidden="true"></span><span class="orbit inner" aria-hidden="true"></span>
+    {([
+      ['C', 'C / C++', 0],
+      ['Python', 'Python', 50],
+      ['PHP', 'PHP', 96],
+      ['Flutter', 'Flutter', 138],
+      ['DaVinci Resolve', 'DaVinci Resolve', 180],
+      ['TypeScript', 'TypeScript', 234],
+      ['Java', 'Java', 298],
+    ] as const).map(([key, label, angle], i) => (
+      <span class="satellite" style={`--bearing:${angle}deg;--wait:-${i * .78}s`}>
+        <a href={skillLinks[key]} target="_blank" rel="noopener noreferrer">
+          <Brand name={key} />{label}
+        </a>
+      </span>
+    ))}
     <img src={withBase('art/mt.webp')} alt="" width="768" height="768" fetchpriority="high" />
   </div>
 </section>

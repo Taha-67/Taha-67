@@ -192,12 +192,15 @@ body:has(.viewer[open]) { overflow: hidden; }
 .filament path + path,.orbit::before,.orbit::after {filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px #b8334e)}
 .portrait > img {box-shadow:0 0 0 1px #b8334e,0 0 0 8px #08030577,0 0 52px #8e1f3666}
 .satellite {position:absolute;inset:-4%;pointer-events:none;rotate:var(--bearing)}
-.satellite > span {
+.satellite > a {
   position:absolute;left:50%;top:0;translate:-50% -50%;rotate:calc(-1 * var(--bearing));
+  pointer-events:auto;text-decoration:none;
   background:#080305f5;border:1px solid #8e1f36;border-radius:60px;
   display:flex;align-items:center;white-space:nowrap;gap:7px;padding:7px 12px;
   font:400 clamp(.7rem,1vw,.9rem)/1 var(--mono);color:white;box-shadow:0 4px 20px #02010288;
+  transition:border-color .2s,background-color .2s;
 }
+.satellite > a:is(:hover,:focus-visible) {border-color:#d45b72;background:#1a070e}
 .satellite img {width:1.28em;height:1.28em}
 .satellite::before {content:'';position:absolute;left:50%;top:2%;height:11%;width:1px;background:linear-gradient(#8e1f36,#f3ecee60)}
 .chapter .index::after {content:'';height:1px;flex:1;background:linear-gradient(90deg,var(--crimson-2),transparent)}
@@ -211,7 +214,7 @@ body:has(.viewer[open]) { overflow: hidden; }
 }
 .identity>.dust,.signature>.dust {inset:0 -10%;opacity:.94;z-index:-1}
 @media(max-width:960px){
-  .satellite>span {padding:5px 8px;gap:4px}
+  .satellite>a {padding:5px 8px;gap:4px}
 }
 @media(prefers-reduced-motion:no-preference){
   @keyframes flight {to{stroke-dashoffset:-100}}
@@ -225,7 +228,10 @@ body:has(.viewer[open]) { overflow: hidden; }
   .mast {animation:arriveNav .45s var(--ease-out)}
   .identity h1 {animation-delay:.06s}
   .identity.lit .filament path+path {animation:flight 2.65s linear infinite}
-  .identity.lit .satellite {animation:expand .78s var(--ease-out) backwards,sway 3s ease-in-out var(--wait) infinite alternate}
+  .identity.lit .satellite {animation:expand .78s var(--ease-out) backwards,revolve 28s linear infinite reverse}
+  .identity.lit .satellite > a {animation:revolve 28s linear infinite}
+  .portrait:has(.satellite > a:hover) .satellite,
+  .portrait:has(.satellite > a:hover) .satellite > a {animation-play-state:paused}
   .orbit {animation:expand .88s var(--ease-out) backwards,revolve 12s linear infinite}
   .orbit.inner {animation:expand 1s var(--ease-out) backwards,revolve 17s linear infinite reverse}
   .lit>.dust {animation:scatter 10s linear infinite}

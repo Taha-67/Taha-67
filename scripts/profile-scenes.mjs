@@ -18,15 +18,15 @@ for (const mobile of [false,true]){
     <g style="animation:spin ${seconds}s linear infinite ${reverse?'reverse':''}">
       <circle r="${radius}" fill="none" stroke="#F3ECEE" stroke-width="2" stroke-dasharray="62 ${2*Math.PI*radius-62}"/>
       ${beacon(radius,0)}${dot(-radius,0,4,rose)}</g>`;
-  const tags=[['C',0,-207],['Python',158,-132],['PHP',204,-14],['Flutter',158,126],['DaVinci Resolve',0,204],['TypeScript',-176,112],['Java',-166,-122]];
-  const nodes=tags.map(([name,x,y],i)=>{
+  const tags=[['C','C / C++',0,-207],['Python','Python',158,-132],['PHP','PHP',204,-14],['Flutter','Flutter',158,126],['DaVinci Resolve','DaVinci Resolve',0,204],['TypeScript','TypeScript',-176,112],['Java','Java',-166,-122]];
+  const nodes=tags.map(([key,name,x,y],i)=>{
     const width=name.length*(mobile?14:12)+54;
     const radius=Math.hypot(x,y);
     const ax=x*161/radius, ay=y*161/radius;
     return `<path d="M${ax} ${ay}L${x} ${y}" stroke="#B8334E" stroke-width="2"/>`+
       dot(ax,ay,3)+group(x,y,`<g style="animation:float ${2.3+i*.35}s ease-in-out -${i}s infinite alternate">
       <rect x="${-width/2}" y="-20" width="${width}" height="40" rx="20" stroke="#8E1F36" fill="#0B0407"/>
-      <image x="${10-width/2}" y="-13" width="26" height="26" xlink:href="${files[slugs[name]]}"/>${label(16,7,name,mobile?23:19,ink,'middle')}</g>`);
+      <image x="${10-width/2}" y="-13" width="26" height="26" xlink:href="${files[slugs[key]]}"/>${label(16,7,name,mobile?23:19,ink,'middle')}</g>`);
   }).join('');
   const link=mobile?'M406 608C580 587 565 449 407 343':'M331 300C446 354 572 182 681 235Q729 258 776 254';
   const name=mobile?center(555,83,'Mohammed')+center(648,98,'Taha','italic',ink)+

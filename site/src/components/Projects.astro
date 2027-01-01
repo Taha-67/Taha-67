@@ -139,4 +139,7 @@ import { PROJECTS, withBase } from '../data/site';
     });
   });
   viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+  if (matchMedia('(min-width: 881px)').matches) {
+    document.querySelectorAll<HTMLDetailsElement>('.product details').forEach(d => { d.open = true; });
+  }
 </script>
