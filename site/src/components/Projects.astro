@@ -15,7 +15,7 @@ import { PROJECTS, withBase } from '../data/site';
     <Walkthrough gym />
     </div>
     <div>
-      <h3><img src={withBase('art/gymstack-mark.svg')} alt="" width="44" height="44" />GymStack</h3>
+      <h3><a class="project-link" href={PROJECTS.gymstack.site} target="_blank" rel="noopener noreferrer"><img src={withBase('art/gymstack-mark.svg')} alt="" width="44" height="44" /><span>GymStack</span></a></h3>
       <p class="tools">Java · JavaFX · SQLite · v2.0.0</p>
       <p>Gym staff can look up members, record fees and renew memberships during an internet outage. I built GymStack to keep those records on the gym’s computer.</p>
       <details>
@@ -54,7 +54,7 @@ import { PROJECTS, withBase } from '../data/site';
     <Walkthrough />
     </div>
     <div>
-      <h3><img src={withBase('art/threadhub-mark.svg')} alt="" width="44" height="44" />ThreadHub</h3>
+      <h3><a class="project-link" href={PROJECTS.threadhub.live} target="_blank" rel="noopener noreferrer"><img src={withBase('art/threadhub-mark.svg')} alt="" width="44" height="44" /><span>ThreadHub</span></a></h3>
       <p class="tools">PHP 8.3 · PDO · MariaDB · JavaScript · v2.0.0</p>
       <p>ThreadHub is a community forum with nested discussions. I designed the reply tree so that removing a comment keeps the conversation beneath it readable.</p>
       <details>
@@ -86,8 +86,10 @@ import { PROJECTS, withBase } from '../data/site';
   <article class="upstream">
     <div class="contribution">
       <h3>
-        <img src={withBase(PROJECTS.gymmane.icon)} alt="" width="44" height="44" loading="lazy" />
-        GymMane
+        <a class="project-link" href={PROJECTS.gymmane.pr} target="_blank" rel="noopener noreferrer">
+          <img src={withBase(PROJECTS.gymmane.icon)} alt="" width="44" height="44" loading="lazy" />
+          <span>GymMane</span>
+        </a>
       </h3>
       <img class="verification" src={withBase('art/verification.svg')} width="440" height="218" alt="PR #590 closed issue #442 with 154 targets, 419 defaults and 1,502 passing regression tests." loading="lazy" />
     </div>

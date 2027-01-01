@@ -2,6 +2,7 @@
 import Brand from './Brand.astro';
 import {toolkit} from '../../../scripts/toolkit.mjs';
 import {uses} from '../data/uses';
+import {skillLinks} from '../data/skill-links';
 import inventory from '../data/skills.json';
 const groups=toolkit(inventory) as [string,string[],string?][];
 const examples=[
@@ -30,9 +31,16 @@ const examples=[
       <section class="skill-group" data-category={[1,1,1,3,2,2,2,3,3,1,1][i]}>
         <h3>{title}</h3>
         <div class="technologies">
-          {items.map(name=><button type="button" data-use={uses[name]} aria-pressed="false">
-            <Brand lazy name={name}/>{name}
-          </button>)}
+          {items.map(name=>{
+            const href=skillLinks[name];
+            return href
+              ? <a href={href} target="_blank" rel="noopener noreferrer" data-use={uses[name]}>
+                  <Brand lazy name={name}/>{name}
+                </a>
+              : <button type="button" data-use={uses[name]} aria-pressed="false">
+                  <Brand lazy name={name}/>{name}
+                </button>;
+          })}
         </div>
         <p role="status">{examples[i]}</p>
       </section>
@@ -52,24 +60,27 @@ const examples=[
   document.querySelectorAll<HTMLElement>('.skill-group').forEach(group=>{
     const note=group.querySelector('p')!;
     const original=note.textContent;
-    const buttons=group.querySelectorAll<HTMLButtonElement>('button');
+    const pills=group.querySelectorAll<HTMLElement>('.technologies :is(a, button)');
+    const buttons=group.querySelectorAll<HTMLButtonElement>('.technologies button');
     let pinned:HTMLButtonElement|undefined;
-    function describe(item?:HTMLButtonElement){
+    function describe(item?:HTMLElement){
       note.textContent=item?item.textContent!.trim()+' · '+item.dataset.use:original;
-      buttons.forEach(button=>button.classList.toggle('preview',button===item));
+      pills.forEach(pill=>pill.classList.toggle('preview',pill===item));
     }
     function pin(item?:HTMLButtonElement){
       pinned=item;
       buttons.forEach(button=>button.setAttribute('aria-pressed',String(button===item)));
       describe(item);
     }
-    buttons.forEach(button=>{
-      button.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')describe(button)});
-      button.addEventListener('pointerleave',()=>describe(pinned));
-      button.addEventListener('focus',()=>describe(button));
-      button.addEventListener('blur',()=>describe(pinned));
-      button.addEventListener('click',()=>pin(pinned===button?undefined:button));
-      button.addEventListener('keydown',e=>{if(e.key==='Escape')pin()});
+    pills.forEach(pill=>{
+      pill.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')describe(pill)});
+      pill.addEventListener('pointerleave',()=>describe(pinned));
+      pill.addEventListener('focus',()=>describe(pill));
+      pill.addEventListener('blur',()=>describe(pinned));
+      if(pill instanceof HTMLButtonElement){
+        pill.addEventListener('click',()=>pin(pinned===pill?undefined:pill));
+        pill.addEventListener('keydown',e=>{if(e.key==='Escape')pin()});
+      }
     });
   });
 </script>

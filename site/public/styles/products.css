@@ -43,7 +43,27 @@
   .product:has(details[open]) .showcase { position: sticky; top: 96px; align-self: start; }
 }
 .projects h3 { display: flex; align-items: center; gap: 14px; font-size: clamp(2.4rem, 4.25vw, 4.25rem); }
-.projects h3 img { width: .95em; height: auto; }
+.projects h3 img { width: .95em; height: auto; flex-shrink: 0; }
+.projects h3 .project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 10px;
+}
+.projects h3 .project-link span {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .14em;
+}
+.projects h3 .project-link:is(:hover, :focus-visible) { color: #ffffff; }
+.projects h3 .project-link:is(:hover, :focus-visible) span { text-decoration-color: var(--crimson-4); }
+@media (prefers-reduced-motion: no-preference) {
+  .projects h3 .project-link,
+  .projects h3 .project-link span { transition: color .2s ease, text-decoration-color .2s ease; }
+}
 .projects article p { margin: 18px 0; max-width: 55ch; font-size: clamp(1rem, 1.38vw, 1.25rem); color: var(--quiet); }
 .projects article .tools { font: 400 .8rem/1.6 var(--mono); color: var(--ink-mono); }
 .projects details { border: 1px solid var(--border-strong); padding-inline:16px; border-radius:14px; background: #08030577; }
