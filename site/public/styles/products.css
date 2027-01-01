@@ -53,13 +53,15 @@
   border-radius: 10px;
 }
 .projects h3 .project-link span {
-  text-decoration: underline;
-  text-decoration-color: transparent;
+  text-decoration: none;
   text-decoration-thickness: 1.5px;
   text-underline-offset: .14em;
 }
 .projects h3 .project-link:is(:hover, :focus-visible) { color: #ffffff; }
-.projects h3 .project-link:is(:hover, :focus-visible) span { text-decoration-color: var(--crimson-4); }
+.projects h3 .project-link:is(:hover, :focus-visible) span {
+  text-decoration: underline;
+  text-decoration-color: var(--crimson-4);
+}
 @media (prefers-reduced-motion: no-preference) {
   .projects h3 .project-link,
   .projects h3 .project-link span { transition: color .2s ease, text-decoration-color .2s ease; }

@@ -1,4 +1,7 @@
 ---
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { PROFILE, withBase } from '../data/site';
 
 interface Props {
@@ -16,6 +19,13 @@ const {
 const canonicalUrl = `${PROFILE.siteUrl}${path.replace(/^\/+/, '')}`;
 const ogImage = `${PROFILE.siteUrl}art/og-card.png`;
 const ogImageAlt = `${PROFILE.name} — ${PROFILE.title}. Portfolio featuring GymStack, ThreadHub and GymMane.`;
+const styleHref = (file: string) => {
+  const hash = createHash('sha256')
+    .update(readFileSync(resolve('public/styles', file)))
+    .digest('hex')
+    .slice(0, 8);
+  return `${withBase(`styles/${file}`)}?v=${hash}`;
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -45,11 +55,11 @@ const ogImageAlt = `${PROFILE.name} — ${PROFILE.title}. Portfolio featuring Gy
     <link rel="preload" href={withBase('fonts/geist-latin-wght-normal.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={withBase('fonts/geist-mono-latin-400-normal.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={withBase('fonts/instrument-serif-latin-400-italic.woff2')} as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href={withBase('styles/system.css')} />
-    <link rel="stylesheet" href={withBase('styles/editorial.css')} />
-    <link rel="stylesheet" href={withBase('styles/products.css')} />
-    <link rel="stylesheet" href={withBase('styles/closing.css')} />
-    <link rel="stylesheet" href={withBase('styles/motion.css')} />
+    <link rel="stylesheet" href={styleHref('system.css')} />
+    <link rel="stylesheet" href={styleHref('editorial.css')} />
+    <link rel="stylesheet" href={styleHref('products.css')} />
+    <link rel="stylesheet" href={styleHref('closing.css')} />
+    <link rel="stylesheet" href={styleHref('motion.css')} />
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
