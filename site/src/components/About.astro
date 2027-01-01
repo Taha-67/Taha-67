@@ -4,13 +4,14 @@ const yearTotal = snapshot.ranges['1Y'].contributions;
 ---
 <section class="wrap chapter about" id="about" data-motion-phase="07a">
   <div class="about-lead">
-    <p class="index"><span>01</span> About</p>
-    <h2>A bit about <em>me.</em></h2>
-    <p>I’m Mohammed Taha, a BCA student at Bhawanipur Global Campus. I build desktop and web apps that stay usable when things go wrong, contribute to open-source projects, and spend time editing video and photos.</p>
+    <div class="about-copy">
+      <p class="index"><span>01</span> About</p>
+      <h2>Software &amp; <em>media.</em></h2>
+      <p>I’m Mohammed Taha, a BCA student at Bhawanipur Global Campus focused on dependable desktop and web applications. My work spans offline-first architecture, relational database design, open-source engineering, and visual post-production.</p>
+    </div>
     <dl class="about-stats" aria-label="At a glance">
-      <div><dt>Shipped apps</dt><dd>2 <span>v2.0</span></dd></div>
-      <div><dt>Merged OSS PR</dt><dd>1 <span>PR #590</span></dd></div>
-      <div><dt>Yearly commits</dt><dd>{yearTotal}</dd></div>
+      <div><dt>Shipped releases</dt><dd>2 <span>v2.0</span></dd></div>
+      <div><dt>Yearly contributions</dt><dd>{yearTotal}</dd></div>
     </dl>
   </div>
   <ol class="about-pillars">
@@ -18,21 +19,21 @@ const yearTotal = snapshot.ranges['1Y'].contributions;
       <span class="pillar-num">01</span>
       <div>
         <h3>Software Engineering</h3>
-        <p><a href={PROJECTS.gymstack.site} target="_blank" rel="noopener noreferrer">GymStack</a> (Java, SQLite) keeps gym records encrypted on the desk computer so staff can work offline. <a href={PROJECTS.threadhub.live} target="_blank" rel="noopener noreferrer">ThreadHub</a> (PHP, MariaDB) keeps nested replies readable even after a comment is removed.</p>
+        <p><a href={PROJECTS.gymstack.site} target="_blank" rel="noopener noreferrer">GymStack</a> (Java, SQLite) delivers encrypted local storage for uninterrupted offline operation. <a href={PROJECTS.threadhub.live} target="_blank" rel="noopener noreferrer">ThreadHub</a> (PHP, MariaDB) preserves nested discussion structure after comment moderation.</p>
       </div>
     </li>
     <li>
       <span class="pillar-num">02</span>
       <div>
         <h3>Open Source</h3>
-        <p>Merged a muscle-tracking feature into <a href={PROJECTS.gymmane.pr} target="_blank" rel="noopener noreferrer">InlitX/GymMane</a> (PR #590, v2.9.0) — 154 optional targets, 419 reviewed defaults, and 1,502 passing tests.</p>
+        <p>Contributed optional muscle tracking to <a href={PROJECTS.gymmane.pr} target="_blank" rel="noopener noreferrer">InlitX/GymMane</a> (PR #590, v2.9.0), introducing 154 selectable targets, 419 reviewed defaults, and 1,502 passing regression tests.</p>
       </div>
     </li>
     <li>
       <span class="pillar-num">03</span>
       <div>
         <h3>Creative Technology</h3>
-        <p>I cut and color-grade footage in DaVinci Resolve and edit photographs in Adobe Lightroom.</p>
+        <p>Video editing and color grading in DaVinci Resolve, alongside photograph editing and color workflows in Adobe Lightroom.</p>
       </div>
     </li>
   </ol>
