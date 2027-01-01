@@ -55,14 +55,16 @@
 .education .split p { margin-top: 18px; }
 
 .activity { position: relative; }
-.activity::before {
-  content: '';
-  position: absolute;
-  right: 0;
-  top: var(--section);
-  width: min(13vw, 162px);
-  aspect-ratio: 1.5;
-  background: url('../art/signal.svg') center/contain no-repeat;
+.activity-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.activity-wave {
+  width: min(13vw, 152px);
+  height: auto;
+  flex-shrink: 0;
 }
 .activity h2 { font-size: min(5.9vw, 5.25rem); white-space: nowrap; }
 .calendar {
@@ -236,7 +238,7 @@
 @media (max-width: 760px) {
   .about { grid-template-columns: 1fr; gap: 26px; }
   .about img { max-width: 320px; justify-self: center; }
-  .activity::before { width: 56px; transform: translateY(-12px); }
+  .activity-wave { width: 56px; }
   .activity h2 { font-size: 8.2vw; }
   .metrics { grid-template-columns: 1fr 1fr; gap: 20px 10px; margin-block: 22px; }
   .metric-sub { display: block; margin: 4px 0 0; }

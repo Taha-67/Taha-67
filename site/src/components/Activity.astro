@@ -1,9 +1,12 @@
 ---
-import { PROFILE } from '../data/site';
+import { PROFILE, withBase } from '../data/site';
 ---
 <section class="wrap chapter activity" id="activity" data-motion-phase="07a">
   <p class="index"><span>02</span> Activity</p>
-  <h2>GitHub <em>Activity</em></h2>
+  <div class="activity-head">
+    <h2>GitHub <em>Activity</em></h2>
+    <img class="activity-wave" src={withBase('art/signal.svg')} alt="" width="162" height="108" aria-hidden="true" />
+  </div>
   <div class="calendar" data-calendar-root>
     <header>
       <slot name="ranges"></slot>

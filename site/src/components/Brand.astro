@@ -6,7 +6,7 @@ interface Props { name: string; lazy?: boolean }
 const { name, lazy=false } = Astro.props;
 const id = marks.slugs[name as keyof typeof marks.slugs];
 const file = id && (id.endsWith('.png') ? id : id + (marks.files[id as keyof typeof marks.files].startsWith('data:image/png') ? '.png' : '.svg'));
-const matte = ['JavaFX','GitHub','MariaDB','Framer','MCP','OpenCode','ChatGPT','ElevenLabs','Astro','NotebookLM'].includes(name);
+const matte = ['JavaFX','MariaDB','Astro'].includes(name);
 const concept = !id ? CONCEPT_PATHS[name as keyof typeof CONCEPT_PATHS] : undefined;
 ---
 {id

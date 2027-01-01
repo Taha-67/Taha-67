@@ -172,9 +172,6 @@ body:has(.viewer[open]) { overflow: hidden; }
   @keyframes edge { to { --edge: 360deg; } }
   @media (hover:hover) and (pointer:fine) {
     .product figure, .portrait { transition: transform .38s ease-out; transform: perspective(1050px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); }
-      content:''; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
-      background:radial-gradient(350px circle at var(--mx,-500px) var(--my,-500px),#b8334e21,transparent);
-    }
   }
 }
 @media (prefers-reduced-motion:reduce) {
