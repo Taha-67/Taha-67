@@ -15,14 +15,14 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/title-01-mobile.svg">
-    <img src="./assets/title-01.svg" width="100%" alt="01 About · Hello, I'm Taha.">
+    <img src="./assets/title-01.svg" width="100%" alt="01 About · Software &amp; media.">
   </picture>
 </p>
 
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/about-intro-mobile.svg">
-    <img src="./assets/about-intro.svg" width="100%" alt="Taha-67 · Java, PHP and Dart. I build offline workspaces and threaded forums, edit video in DaVinci Resolve and photographs in Adobe Lightroom.">
+    <img src="./assets/about-intro.svg" width="100%" alt="Software Engineering: GymStack (Java, SQLite) and ThreadHub (PHP, MariaDB). Open Source: GymMane v2.9.0, PR #590. Creative Technology: DaVinci Resolve and Adobe Lightroom.">
   </picture>
 </p>
 
@@ -151,7 +151,7 @@
 **Mohammed Taha** · Software Developer & Creative Technologist<br>
 BCA · Bhawanipur Global Campus
 
-I build desktop and web software, including offline tools and discussion forums. I also cut and grade video in DaVinci Resolve and edit photographs in Adobe Lightroom.
+I focus on dependable desktop and web applications — spanning offline-first architecture, relational database design, open-source engineering, and visual post-production in DaVinci Resolve and Adobe Lightroom.
 
 **GymStack v2.0.0** · I built an offline membership and fee manager with JavaFX and SQLite. Only the native app uses the encrypted workspace. The browser demo uses fictional local data. I verified the native app on Windows 11 x64. Signing and notarization were deferred.<br>
 [Repo](https://github.com/Taha-67/GymStack) · [Browser demo](https://taha-67.github.io/GymStack/demo/) · [Product site](https://taha-67.github.io/GymStack/) · [v2.0.0](https://github.com/Taha-67/GymStack/releases/tag/v2.0.0) · [Dashboard screenshot](./site/public/art/gymstack-dashboard.webp)
