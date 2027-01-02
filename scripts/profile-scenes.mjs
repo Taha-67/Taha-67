@@ -52,7 +52,7 @@ for (const mobile of [false,true]){
       '<circle r="140" stroke="#D45B72" stroke-opacity=".7" fill="none"/>'+nodes)+name,'h-bg');
 
   const headings=[
-    ['ABOUT','Software & ','media.'],['PROJECTS','Projects',''],['ACTIVITY','A year ','of code.'],
+    ['ABOUT','Hello, I\'m ','Taha.'],['PROJECTS','Projects',''],['ACTIVITY','A year ','of code.'],
     ['SKILLS','Skills & ','Technologies'],['BACKGROUND','Education & ','Experience'],['CONNECT',"Let's work ",'together.']
   ];
   headings.forEach(([tag,first,last],i)=>{
@@ -68,17 +68,15 @@ for (const mobile of [false,true]){
   function panel(x,y,width,height,i,body,showDust=false){
     return group(x,y,frame(0,0,width,height,1.29*i+.5)+(showDust?dust(width,height,7):'')+body);
   }
-  const intro=mobile
-    ? ['Dependable desktop & web apps.','GymStack (Java, SQLite) encrypts','local data for offline use.','ThreadHub keeps threads intact.']
-    : ['Dependable desktop and web applications.','GymStack (Java, SQLite) delivers encrypted','local storage for offline operation.','ThreadHub (PHP, MariaDB) keeps threads intact.'];
-  save('about-intro','Software engineering, open source and creative technology',mobile?716:386,
+  const intro=['I write software for the desktop','and the web. I like working on','what happens when a connection','drops or a discussion branches.'];
+  save('about-intro','Development, creative work and open source',mobile?716:386,
     panel(26,26,mobile?548:620,mobile?251:334,0,
-      label(26,46,'01   /   SOFTWARE ENGINEERING',20,rose)+intro.map((s,i)=>text(26,(mobile?96:102)+i*42,mobile?27:25,s,'body',ink)).join('')+
+      label(26,46,'01   /   SOFTWARE',21,rose)+intro.map((s,i)=>text(26,(mobile?96:102)+i*42,mobile?29:27,s,'body',ink)).join('')+
       (mobile?'':signal('M28 284H585',1,3.2)))+
     panel(mobile?26:668,mobile?300:26,mobile?548:506,mobile?184:157,1,
-      label(24,42,'02   /   OPEN SOURCE',20,rose)+text(24,88,mobile?25:24,'Optional muscle tracking in GymMane','body',ink)+text(24,125,mobile?25:24,'v2.9.0 — PR #590, 1,502 passing tests.','body',ink))+
+      label(24,42,'02   /   CREATIVE TECHNOLOGY',20,rose)+text(24,88,27,'I cut and grade video in Resolve','body',ink)+text(24,125,27,'and edit photos in Lightroom.','body',ink))+
     panel(mobile?26:668,mobile?506:203,mobile?548:506,mobile?184:157,2,
-      label(24,42,'03   /   CREATIVE TECHNOLOGY',20,rose)+text(24,88,mobile?25:24,'Video editing & color grading in Resolve,','body',ink)+text(24,125,mobile?25:24,'photography workflows in Lightroom.','body',ink)),'m2-bg',true,0);
+      label(24,42,'03   /   OPEN SOURCE',20,rose)+text(24,88,27,'I added detailed muscle tracking','body',ink)+text(24,125,27,'to GymMane, an open-source app.','body',ink)),'m2-bg',true,0);
 
   const path=mobile?'M39 97V494':'M196 42H1004';
   const milestones=[['STUDY','BCA','Bhawanipur Global Campus'],['INDEPENDENT WORK','GymStack & ThreadHub','Desktop and web development'],['OPEN SOURCE','GymMane v2.9.0','Issue #442 · Merged PR #590']];
