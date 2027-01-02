@@ -57,5 +57,5 @@
 
 
 <g transform="translate(22 32)"><path d="M9 3H30L40 14V45H9ZM30 4V15H39M17 24H32M17 31H32M17 38H25" stroke="#F3ECEE" stroke-width="2.6" stroke-linejoin="round" fill="none"/></g><text x="88" y="40" class="mono" text-anchor="start" font-size="20" fill="#B9ADB1">RÉSUMÉ</text><text x="88" y="81" class="body" text-anchor="start" font-size="28" fill="#FFFFFF">Read or print</text>
-</g><rect x="2" y="2" width="332" height="108" rx="21" fill="none" stroke="#8E1F36" stroke-opacity=".55" stroke-width="1.6"/><g class="moving"><rect x="2" y="2" width="332" height="108" rx="21" fill="none" stroke-linecap="round" pathLength="1000" stroke="#8E1F36" stroke-opacity="0.42" stroke-width="1.8" stroke-dasharray="120 880" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="0" to="-1000" dur="10s" begin="-2.93s" repeatCount="indefinite"/></rect><rect x="2" y="2" width="332" height="108" rx="21" fill="none" stroke-linecap="round" pathLength="1000" stroke="#F3ECEE" stroke-opacity="0.8" stroke-width="1.9" stroke-dasharray="26 974" stroke-dashoffset="-94"><animate attributeName="stroke-dashoffset" from="-94" to="-1094" dur="10s" begin="-2.93s" repeatCount="indefinite"/></rect></g>
+</g><rect x="2" y="2" width="332" height="108" rx="21" fill="none" stroke="#8E1F36" stroke-opacity=".62" stroke-width="1.6"/>
 </svg>

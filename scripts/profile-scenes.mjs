@@ -62,11 +62,11 @@ for (const mobile of [false,true]){
     const words=closing&&mobile?text(left,129,size,first)+text(left,204,86,last,'italic',ink):
       `<text x="${left}" y="${h-44}" class="serif" font-size="${size}" fill="#FFFFFF">${first.replace('&','&amp;')}<tspan class="italic" fill="#F3ECEE">${last}</tspan></text>`;
     save('title-0'+(i+1),first+last,h,label(left,39,'0'+(i+1)+(tag?'   /   '+tag:''),mobile?21:18,ink)+words+
-      signal(`M${left} ${h-15}H${w-left}`,i*.49,3.1),'clear',false);
+      `<path d="M${left} ${h-15}H${w-left}" stroke="#8E1F36" stroke-width="1.8" stroke-opacity=".85" fill="none"/>`,'clear',false);
   });
 
-  function panel(x,y,width,height,i,body,showDust=false){
-    return group(x,y,frame(0,0,width,height,1.29*i+.5)+(showDust?dust(width,height,7):'')+body);
+  function panel(x,y,width,height,i,body,showDust=false,animated=true){
+    return group(x,y,frame(0,0,width,height,1.29*i+.5,'url(#m2-bg)',18,animated)+(showDust?dust(width,height,7):'')+body);
   }
   const aboutCards=[
     ['01   /   SOFTWARE','GymStack & ThreadHub','Java / SQLite · PHP / MariaDB'],
@@ -87,10 +87,13 @@ for (const mobile of [false,true]){
 
   const path=mobile?'M39 97V494':'M196 42H1004';
   const milestones=[['STUDY','BCA','Bhawanipur Global Campus'],['INDEPENDENT WORK','GymStack & ThreadHub','Desktop and web development'],['OPEN SOURCE','GymMane v2.9.0','Issue #442 · Merged PR #590']];
-  save('education','Education and experience',mobile?600:264,signal(path,1.2,2.7)+
-    milestones.map(([tag,name,note],i)=>beacon(mobile?39:196+i*404,mobile?97+i*198:42)+
-      panel(mobile?76:22+i*389,mobile?22+i*198:78,mobile?500:376,mobile?164:160,i,
-        label(18,39,tag,mobile?21:17,rose)+text(18,93,mobile?39:33,name)+text(18,133,mobile?24:21,note,'body',soft))).join(''));
+  save('education','Education and experience',mobile?600:264,signal(path,1.2,3.4)+
+    milestones.map(([tag,name,note],i)=>{
+      const ax=mobile?39:196+i*404, ay=mobile?97+i*198:42;
+      return `<circle cx="${ax}" cy="${ay}" r="5" fill="#F3ECEE" stroke="#8E1F36" stroke-width="2"/>`+
+        panel(mobile?76:22+i*389,mobile?22+i*198:78,mobile?500:376,mobile?164:160,i,
+          label(18,39,tag,mobile?21:17,rose)+text(18,93,mobile?39:33,name)+text(18,133,mobile?24:21,note,'body',soft),false,false);
+    }).join(''));
   const rule=mobile?151:158;
   save('footer-mt','Mohammed Taha · '+role,mobile?312:288,
     center(111,mobile?67:96,'Mohammed Taha','italic')+
@@ -111,9 +114,9 @@ for (const mobile of [false,true]){
       frame(0,0,mobile?540:594,mobile?330:375,1.46)+
       image(10,10,mobile?520:574,mobile?310:355,file==='gymstack'?'gymstack-dashboard.webp':'threadhub.webp'));
     const credits=upstream?
-      (mobile?'':group(581,40,frame(0,0,574,343,2.1)+
+      (mobile?'':group(581,40,frame(0,0,574,343,2.1,'url(#m2-bg)',18,false)+
        label(32,53,'PULL REQUEST CHECKS',19,rose)+text(30,137,65,'1,502 passed')+
-       label(32,181,'6 skipped',22)+signal('M32 213H538')+
+       label(32,181,'6 skipped',22)+`<path d="M32 213H538" stroke="#8E1F36" stroke-width="1.6" stroke-opacity=".8" fill="none"/>`+
        text(32,268,25,'Two-device sync, live Wear transfer','body',ink)+
        text(32,306,25,'and spoken TalkBack remain unverified.','body',ink))):'';
     if(!upstream){
@@ -126,14 +129,17 @@ for (const mobile of [false,true]){
     const symbols={
       gymmane:['M1 18l11 11L34 6','M6 1V35M30 2Q30 18 6 22M0 8l6-6 6 6','M18 1l5 11 12 2-9 8 2 13-10-6-10 6 2-13-9-8 12-2Z']
     };
-    const flow=group(0,upstream&&!mobile?449:start,signal(route,0,3.6)+
+    const flow=group(0,upstream&&!mobile?449:start,signal(route,0,4.2)+
       steps.map(([key,value],i)=>{
         const left=mobile?86:32+i*391, top=mobile?i*147:0;
         const width=mobile?484:354;
-        return (mobile?signal(`M50 ${top+63}H86`,i*.5,1.6)+beacon(50,top+63):signal(`M${left+177} -27v27`,i*.72,1.3))+
+        const connector=mobile
+          ? `<path d="M50 ${top+63}H86" stroke="#8E1F36" stroke-width="1.8" stroke-opacity=".85" fill="none"/><circle cx="50" cy="${top+63}" r="5" fill="#F3ECEE" stroke="#8E1F36" stroke-width="2"/>`
+          : `<path d="M${left+177} -27v27" stroke="#8E1F36" stroke-width="1.8" stroke-opacity=".85" fill="none"/><circle cx="${left+177}" cy="-27" r="4.5" fill="#F3ECEE" stroke="#8E1F36" stroke-width="2"/>`;
+        return connector+
           panel(left,top,width,126,i+2,
-            `<rect width="${width}" height="126" rx="18" fill="#8E1F36" fill-opacity=".46" class="moving" style="animation:stage 4.8s linear -${(3-i)*1.6}s infinite"/>`+
-            group(width-61,17,`<path d="${symbols[file][i]}" fill="none" stroke="#D45B72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`)+label(21,43,key,mobile?21:17,ink)+text(21,94,mobile?37:32,value));
+            `<rect width="${width}" height="126" rx="18" fill="#8E1F36" fill-opacity=".38" class="moving" style="animation:stage 7.8s linear -${(3-i)*2.6}s infinite"/>`+
+            group(width-61,17,`<path d="${symbols[file][i]}" fill="none" stroke="#D45B72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`)+label(21,43,key,mobile?21:17,ink)+text(21,94,mobile?37:32,value),false,false);
       }).join(''));
     const h=mobile?start+461:upstream?610:638;
     const note=upstream&&mobile?text(x,428,23,'PR tests · 1,502 passed / 6 skipped','body',soft):'';

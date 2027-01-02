@@ -64,5 +64,5 @@
   <path d="M12.6 31V17H15.2L18.6 24.3L22 17H24.6V31H22.2V22.1L19.5 27.9H17.7L15 22.1V31H12.6Z" fill="#FFFFFF"/>
   <path d="M26.6 17H35.4V19.6H32.3V31H29.7V19.6H26.6V17Z" fill="#FFFFFF"/>
 </g></g><text x="88" y="40" class="mono" text-anchor="start" font-size="20" fill="#B9ADB1">PORTFOLIO</text><text x="88" y="81" class="body" text-anchor="start" font-size="28" fill="#FFFFFF">View work</text>
-</g><rect x="2" y="2" width="312" height="108" rx="21" fill="none" stroke="#8E1F36" stroke-opacity=".55" stroke-width="1.6"/><g class="moving"><rect x="2" y="2" width="312" height="108" rx="21" fill="none" stroke-linecap="round" pathLength="1000" stroke="#8E1F36" stroke-opacity="0.42" stroke-width="1.8" stroke-dasharray="120 880" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="0" to="-1000" dur="10s" begin="-1.95s" repeatCount="indefinite"/></rect><rect x="2" y="2" width="312" height="108" rx="21" fill="none" stroke-linecap="round" pathLength="1000" stroke="#F3ECEE" stroke-opacity="0.8" stroke-width="1.9" stroke-dasharray="26 974" stroke-dashoffset="-94"><animate attributeName="stroke-dashoffset" from="-94" to="-1094" dur="10s" begin="-1.95s" repeatCount="indefinite"/></rect></g>
+</g><rect x="2" y="2" width="312" height="108" rx="21" fill="none" stroke="#8E1F36" stroke-opacity=".62" stroke-width="1.6"/>
 </svg>

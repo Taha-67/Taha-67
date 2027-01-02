@@ -91,13 +91,9 @@ for (const [id,name,value,width,phase,path] of [
   const valueSize=id==='gmail'?25:28;
   const body=group(22,32,icon)+label(88,40,name.toUpperCase(),20)+text(88,81,valueSize,value,'body');
   let svg=scene(width,112,name+' · '+value,body,'m2-bg',true,phase,0);
-  // Clip glow ellipses to rounded corners and animate lightweight 2-layer SMIL perimeter glide.
-  const trail=[[120,'#8E1F36',.42,1.8],[26,'#F3ECEE',.8,1.9]].map(([arc,stroke,opacity,sw])=>{
-    const tail=arc-120;
-    return `<rect x="2" y="2" width="${width-4}" height="108" rx="21" fill="none" stroke-linecap="round" pathLength="1000" stroke="${stroke}" stroke-opacity="${opacity}" stroke-width="${sw}" stroke-dasharray="${arc} ${1000-arc}" stroke-dashoffset="${tail}"><animate attributeName="stroke-dashoffset" from="${tail}" to="${tail-1000}" dur="10s" begin="-${phase}s" repeatCount="indefinite"/></rect>`;
-  }).join('');
+  // Clip glow ellipses to rounded corners with a calm static crimson border on compact connect pills.
   svg=svg.replace('</defs>',`<clipPath id="c-clip"><rect width="${width}" height="112" rx="22"/></clipPath></defs>`)
     .replace(`<rect width="${width}" height="112" rx="22" fill="url(#m2-bg)"/>`,`<g clip-path="url(#c-clip)"><rect width="${width}" height="112" rx="22" fill="url(#m2-bg)"/>`)
-    .replace(new RegExp(`<rect x="2" y="2" width="${width-4}" height="108" rx="21" fill="none" stroke="#8E1F36"[\\s\\S]*?</g>`),`</g><rect x="2" y="2" width="${width-4}" height="108" rx="21" fill="none" stroke="#8E1F36" stroke-opacity=".55" stroke-width="1.6"/><g class="moving">${trail}</g>`);
+    .replace(new RegExp(`<rect x="2" y="2" width="${width-4}" height="108" rx="21" fill="none" stroke="#8E1F36"[\\s\\S]*?</g>`),`</g><rect x="2" y="2" width="${width-4}" height="108" rx="21" fill="none" stroke="#8E1F36" stroke-opacity=".62" stroke-width="1.6"/>`);
   writeFileSync(new URL('../assets/connect-'+id+'.svg',import.meta.url),svg);
 }
