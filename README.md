@@ -95,6 +95,9 @@
   </picture></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/Taha-67/Taha-67/tree/main/workers/views-counter"><img src="https://taha-67-profile-views.taha-67-profile-views.workers.dev/views.svg" alt="Profile views — self-hosted Cloudflare Worker counter"></a>
+</p>
 
 <p align="center">
   <picture>
@@ -143,10 +146,6 @@
     <source media="(max-width: 600px)" srcset="./assets/footer-mt-mobile.svg">
     <img src="./assets/footer-mt.svg" width="100%" alt="Mohammed Taha · Software Developer &amp; Creative Technologist">
   </picture>
-</p>
-
-<p align="center">
-  <img src="https://taha-67-profile-views.taha-67-profile-views.workers.dev/views.svg" alt="Profile views">
 </p>
 
 <details>

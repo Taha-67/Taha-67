@@ -35,11 +35,11 @@ curl -X POST https://taha-67-profile-views.taha-67-profile-views.workers.dev/adm
 
 ## Live endpoint in `github-profile/README.md`
 
-Wired directly beneath the `footer-mt.svg` `<p align="center">` block:
+Wired directly beneath the `03 Activity` contribution heatmap, linking to this source folder instead of the raw Camo image URL:
 
 ```html
 <p align="center">
-  <img src="https://taha-67-profile-views.taha-67-profile-views.workers.dev/views.svg" alt="Profile views">
+  <a href="https://github.com/Taha-67/Taha-67/tree/main/workers/views-counter"><img src="https://taha-67-profile-views.taha-67-profile-views.workers.dev/views.svg" alt="Profile views — self-hosted Cloudflare Worker counter"></a>
 </p>
 ```
 
