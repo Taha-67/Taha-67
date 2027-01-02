@@ -21,8 +21,8 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px)" srcset="./assets/about-intro-mobile.svg">
-    <img src="./assets/about-intro.svg" width="100%" alt="Mohammed Taha — BCA student at Bhawanipur Global Campus. Software Engineering (GymStack, ThreadHub), Open Source (InlitX/GymMane PR #590), and Creative Technology (DaVinci Resolve, Adobe Lightroom).">
+    <source media="(max-width: 600px)" srcset="./assets/about-intro-mobile.svg?v=20270102b">
+    <img src="./assets/about-intro.svg?v=20270102b" width="100%" alt="BCA student at Bhawanipur Global Campus. Software Engineering (GymStack, ThreadHub), Open Source (InlitX/GymMane PR #590), and Creative Technology (DaVinci Resolve, Adobe Lightroom).">
   </picture>
 </p>
 

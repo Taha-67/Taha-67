@@ -78,19 +78,20 @@ for (const mobile of [false,true]){
     label(22,38,heading,mobile?13:14,soft)+
     `<text x="22" y="${mobile?94:100}" class="serif" font-size="${mobile?46:54}" fill="${ink}">${value}${suffix?`<tspan class="mono" font-size="${mobile?14:15}" fill="${soft}" dx="8">${suffix}</tspan>`:''}</text>`);
   const introDesktop=[
-    'I’m Mohammed Taha, a BCA student at',
-    'Bhawanipur Global Campus focused on',
-    'dependable desktop and web applications.',
-    'My work spans offline-first architecture,',
-    'relational database design, open-source',
+    'A BCA student at Bhawanipur Global',
+    'Campus focused on dependable desktop',
+    'and web applications. My work spans',
+    'offline-first architecture, relational',
+    'database design, open-source',
     'engineering, and visual post-production.'
   ];
   const introMobile=[
-    'I’m Mohammed Taha, a BCA student at Bhawanipur',
-    'Global Campus focused on dependable desktop',
-    'and web applications. My work spans offline-first',
-    'architecture, relational database design, open-',
-    'source engineering, and visual post-production.'
+    'A BCA student at Bhawanipur Global Campus',
+    'focused on dependable desktop and web',
+    'applications. My work spans offline-first',
+    'architecture, relational database design,',
+    'open-source engineering, and visual',
+    'post-production.'
   ];
   const p1Desktop=[
     '<tspan text-decoration="underline" text-decoration-color="#D45B72" fill="#F3ECEE">GymStack</tspan> (Java, SQLite) delivers encrypted local',
