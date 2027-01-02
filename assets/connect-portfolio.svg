@@ -42,10 +42,8 @@
 .italic{font-style:italic}
 .body{font-family:"Space Grotesk",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
 .mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.035em}
-.trace{fill:none;stroke-linecap:round;animation:perimeter var(--cycle) linear var(--lag) infinite}
-@keyframes perimeter{from{stroke-dashoffset:var(--tail)}to{stroke-dashoffset:calc(var(--tail) - 1000)}}
+.trace{fill:none;stroke-linecap:round}
 @media(prefers-color-scheme:light){.editorial text{fill:#220811}.editorial .italic{fill:#8E1F36}}
-@keyframes run{to{offset-distance:100%}}
 @keyframes drift{0%,100%{opacity:0}43%,68%{opacity:1}100%{transform:translate(var(--dx),var(--dy))}}
 @keyframes glow{to{transform:translate(-70px,34px);opacity:.52}}
 @keyframes spin{to{transform:rotate(360deg)}}

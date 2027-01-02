@@ -7,8 +7,6 @@ const image=(x,y,w,h,file)=>`<image x="${x}" y="${y}" width="${w}" height="${h}"
 const role='Software Developer & Creative Technologist';
 const {slugs,files}=JSON.parse(readFileSync(new URL('./profile-marks.json',import.meta.url)));
 const portrait=art('mt.webp');
-const snapshot=JSON.parse(readFileSync(new URL('../site/data/contributions.json',import.meta.url)));
-const yearTotal=snapshot.ranges['1Y'].contributions;
 
 for (const mobile of [false,true]){
   const w=mobile?600:1200, mid=w/2;
@@ -70,75 +68,22 @@ for (const mobile of [false,true]){
   function panel(x,y,width,height,i,body,showDust=false){
     return group(x,y,frame(0,0,width,height,1.29*i+.5)+(showDust?dust(width,height,7):'')+body);
   }
-  const pillar=(x,y,width,height,i,num,title,lines,lineStep=25,fontSize=17.5)=>panel(x,y,width,height,i,
-    label(22,40,num,16,rose)+
-    text(58,41,mobile?26:28,title,'serif',ink)+
-    lines.map((line,j)=>`<text x="58" y="${(mobile?72:72)+j*lineStep}" class="body" font-size="${fontSize}" fill="${soft}">${line}</text>`).join(''));
-  const statCard=(x,y,width,height,i,heading,value,suffix='')=>panel(x,y,width,height,i,
-    label(22,38,heading,mobile?13:14,soft)+
-    `<text x="22" y="${mobile?94:100}" class="serif" font-size="${mobile?46:54}" fill="${ink}">${value}${suffix?`<tspan class="mono" font-size="${mobile?14:15}" fill="${soft}" dx="8">${suffix}</tspan>`:''}</text>`);
-  const introDesktop=[
-    'A BCA student at Bhawanipur Global',
-    'Campus focused on dependable desktop',
-    'and web applications. My work spans',
-    'offline-first architecture, relational',
-    'database design, open-source',
-    'engineering, and visual post-production.'
+  const aboutCards=[
+    ['01   /   SOFTWARE','GymStack & ThreadHub','Java / SQLite · PHP / MariaDB'],
+    ['02   /   OPEN SOURCE','GymMane PR #590','154 targets · v2.9.0 merged'],
+    ['03   /   CREATIVE','Color & Post-Production','DaVinci Resolve · Lightroom']
   ];
-  const introMobile=[
-    'A BCA student at Bhawanipur Global Campus',
-    'focused on dependable desktop and web',
-    'applications. My work spans offline-first',
-    'architecture, relational database design,',
-    'open-source engineering, and visual',
-    'post-production.'
-  ];
-  const p1Desktop=[
-    '<tspan text-decoration="underline" text-decoration-color="#D45B72" fill="#F3ECEE">GymStack</tspan> (Java, SQLite) delivers encrypted local',
-    'storage for uninterrupted offline operation. <tspan text-decoration="underline" text-decoration-color="#D45B72" fill="#F3ECEE">ThreadHub</tspan>',
-    '(PHP, MariaDB) preserves nested replies after moderation.'
-  ];
-  const p2Desktop=[
-    'Contributed optional muscle tracking to <tspan text-decoration="underline" text-decoration-color="#D45B72" fill="#F3ECEE">InlitX/GymMane</tspan>',
-    '(PR #590, v2.9.0), introducing 154 selectable targets,',
-    '419 reviewed defaults, and 1,502 passing regression tests.'
-  ];
-  const p3Desktop=[
-    'Video editing and color grading in DaVinci Resolve,',
-    'alongside photograph editing and color workflows',
-    'in Adobe Lightroom.'
-  ];
-  const p1Mobile=[
-    '<tspan text-decoration="underline" text-decoration-color="#D45B72" fill="#F3ECEE">GymStack</tspan> (Java, SQLite) delivers encrypted',
-    'local storage for uninterrupted offline operation.',
-    '<tspan text-decoration="underline" text-decoration-color="#D45B72" fill="#F3ECEE">ThreadHub</tspan> (PHP, MariaDB) preserves nested',
-    'discussion replies after comment moderation.'
-  ];
-  const p2Mobile=[
-    'Contributed optional muscle tracking to',
-    '<tspan text-decoration="underline" text-decoration-color="#D45B72" fill="#F3ECEE">InlitX/GymMane</tspan> (PR #590, v2.9.0), with',
-    '154 selectable targets, 419 reviewed defaults,',
-    'and 1,502 passing regression tests.'
-  ];
-  const p3Mobile=[
-    'Video editing and color grading in DaVinci',
-    'Resolve, alongside photograph editing and',
-    'color workflows in Adobe Lightroom.'
-  ];
+  const card=(x,y,cw,ch,i,[tag,title,meta])=>panel(x,y,cw,ch,i,
+    label(24,mobile?36:40,tag,mobile?14.5:14,rose)+
+    text(24,mobile?74:81,mobile?28:26,title,'serif',ink)+
+    text(24,mobile?104:113,mobile?18:17,meta,'body',soft));
   const aboutBody=mobile
-    ? introMobile.map((s,i)=>text(26,48+i*32,20.5,s,'body',soft)).join('')+
-      statCard(26,220,267,120,0,'SHIPPED RELEASES','2','v2.0')+
-      statCard(307,220,267,120,1,'YEARLY CONTRIBUTIONS',String(yearTotal))+
-      pillar(26,362,548,178,2,'01','Software Engineering',p1Mobile,25,17)+
-      pillar(26,554,548,178,3,'02','Open Source',p2Mobile,25,17)+
-      pillar(26,746,548,154,4,'03','Creative Technology',p3Mobile,25,17)
-    : introDesktop.map((s,i)=>text(34,68+i*35,21.5,s,'body',soft)).join('')+
-      statCard(30,320,256,134,0,'SHIPPED RELEASES','2','v2.0')+
-      statCard(302,320,256,134,1,'YEARLY CONTRIBUTIONS',String(yearTotal))+
-      pillar(586,26,586,136,2,'01','Software Engineering',p1Desktop,24,17.2)+
-      pillar(586,174,586,136,3,'02','Open Source',p2Desktop,24,17.2)+
-      pillar(586,322,586,132,4,'03','Creative Technology',p3Desktop,24,17.2);
-  save('about-intro','About Mohammed Taha — Software engineering, open source and creative technology',mobile?926:480,aboutBody,'m2-bg',true,0);
+    ? text(28,48,20.5,'BCA student at Bhawanipur Global Campus','body',soft)+
+      text(28,78,20.5,'building dependable desktop & web apps.','body',soft)+
+      aboutCards.map((c,i)=>card(28,108+i*138,544,124,i,c)).join('')
+    : text(36,64,23,'BCA student at Bhawanipur Global Campus building dependable desktop & web apps.','body',soft)+
+      aboutCards.map((c,i)=>card(36+i*382,98,364,138,i,c)).join('');
+  save('about-intro','About Mohammed Taha — Software, open source and creative technology',mobile?536:272,aboutBody,'m2-bg',true,0);
 
   const path=mobile?'M39 97V494':'M196 42H1004';
   const milestones=[['STUDY','BCA','Bhawanipur Global Campus'],['INDEPENDENT WORK','GymStack & ThreadHub','Desktop and web development'],['OPEN SOURCE','GymMane v2.9.0','Issue #442 · Merged PR #590']];

@@ -49,19 +49,23 @@ export const group=(x,y,body)=>`<g transform="translate(${x} ${y})">${body}</g>`
 export const dot=(x,y,r,color=white)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`;
 export const beacon=(x,y)=>dot(x,y,16,'url(#pulse)')+dot(x,y,4);
 
-// Normalize to the rounded perimeter so no corner jumps or phase reset can occur.
+// Normalize to the rounded perimeter using SMIL so all browsers and GitHub Camo animate smoothly.
 export function frame(x,y,w,h,phase=0,fill='url(#m2-bg)',r=18,animated=true){
   const box=`x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"`;
   const speed=w>900||h>650?5.8:3.9;
+  const lag=Number(phase).toFixed(2);
   return `<rect ${box} fill="${fill}" stroke="#8E1F36" stroke-opacity=".58" stroke-width="1.6"/>`+
-    (animated?`<g class="moving" style="--lag:-${phase}s;--cycle:${speed}s">
-      ${[180,148,116,83,54,30,15,6].map((arc,i)=>
-        `<rect ${box} class="trace" pathLength="1000" stroke="${['#5E1225','#8E1F36','#8E1F36','#B8334E','#B8334E','#D45B72','#F3ECEE','#FFFFFF'][i]}" stroke-opacity="${.24+i*.08}" stroke-width="${1.6+i*.15}" stroke-dasharray="${arc} ${1000-arc}" style="--tail:${arc-180}"/>`).join('')}
+    (animated?`<g class="moving">
+      ${[180,148,116,83,54,30,15,6].map((arc,i)=>{
+        const tail=arc-180;
+        const stroke=['#5E1225','#8E1F36','#8E1F36','#B8334E','#B8334E','#D45B72','#F3ECEE','#FFFFFF'][i];
+        return `<rect ${box} fill="none" stroke-linecap="round" pathLength="1000" stroke="${stroke}" stroke-opacity="${(.24+i*.08).toFixed(2)}" stroke-width="${(1.6+i*.15).toFixed(2)}" stroke-dasharray="${arc} ${1000-arc}" stroke-dashoffset="${tail}"><animate attributeName="stroke-dashoffset" from="${tail}" to="${tail-1000}" dur="${speed}s" begin="-${lag}s" repeatCount="indefinite"/></rect>`;
+      }).join('')}
     </g>`:'');
 }
 export function signal(d,delay=0,seconds=2.9){
   return `<path d="${d}" stroke="#8E1F36" stroke-width="2" fill="none"/>
-    <g class="moving"><g style="offset-path:path('${d}');animation:run ${seconds}s linear -${delay}s infinite">${beacon(0,0)}</g></g>`;
+    <g class="moving"><g>${beacon(0,0)}<animateMotion path="${d}" dur="${seconds}s" begin="-${Number(delay).toFixed(2)}s" repeatCount="indefinite"/></g></g>`;
 }
 export function dust(w,h,n=27){
   return '<g class="moving">'+Array.from({length:n},(_,i)=>{
@@ -74,10 +78,8 @@ export const style=`<style>
 .italic{font-style:italic}
 .body{font-family:"Space Grotesk",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
 .mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.035em}
-.trace{fill:none;stroke-linecap:round;animation:perimeter var(--cycle) linear var(--lag) infinite}
-@keyframes perimeter{from{stroke-dashoffset:var(--tail)}to{stroke-dashoffset:calc(var(--tail) - 1000)}}
+.trace{fill:none;stroke-linecap:round}
 @media(prefers-color-scheme:light){.editorial text{fill:#220811}.editorial .italic{fill:#8E1F36}}
-@keyframes run{to{offset-distance:100%}}
 @keyframes drift{0%,100%{opacity:0}43%,68%{opacity:1}100%{transform:translate(var(--dx),var(--dy))}}
 @keyframes glow{to{transform:translate(-70px,34px);opacity:.52}}
 @keyframes spin{to{transform:rotate(360deg)}}
