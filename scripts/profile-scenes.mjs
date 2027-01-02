@@ -29,10 +29,10 @@ for (const mobile of [false,true]){
     const rad=angle*Math.PI/180, r=mobile?202:208;
     const x=Math.sin(rad)*r, y=-Math.cos(rad)*r;
     const ax=Math.sin(rad)*161, ay=-Math.cos(rad)*161;
-    return `<g style="animation:spin 28s linear infinite reverse">`+
+    return `<g style="animation:spin 48s linear infinite reverse">`+
       `<path d="M${ax.toFixed(1)} ${ay.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}" stroke="#B8334E" stroke-width="2"/>`+
       dot(ax.toFixed(1),ay.toFixed(1),3)+
-      group(x.toFixed(1),y.toFixed(1),`<g style="animation:spin 28s linear infinite">
+      group(x.toFixed(1),y.toFixed(1),`<g style="animation:spin 48s linear infinite">
       <rect x="${-width/2}" y="-18" width="${width}" height="36" rx="18" stroke="#8E1F36" fill="#0B0407"/>
       <image x="${10-width/2}" y="-10" width="${iconSize}" height="${iconSize}" xlink:href="${files[slugs[key]]}"/>${label(13,5,name,fontSize,ink,'middle')}</g>`)+
       `</g>`;
@@ -46,7 +46,7 @@ for (const mobile of [false,true]){
     label(62,464,'BCA · Bhawanipur Global Campus',21,soft);
   save('hero-mt','Mohammed Taha — '+role,mobile?894:526,
     signal(link,.2,2.45)+signal(link,1.43,2.45)+
-    group(mobile?300:892,mobile?248:263,orbit(194,15,false)+orbit(161,10,true)+
+    group(mobile?300:892,mobile?248:263,orbit(194,28,false)+orbit(161,20,true)+
       '<clipPath id="portrait"><circle r="139"/></clipPath>'+
       `<image x="-139" y="-139" width="278" height="278" clip-path="url(#portrait)" xlink:href="data:image/webp;base64,${portrait}"/>`+
       '<circle r="140" stroke="#D45B72" stroke-opacity=".7" fill="none"/>'+nodes)+name,'h-bg');

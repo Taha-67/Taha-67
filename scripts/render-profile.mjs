@@ -31,9 +31,9 @@ for(const mobile of [false,true]){
     const maxChars=mobile?13:17;
     const fontSize=mobile?22:20;
     const lineStep=mobile?25:22;
-    let content=frame(0,0,box,h,index*1.29)+dust(box,h,9)+
+    let content=frame(0,0,box,h,index*1.29,'url(#m2-bg)',18,false)+
       text(pad,mobile?49:44,mobile?34:31,title)+
-      signal(`M${pad} ${mobile?66:59}H${box-pad}`,index*.67,4);
+      `<path d="M${pad} ${mobile?66:59}H${box-pad}" stroke="#8E1F36" stroke-width="1.6" stroke-opacity=".75" fill="none"/>`;
     names.forEach((name,i)=>{
       const cellCol=i%2, cellRow=Math.floor(i/2);
       const cellX=pad+cellCol*(colW+colGap);
@@ -91,14 +91,13 @@ for (const [id,name,value,width,phase,path] of [
   const valueSize=id==='gmail'?25:28;
   const body=group(22,32,icon)+label(88,40,name.toUpperCase(),20)+text(88,81,valueSize,value,'body');
   let svg=scene(width,112,name+' · '+value,body,'m2-bg',true,phase,0);
-  // Clip glow ellipses to rounded corners and animate numeric stroke-dashoffset via SMIL so all browsers & Camo stagger cleanly.
-  const trail=[180,148,116,83,54,30,15,6].map((arc,i)=>{
-    const tail=arc-180;
-    const stroke=['#5E1225','#8E1F36','#8E1F36','#B8334E','#B8334E','#D45B72','#F3ECEE','#FFFFFF'][i];
-    return `<rect x="2" y="2" width="${width-4}" height="108" rx="21" fill="none" stroke-linecap="round" pathLength="1000" stroke="${stroke}" stroke-opacity="${(0.24+i*0.08).toFixed(2)}" stroke-width="${(1.6+i*0.15).toFixed(2)}" stroke-dasharray="${arc} ${1000-arc}" stroke-dashoffset="${tail}"><animate attributeName="stroke-dashoffset" from="${tail}" to="${tail-1000}" dur="3.9s" begin="-${phase}s" repeatCount="indefinite"/></rect>`;
+  // Clip glow ellipses to rounded corners and animate lightweight 2-layer SMIL perimeter glide.
+  const trail=[[120,'#8E1F36',.42,1.8],[26,'#F3ECEE',.8,1.9]].map(([arc,stroke,opacity,sw])=>{
+    const tail=arc-120;
+    return `<rect x="2" y="2" width="${width-4}" height="108" rx="21" fill="none" stroke-linecap="round" pathLength="1000" stroke="${stroke}" stroke-opacity="${opacity}" stroke-width="${sw}" stroke-dasharray="${arc} ${1000-arc}" stroke-dashoffset="${tail}"><animate attributeName="stroke-dashoffset" from="${tail}" to="${tail-1000}" dur="10s" begin="-${phase}s" repeatCount="indefinite"/></rect>`;
   }).join('');
   svg=svg.replace('</defs>',`<clipPath id="c-clip"><rect width="${width}" height="112" rx="22"/></clipPath></defs>`)
     .replace(`<rect width="${width}" height="112" rx="22" fill="url(#m2-bg)"/>`,`<g clip-path="url(#c-clip)"><rect width="${width}" height="112" rx="22" fill="url(#m2-bg)"/>`)
-    .replace(new RegExp(`<rect x="2" y="2" width="${width-4}" height="108" rx="21" fill="none" stroke="#8E1F36"[\\s\\S]*?</g>`),`</g><rect x="2" y="2" width="${width-4}" height="108" rx="21" fill="none" stroke="#8E1F36" stroke-opacity=".58" stroke-width="1.6"/><g class="moving">${trail}</g>`);
+    .replace(new RegExp(`<rect x="2" y="2" width="${width-4}" height="108" rx="21" fill="none" stroke="#8E1F36"[\\s\\S]*?</g>`),`</g><rect x="2" y="2" width="${width-4}" height="108" rx="21" fill="none" stroke="#8E1F36" stroke-opacity=".55" stroke-width="1.6"/><g class="moving">${trail}</g>`);
   writeFileSync(new URL('../assets/connect-'+id+'.svg',import.meta.url),svg);
 }

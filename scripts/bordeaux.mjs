@@ -49,28 +49,28 @@ export const group=(x,y,body)=>`<g transform="translate(${x} ${y})">${body}</g>`
 export const dot=(x,y,r,color=white)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`;
 export const beacon=(x,y)=>dot(x,y,16,'url(#pulse)')+dot(x,y,4);
 
-// Normalize to the rounded perimeter using SMIL so all browsers and GitHub Camo animate smoothly.
+// Lightweight 2-layer SMIL perimeter glide — smooth and low-CPU on GitHub Camo and browsers.
 export function frame(x,y,w,h,phase=0,fill='url(#m2-bg)',r=18,animated=true){
   const box=`x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"`;
-  const speed=w>900||h>650?5.8:3.9;
+  const speed=w>900||h>650?14:10;
   const lag=Number(phase).toFixed(2);
-  return `<rect ${box} fill="${fill}" stroke="#8E1F36" stroke-opacity=".58" stroke-width="1.6"/>`+
+  return `<rect ${box} fill="${fill}" stroke="#8E1F36" stroke-opacity=".55" stroke-width="1.6"/>`+
     (animated?`<g class="moving">
-      ${[180,148,116,83,54,30,15,6].map((arc,i)=>{
-        const tail=arc-180;
-        const stroke=['#5E1225','#8E1F36','#8E1F36','#B8334E','#B8334E','#D45B72','#F3ECEE','#FFFFFF'][i];
-        return `<rect ${box} fill="none" stroke-linecap="round" pathLength="1000" stroke="${stroke}" stroke-opacity="${(.24+i*.08).toFixed(2)}" stroke-width="${(1.6+i*.15).toFixed(2)}" stroke-dasharray="${arc} ${1000-arc}" stroke-dashoffset="${tail}"><animate attributeName="stroke-dashoffset" from="${tail}" to="${tail-1000}" dur="${speed}s" begin="-${lag}s" repeatCount="indefinite"/></rect>`;
+      ${[[120,'#8E1F36',.42,1.8],[26,'#F3ECEE',.8,1.9]].map(([arc,stroke,opacity,sw])=>{
+        const tail=arc-120;
+        return `<rect ${box} fill="none" stroke-linecap="round" pathLength="1000" stroke="${stroke}" stroke-opacity="${opacity}" stroke-width="${sw}" stroke-dasharray="${arc} ${1000-arc}" stroke-dashoffset="${tail}"><animate attributeName="stroke-dashoffset" from="${tail}" to="${tail-1000}" dur="${speed}s" begin="-${lag}s" repeatCount="indefinite"/></rect>`;
       }).join('')}
     </g>`:'');
 }
 export function signal(d,delay=0,seconds=2.9){
-  return `<path d="${d}" stroke="#8E1F36" stroke-width="2" fill="none"/>
-    <g class="moving"><g>${beacon(0,0)}<animateMotion path="${d}" dur="${seconds}s" begin="-${Number(delay).toFixed(2)}s" repeatCount="indefinite"/></g></g>`;
+  const calm=(seconds*2.4).toFixed(1);
+  return `<path d="${d}" stroke="#8E1F36" stroke-width="1.8" stroke-opacity=".85" fill="none"/>
+    <g class="moving"><g opacity=".88">${dot(0,0,12,'url(#pulse)')}${dot(0,0,3,'#F3ECEE')}<animateMotion path="${d}" dur="${calm}s" begin="-${Number(delay*2).toFixed(2)}s" repeatCount="indefinite"/></g></g>`;
 }
-export function dust(w,h,n=27){
+export function dust(w,h,n=16){
   return '<g class="moving">'+Array.from({length:n},(_,i)=>{
     const x=12+(i*379+19)%(w-24),y=12+(i*i*179+i*89+23)%(h-24);
-    return `<g opacity="${[.42,.75,.96,.55][i%4]}"><circle cx="${x}" cy="${y}" r="${1+i%4*.46}" fill="white" style="--dx:${i%2?-26:39}px;--dy:-${31+i%4*16}px;animation:drift ${2.8+i%5*.53}s ease-in-out -${i*.87}s infinite"/></g>`;
+    return `<g opacity="${[.25,.48,.62,.36][i%4]}"><circle cx="${x}" cy="${y}" r="${0.9+i%3*.4}" fill="white" style="--dx:${i%2?-18:24}px;--dy:-${18+i%4*10}px;animation:drift ${7+i%5*1.1}s ease-in-out -${i*1.4}s infinite"/></g>`;
   }).join('')+'</g>';
 }
 export const style=`<style>
@@ -89,7 +89,7 @@ export const style=`<style>
 </style>`;
 export function scene(w,h,title,body,bg='m2-bg',outer=true,phase,dustCount){
   const end=bg==='ft-bg',hero=bg==='h-bg', editorial=bg==='clear';
-  const count=dustCount ?? (hero?51:end?42:outer?26:0);
+  const count=dustCount ?? (hero?28:end?22:0);
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" class="${editorial?'editorial':'art'}" role="img" aria-labelledby="title">
 <title id="title">${esc(title)}</title><defs>${paints}</defs>${style}
 ${editorial?'':`<rect width="${w}" height="${h}" rx="${outer?22:0}" fill="url(#${bg})"/>

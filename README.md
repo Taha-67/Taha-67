@@ -1,42 +1,42 @@
 <p align="center">
   <a href="https://taha-67.github.io/Taha-67/"><picture>
-    <source media="(max-width: 600px)" srcset="./assets/hero-mt-mobile.svg?v=20270102c">
-    <img src="./assets/hero-mt.svg?v=20270102c" width="100%" alt="Mohammed Taha — Software Developer &amp; Creative Technologist. BCA · Bhawanipur Global Campus.">
+    <source media="(max-width: 600px)" srcset="./assets/hero-mt-mobile.svg?v=20270102d">
+    <img src="./assets/hero-mt.svg?v=20270102d" width="100%" alt="Mohammed Taha — Software Developer &amp; Creative Technologist. BCA · Bhawanipur Global Campus.">
   </picture></a>
 </p>
 
 <p align="center">
-  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=07md.taha07%40gmail.com"><img src="./assets/connect-gmail.svg?v=20270102c" width="180" alt="Compose in Gmail to 07md.taha07@gmail.com"></a>
-  <a href="https://www.instagram.com/__taha88__/"><img src="./assets/connect-instagram.svg?v=20270102c" width="142" alt="Instagram @__taha88__"></a>
-  <a href="https://taha-67.github.io/Taha-67/"><img src="./assets/connect-portfolio.svg?v=20270102c" width="133" alt="Portfolio"></a>
-  <a href="https://taha-67.github.io/Taha-67/resume/"><img src="./assets/connect-resume.svg?v=20270102c" width="142" alt="Résumé"></a>
+  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=07md.taha07%40gmail.com"><img src="./assets/connect-gmail.svg?v=20270102d" width="180" alt="Compose in Gmail to 07md.taha07@gmail.com"></a>
+  <a href="https://www.instagram.com/__taha88__/"><img src="./assets/connect-instagram.svg?v=20270102d" width="142" alt="Instagram @__taha88__"></a>
+  <a href="https://taha-67.github.io/Taha-67/"><img src="./assets/connect-portfolio.svg?v=20270102d" width="133" alt="Portfolio"></a>
+  <a href="https://taha-67.github.io/Taha-67/resume/"><img src="./assets/connect-resume.svg?v=20270102d" width="142" alt="Résumé"></a>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px)" srcset="./assets/title-01-mobile.svg?v=20270102c">
-    <img src="./assets/title-01.svg?v=20270102c" width="100%" alt="01 About · Hello, I'm Taha.">
+    <source media="(max-width: 600px)" srcset="./assets/title-01-mobile.svg?v=20270102d">
+    <img src="./assets/title-01.svg?v=20270102d" width="100%" alt="01 About · Hello, I'm Taha.">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px)" srcset="./assets/about-intro-mobile.svg?v=20270102c">
-    <img src="./assets/about-intro.svg?v=20270102c" width="100%" alt="BCA student at Bhawanipur Global Campus building dependable desktop and web apps. Software (GymStack &amp; ThreadHub), Open Source (GymMane PR #590), and Creative (DaVinci Resolve &amp; Lightroom).">
+    <source media="(max-width: 600px)" srcset="./assets/about-intro-mobile.svg?v=20270102d">
+    <img src="./assets/about-intro.svg?v=20270102d" width="100%" alt="BCA student at Bhawanipur Global Campus building dependable desktop and web apps. Software (GymStack &amp; ThreadHub), Open Source (GymMane PR #590), and Creative (DaVinci Resolve &amp; Lightroom).">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px)" srcset="./assets/title-02-mobile.svg?v=20270102c">
-    <img src="./assets/title-02.svg?v=20270102c" width="100%" alt="02 Projects">
+    <source media="(max-width: 600px)" srcset="./assets/title-02-mobile.svg?v=20270102d">
+    <img src="./assets/title-02.svg?v=20270102d" width="100%" alt="02 Projects">
   </picture>
 </p>
 
 <p align="center">
   <a href="https://github.com/Taha-67/GymStack"><picture>
-    <source media="(max-width: 600px)" srcset="./assets/project-gymstack-mobile.svg?v=20270102c">
-    <img src="./assets/project-gymstack.svg?v=20270102c" width="100%" alt="GymStack v2.0.0 · JavaFX and SQLite. Staff can record fees and renew memberships offline in an encrypted local workspace.">
+    <source media="(max-width: 600px)" srcset="./assets/project-gymstack-mobile.svg?v=20270102d">
+    <img src="./assets/project-gymstack.svg?v=20270102d" width="100%" alt="GymStack v2.0.0 · JavaFX and SQLite. Staff can record fees and renew memberships offline in an encrypted local workspace.">
   </picture></a>
 </p>
 
@@ -49,8 +49,8 @@
 
 <p align="center">
   <a href="https://github.com/Taha-67/ThreadHub"><picture>
-    <source media="(max-width: 600px)" srcset="./assets/project-threadhub-mobile.svg?v=20270102c">
-    <img src="./assets/project-threadhub.svg?v=20270102c" width="100%" alt="ThreadHub v2.0.0 · PHP, PDO and MariaDB. The forum keeps replies connected beneath removed comments.">
+    <source media="(max-width: 600px)" srcset="./assets/project-threadhub-mobile.svg?v=20270102d">
+    <img src="./assets/project-threadhub.svg?v=20270102d" width="100%" alt="ThreadHub v2.0.0 · PHP, PDO and MariaDB. The forum keeps replies connected beneath removed comments.">
   </picture></a>
 </p>
 
@@ -62,8 +62,8 @@
 
 <p align="center">
   <a href="https://github.com/InlitX/GymMane/pull/590"><picture>
-    <source media="(max-width: 600px)" srcset="./assets/project-gymmane-mobile.svg?v=20270102c">
-    <img src="./assets/project-gymmane.svg?v=20270102c" width="100%" alt="GymMane v2.9.0 · Upstream issue #442 and merged PR #590. I added optional muscle tags with 154 targets and reviewed 419 defaults. PR tests: 1,502 passed and 6 skipped.">
+    <source media="(max-width: 600px)" srcset="./assets/project-gymmane-mobile.svg?v=20270102d">
+    <img src="./assets/project-gymmane.svg?v=20270102d" width="100%" alt="GymMane v2.9.0 · Upstream issue #442 and merged PR #590. I added optional muscle tags with 154 targets and reviewed 419 defaults. PR tests: 1,502 passed and 6 skipped.">
   </picture></a>
 </p>
 
@@ -76,8 +76,8 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px)" srcset="./assets/title-03-mobile.svg?v=20270102c">
-    <img src="./assets/title-03.svg?v=20270102c" width="100%" alt="03 Activity · A year of code.">
+    <source media="(max-width: 600px)" srcset="./assets/title-03-mobile.svg?v=20270102d">
+    <img src="./assets/title-03.svg?v=20270102d" width="100%" alt="03 Activity · A year of code.">
   </picture>
 </p>
 
@@ -101,50 +101,50 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px)" srcset="./assets/title-04-mobile.svg?v=20270102c">
-    <img src="./assets/title-04.svg?v=20270102c" width="100%" alt="04 Skills &amp; Technologies">
+    <source media="(max-width: 600px)" srcset="./assets/title-04-mobile.svg?v=20270102d">
+    <img src="./assets/title-04.svg?v=20270102d" width="100%" alt="04 Skills &amp; Technologies">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px)" srcset="./assets/tech-constellation-mobile.svg?v=20270102c">
-    <img src="./assets/tech-constellation.svg?v=20270102c" width="100%" alt="Development and creative toolkit covering programming, web and software development, databases, creative media, AI, developer tools and computer science. Full list in the text version below.">
+    <source media="(max-width: 600px)" srcset="./assets/tech-constellation-mobile.svg?v=20270102d">
+    <img src="./assets/tech-constellation.svg?v=20270102d" width="100%" alt="Development and creative toolkit covering programming, web and software development, databases, creative media, AI, developer tools and computer science. Full list in the text version below.">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px)" srcset="./assets/title-05-mobile.svg?v=20270102c">
-    <img src="./assets/title-05.svg?v=20270102c" width="100%" alt="05 Education &amp; Experience">
+    <source media="(max-width: 600px)" srcset="./assets/title-05-mobile.svg?v=20270102d">
+    <img src="./assets/title-05.svg?v=20270102d" width="100%" alt="05 Education &amp; Experience">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px)" srcset="./assets/education-mobile.svg?v=20270102c">
-    <img src="./assets/education.svg?v=20270102c" width="100%" alt="BCA · Bhawanipur Global Campus. Independent work on GymStack and ThreadHub. Open-source contribution to GymMane, issue #442 and PR #590.">
+    <source media="(max-width: 600px)" srcset="./assets/education-mobile.svg?v=20270102d">
+    <img src="./assets/education.svg?v=20270102d" width="100%" alt="BCA · Bhawanipur Global Campus. Independent work on GymStack and ThreadHub. Open-source contribution to GymMane, issue #442 and PR #590.">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px)" srcset="./assets/title-06-mobile.svg?v=20270102c">
-    <img src="./assets/title-06.svg?v=20270102c" width="100%" alt="06 Connect · Let's work together.">
+    <source media="(max-width: 600px)" srcset="./assets/title-06-mobile.svg?v=20270102d">
+    <img src="./assets/title-06.svg?v=20270102d" width="100%" alt="06 Connect · Let's work together.">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=07md.taha07%40gmail.com"><img src="./assets/connect-gmail.svg?v=20270102c" width="180" alt="Compose in Gmail to 07md.taha07@gmail.com"></a>
-  <a href="https://www.instagram.com/__taha88__/"><img src="./assets/connect-instagram.svg?v=20270102c" width="142" alt="Instagram @__taha88__"></a>
-  <a href="https://taha-67.github.io/Taha-67/"><img src="./assets/connect-portfolio.svg?v=20270102c" width="133" alt="Portfolio"></a>
-  <a href="https://taha-67.github.io/Taha-67/resume/"><img src="./assets/connect-resume.svg?v=20270102c" width="142" alt="Résumé"></a>
+  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=07md.taha07%40gmail.com"><img src="./assets/connect-gmail.svg?v=20270102d" width="180" alt="Compose in Gmail to 07md.taha07@gmail.com"></a>
+  <a href="https://www.instagram.com/__taha88__/"><img src="./assets/connect-instagram.svg?v=20270102d" width="142" alt="Instagram @__taha88__"></a>
+  <a href="https://taha-67.github.io/Taha-67/"><img src="./assets/connect-portfolio.svg?v=20270102d" width="133" alt="Portfolio"></a>
+  <a href="https://taha-67.github.io/Taha-67/resume/"><img src="./assets/connect-resume.svg?v=20270102d" width="142" alt="Résumé"></a>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px)" srcset="./assets/footer-mt-mobile.svg?v=20270102c">
-    <img src="./assets/footer-mt.svg?v=20270102c" width="100%" alt="Mohammed Taha · Software Developer &amp; Creative Technologist">
+    <source media="(max-width: 600px)" srcset="./assets/footer-mt-mobile.svg?v=20270102d">
+    <img src="./assets/footer-mt.svg?v=20270102d" width="100%" alt="Mohammed Taha · Software Developer &amp; Creative Technologist">
   </picture>
 </p>
 

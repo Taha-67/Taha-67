@@ -54,7 +54,7 @@
 
 
 
-<text x="44" y="39" class="mono" text-anchor="start" font-size="18" fill="#F3ECEE">06   /   CONNECT</text><text x="44" y="120" class="serif" font-size="98" fill="#FFFFFF">Let's work <tspan class="italic" fill="#F3ECEE">together.</tspan></text><path d="M44 149H1156" stroke="#8E1F36" stroke-width="2" fill="none"/>
-    <g class="moving"><g><circle cx="0" cy="0" r="16" fill="url(#pulse)"/><circle cx="0" cy="0" r="4" fill="#FFFFFF"/><animateMotion path="M44 149H1156" dur="3.1s" begin="-2.45s" repeatCount="indefinite"/></g></g>
+<text x="44" y="39" class="mono" text-anchor="start" font-size="18" fill="#F3ECEE">06   /   CONNECT</text><text x="44" y="120" class="serif" font-size="98" fill="#FFFFFF">Let's work <tspan class="italic" fill="#F3ECEE">together.</tspan></text><path d="M44 149H1156" stroke="#8E1F36" stroke-width="1.8" stroke-opacity=".85" fill="none"/>
+    <g class="moving"><g opacity=".88"><circle cx="0" cy="0" r="12" fill="url(#pulse)"/><circle cx="0" cy="0" r="3" fill="#F3ECEE"/><animateMotion path="M44 149H1156" dur="7.4s" begin="-4.90s" repeatCount="indefinite"/></g></g>
 
 </svg>
