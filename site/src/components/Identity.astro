@@ -12,7 +12,9 @@ const navItems = [
 ];
 ---
 <header class="wrap mast" data-motion-phase="07a">
-  <a class="brand" href="#top" aria-label={PROFILE.name}><b>&#123;</b> MT <b>&#125;</b></a>
+  <a class="brand" href="#top" aria-label={PROFILE.name}>
+    <img src={withBase('art/mt.webp')} width="42" height="42" alt="" />
+  </a>
   <nav aria-label="Primary">
     {navItems.map((item) => (
       <a href={item.href} data-nav-link={item.href.slice(1)}>{item.label}</a>

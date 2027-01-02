@@ -154,7 +154,7 @@ if (root) {
     node.classList.add('rim');
     node.style.setProperty('--lag', -(i * 1.379 % 5) + 's');
   });
-  root.querySelectorAll<HTMLElement>(panels + ', .identity, .signature').forEach((node,i)=>{
+  root.querySelectorAll<HTMLElement>(panels + ', .identity').forEach((node,i)=>{
     const dust = document.createElement('span');
     dust.setAttribute('aria-hidden','true');
     dust.className = 'dust';

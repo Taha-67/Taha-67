@@ -40,12 +40,32 @@ const email = PROFILE.publicEmail;
   <p class="contact-feedback" role="status" aria-live="polite" data-copy-feedback></p>
 </section>
 <footer class="wrap signature">
-  <img src={withBase('art/mt.webp')} width="36" height="36" alt="" />
-  <div class="sign-name">Mohammed <em>Taha</em></div>
-  <div class="sign-line" aria-hidden="true"><i></i></div>
+  <div class="sig-stars" aria-hidden="true">
+    {Array.from({ length: 42 }, (_, i) => {
+      const left = ((12 + (i * 379 + 19) % 1176) / 1200) * 100;
+      const top = ((12 + (i * i * 179 + i * 89 + 23) % 264) / 288) * 100;
+      const size = (1 + (i % 4) * 0.46) * 1.4;
+      const opacity = [0.42, 0.75, 0.96, 0.55][i % 4];
+      const dx = i % 2 ? -26 : 39;
+      const dy = -(31 + (i % 4) * 16);
+      const dur = 2.8 + (i % 5) * 0.53;
+      const delay = -(i * 0.87);
+      return (
+        <i
+          style={`left:${left.toFixed(2)}%;top:${top.toFixed(2)}%;width:${size.toFixed(2)}px;height:${size.toFixed(2)}px;--star-o:${opacity};--dx:${dx}px;--dy:${dy}px;animation-duration:${dur.toFixed(2)}s;animation-delay:${delay.toFixed(2)}s`}
+        />
+      );
+    })}
+  </div>
+  <div class="sign-name">Mohammed Taha</div>
+  <div class="sign-line" aria-hidden="true">
+    <span class="sign-pulse sign-pulse-left"></span>
+    <span class="sign-pulse sign-pulse-right"></span>
+    <span class="sign-core"></span>
+  </div>
   <p>{PROFILE.title}</p>
-  <span>© <time>{PROFILE.copyrightYear}</time></span>
-  <a href="#top">Back to top</a>
+  <span class="sign-copy">© <time>{PROFILE.copyrightYear}</time></span>
+  <a class="sign-top" href="#top">Back to top</a>
 </footer>
 
 <script>

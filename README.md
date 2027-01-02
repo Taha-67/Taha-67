@@ -22,7 +22,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/about-intro-mobile.svg">
-    <img src="./assets/about-intro.svg" width="100%" alt="Taha-67 · Java, PHP and Dart. I build offline workspaces and threaded forums, edit video in DaVinci Resolve and photographs in Adobe Lightroom.">
+    <img src="./assets/about-intro.svg" width="100%" alt="Mohammed Taha — BCA student at Bhawanipur Global Campus. Software Engineering (GymStack, ThreadHub), Open Source (InlitX/GymMane PR #590), and Creative Technology (DaVinci Resolve, Adobe Lightroom).">
   </picture>
 </p>
 
