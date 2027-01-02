@@ -140,32 +140,69 @@ a.channel:is(:hover,:focus-visible) { background:var(--surface-3); border-color:
 .timeline::after {background:linear-gradient(#8e1f36,#fff)}
 .contact h2 {letter-spacing:-.055em}
 .signature {
-  width:100%;isolation:isolate;display:flex;align-items:center;justify-content:center;
-  flex-direction:column;gap:12px;padding:clamp(58px,7vw,110px) 0;
-  background:radial-gradient(ellipse 62% 87% at 50% 96%,#5e1225aa,transparent),
-    linear-gradient(#050203,#14060b);border-top:1px solid var(--border-strong)
+  width:100%;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:0;padding:clamp(54px,6.5vw,84px) var(--gutter) clamp(62px,7vw,92px);
+  background:linear-gradient(180deg,#050203,#14060b);border-top:1px solid var(--border-strong);
+  position:relative
 }
-.signature>img {width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 1px #8e1f36,0 0 30px #8e1f36}
-.sign-name {font:italic 400 clamp(2.25rem,9.5vw,9.2rem)/1.2 var(--editorial);letter-spacing:-.065em;color:white}
-.sign-name em {font:inherit;letter-spacing:inherit}
-.sign-line {width:min(78%,920px);height:1px;position:relative;background:linear-gradient(90deg,transparent,#8e1f36 20%,#fff 50%,#8e1f36 80%,transparent);margin-block:8px 16px}
-.sign-line i,.sign-line::before,.sign-line::after {content:'';position:absolute;top:50%;left:50%;translate:-50% -50%;height:6px;width:6px;background:white;border-radius:50%;box-shadow:0 0 6px white,0 0 12px 4px #b8334e,0 0 28px 10px #8e1f36}
-.sign-line::before,.sign-line::after {width:4px;height:4px;opacity:0}
-.signature p {max-width:88%;text-align:center;text-wrap:balance;font-size:clamp(1.05rem,1.85vw,1.6rem)}
-.signature>a,.signature>span:not(.dust) {font:400 .8rem var(--mono);color:var(--quiet);position:absolute;bottom:22px;left:var(--gutter)}
-.signature>a {left:auto;right:var(--gutter);padding-block:13px;bottom:9px}
+.signature::before {
+  content:'';position:absolute;inset:-20% -10%;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 68% 92% at 50% 100%,#8e1f36a6,transparent 72%),
+    radial-gradient(ellipse 46% 62% at 16% 78%,#b8334e42,transparent 70%)
+}
+.sig-stars {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.sig-stars i {
+  position:absolute;border-radius:50%;background:#ffffff;opacity:0;
+  box-shadow:0 0 6px rgba(255,255,255,.55);
+  will-change:transform,opacity
+}
+.sign-name,.sign-line,.signature p,.sign-copy,.sign-top {position:relative;z-index:2}
+.sign-name {
+  font:italic 400 clamp(2.45rem,6.4vw,5.9rem)/1.08 var(--editorial);
+  letter-spacing:-.035em;color:#ffffff;text-align:center
+}
+.sign-line {
+  width:min(93%,1120px);height:2px;position:relative;background:#8e1f36;
+  margin-block:clamp(22px,2.8vw,36px) clamp(26px,3.2vw,40px)
+}
+.sign-core {
+  position:absolute;top:50%;left:50%;width:8px;height:8px;border-radius:50%;
+  translate:-50% -50%;background:#ffffff;
+  box-shadow:0 0 0 1px #ffffffaa,0 0 14px 4px #d45b72cc,0 0 38px 16px #8e1f36b8,0 0 68px 26px #8e1f3655
+}
+.sign-pulse {
+  position:absolute;top:50%;left:50%;width:8px;height:8px;border-radius:50%;
+  translate:-50% -50%;background:#ffffff;opacity:0;
+  box-shadow:0 0 12px 3px #d45b72cc,0 0 26px 9px #8e1f3699
+}
+.signature p {
+  max-width:88%;text-align:center;text-wrap:balance;color:#f3ecee;
+  font:400 clamp(1rem,1.8vw,1.5rem)/1.35 var(--sans)
+}
+.signature>.sign-copy,.signature>.sign-top {
+  font:400 .8rem var(--mono);color:var(--quiet);position:absolute;bottom:20px;left:var(--gutter);z-index:3
+}
+.signature>.sign-top {left:auto;right:var(--gutter);padding-block:10px;bottom:10px}
 @media(prefers-reduced-motion:no-preference){
   .contact h2.arrive {animation:invite .77s var(--ease-out) both}
   .channel.arrive {animation:invite .65s var(--ease-out) calc(55ms + var(--delay)) backwards}
+  .signature.lit::before {animation:sigGlow 6s ease-in-out infinite alternate}
+  .signature.lit .sig-stars i {animation-name:sigDrift;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
   .signature.lit .sign-name {animation:invite .86s var(--ease-out)}
   .signature.lit .sign-line {animation:unfold .95s var(--ease-out)}
-  .signature.lit .sign-line::before,.signature.lit .sign-line::after {animation:beam 3s ease-in-out infinite}
-  .signature.lit .sign-line::after {animation-delay:-1.5s}
-  .signature.lit .sign-line i {animation:heart 1.5s ease-in-out infinite alternate}
+  .signature.lit .sign-pulse-left {animation:pulseLeft 2.6s linear infinite}
+  .signature.lit .sign-pulse-right {animation:pulseRight 2.6s linear infinite}
+  .signature.lit .sign-core {animation:heart 1.8s ease-in-out infinite alternate}
   @keyframes invite {from{opacity:.1;translate:0 32px;scale:.96}}
   @keyframes unfold {from{scale:0 1}}
-  @keyframes beam {0%{left:0}8%,92%{opacity:1}100%{left:100%}}
-  @keyframes heart {to{scale:1.48}}
+  @keyframes sigGlow {to{transform:translate(-50px,22px);opacity:.68}}
+  @keyframes sigDrift {0%,100%{opacity:0;transform:translate(0,0)}43%,68%{opacity:var(--star-o,.8)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+  @keyframes pulseLeft {0%{left:50%;opacity:1}92%{opacity:1}100%{left:0%;opacity:0}}
+  @keyframes pulseRight {0%{left:50%;opacity:1}92%{opacity:1}100%{left:100%;opacity:0}}
+  @keyframes heart {to{scale:1.18}}
+}
+@media(prefers-reduced-motion:reduce){
+  .sig-stars,.sign-pulse {display:none}
 }
 @media(max-width:540px){
   .channel-email .brand-icon {height:24px;width:24px}
