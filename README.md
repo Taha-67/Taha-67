@@ -145,6 +145,10 @@
   </picture>
 </p>
 
+<p align="center">
+  <img src="https://taha-67-profile-views.taha-67-profile-views.workers.dev/views.svg" alt="Profile views">
+</p>
+
 <details>
 <summary><strong>Text version, project notes and links</strong></summary>
 
